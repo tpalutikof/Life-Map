@@ -1,6 +1,6 @@
 // Tommy's map: notifications and calendar feed.
-// Paste this into Supabase > Edge Functions > a function named "map",
-// with "Verify JWT" turned OFF (this function checks its own secret and sign-ins).
+// Deployed to Supabase as the Edge Function "map", with "Verify JWT" OFF
+// (this function checks its own secret and sign-ins).
 //
 //   POST {type:"tick"}            every 15 minutes from the database schedule: plans and deadlines
 //   POST {type:"reply", id}       a friend answered a hangout
