@@ -30,6 +30,29 @@
     });
   }
 
+  /* ---------- auto-update: reload when a newer version is on the site ---------- */
+  let lastCheck = 0;
+  function busy() {
+    const a = document.activeElement;
+    return document.querySelector('#ov.on, .hmod') || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || (a && a.isContentEditable);
+  }
+  async function checkUpdate(force) {
+    if (!window.BUILD || (!force && Date.now() - lastCheck < 60000)) return;
+    lastCheck = Date.now();
+    try {
+      navigator.serviceWorker?.getRegistration().then(r => r?.update()).catch(() => {});
+      const t = await (await fetch('index.html?v=' + Date.now(), { cache: 'no-store' })).text();
+      const m = t.match(/window\.BUILD='(\d+)'/);
+      if (m && m[1] > window.BUILD) {
+        if (busy()) { setTimeout(() => checkUpdate(true), 30000); return; }
+        location.reload();
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
+  addEventListener('focus', () => checkUpdate());
+  setInterval(() => { if (document.visibilityState === 'visible') checkUpdate(true); }, 30 * 60000);
+
   /* ---------- sign in ---------- */
   function signedIn(session) {
     tellSW(session);
