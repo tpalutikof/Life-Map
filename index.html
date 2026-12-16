@@ -702,7 +702,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost'];
+const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor'];
 const clean=o=>{const r={};for(const k of KEYS){const v=o[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))r[k]=v}return r};
 const AV=['#d9622b','#2f7d3e','#1d74b8','#c2366f','#7a5bc2','#a07a10','#0f8a83'];
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return AV[Math.abs(h)%AV.length]};
@@ -1636,7 +1636,7 @@ $('dFields').addEventListener('change',e=>{if(!cur?.arr)return;let t;const c=hom
 let decor=false,selStk=null;
 const stickers=()=>by('sticker').filter(s=>(s.lay||'wide')===LAY());
 let stkDrag=false;
-function stkPos(s,L){if(s.anc){const c=document.querySelector(`[data-hs="${s.anc}"]`);if(!c)return null;const r=c.getBoundingClientRect();return{l:r.left-L.left+(+s.x||0)/100*r.width,t:r.top-L.top+(+s.y||0)}}return{l:(+s.x||0)/100*L.width,t:+s.y||0}}
+function stkPos(s,L){if(s.anc){const c=document.querySelector(`[data-hs="${s.anc}"]`);if(!c)return null;const r=c.getBoundingClientRect();if(s.cor){const bx=s.cor[1]==='r'?r.right:r.left,by=s.cor[0]==='b'?r.bottom:r.top;return{l:bx-L.left+(+s.x||0)/100*L.width,t:by-L.top+(+s.y||0)}}return{l:r.left-L.left+(+s.x||0)/100*r.width,t:r.top-L.top+(+s.y||0)}}return{l:(+s.x||0)/100*L.width,t:+s.y||0}}
 function drawStickers(){const L=$('stk');if(!L)return;
   if(view!=='home'){L.innerHTML='';return}
   const LR=L.getBoundingClientRect();
@@ -1660,7 +1660,7 @@ document.addEventListener('change',async e=>{if(e.target.id!=='stkadd')return;if
 function startDecor(){decor=true;document.body.classList.add('decor');location.hash!=='#home'?location.hash='home':render();setTimeout(()=>toast('Add stickers, drag them around, pinch or use the handles to resize and rotate.',false),300)}
 /* where a dropped sticker belongs: the Home card under its middle, else the page */
 function stkAnchor(el,l,t){const L=$('stk').getBoundingClientRect(),cx=L.left+l+el.offsetWidth/2,cy=L.top+t+el.offsetHeight/2;
-  for(const c of document.querySelectorAll('[data-hs]')){const r=c.getBoundingClientRect();if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom)return{anc:c.dataset.hs,x:+((l-(r.left-L.left))/r.width*100).toFixed(2),y:Math.round(t-(r.top-L.top))}}
+  for(const c of document.querySelectorAll('[data-hs]')){const r=c.getBoundingClientRect();if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom){const cor=(cy-r.top<r.height/2?'t':'b')+(cx-r.left<r.width/2?'l':'r'),bx=(cor[1]==='r'?r.right:r.left)-L.left,by=(cor[0]==='b'?r.bottom:r.top)-L.top;return{anc:c.dataset.hs,cor,x:+((l-bx)/L.width*100).toFixed(2),y:Math.round(t-by)}}}
   return{anc:'',x:+(l/L.width*100).toFixed(2),y:Math.round(t)}}
 new ResizeObserver(()=>{if(view==='home'&&!stkDrag)drawStickers()}).observe($('view'));
 /* sticker gestures */
@@ -1677,7 +1677,7 @@ new ResizeObserver(()=>{if(view==='home'&&!stkDrag)drawStickers()}).observe($('v
    else if(g.h==='scale'){g.nsw=Math.max(4,Math.min(100,g.sw*Math.hypot(e.clientX-g.cx,e.clientY-g.cy)/g.d0));st.width=g.nsw+'%'}
    else if(g.h==='rot'){g.nrot=g.rot+(Math.atan2(e.clientY-g.cy,e.clientX-g.cx)-g.a0)*180/Math.PI;st.transform=`rotate(${g.nrot}deg)`}
    else if(g.h==='pinch'&&pts.size===2){const[p,q]=[...pts.values()];g.nsw=Math.max(4,Math.min(100,g.sw*Math.hypot(p.x-q.x,p.y-q.y)/g.pd));g.nrot=g.rot+(Math.atan2(q.y-p.y,q.x-p.x)-g.pa)*180/Math.PI;st.width=g.nsw+'%';st.transform=`rotate(${g.nrot}deg)`}});
- const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);stkDrag=false;if(pts.size||!g)return;const s=get(g.id);if(s){const n={...s};if(g.nl!=null){Object.assign(n,stkAnchor(g.el,g.nl,g.nt));if(!n.anc)delete n.anc}if(g.nsw!=null)n.sw=+g.nsw.toFixed(2);if(g.nrot!=null)n.rot=+g.nrot.toFixed(1);if(JSON.stringify(n)!==JSON.stringify(s))put(n)}g=null};
+ const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);stkDrag=false;if(pts.size||!g)return;const s=get(g.id);if(s){const n={...s};if(g.nl!=null){Object.assign(n,stkAnchor(g.el,g.nl,g.nt));if(!n.anc){delete n.anc;delete n.cor}}if(g.nsw!=null)n.sw=+g.nsw.toFixed(2);if(g.nrot!=null)n.rot=+g.nrot.toFixed(1);if(JSON.stringify(n)!==JSON.stringify(s))put(n)}g=null};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
  document.addEventListener('click',e=>{if(decor&&selStk&&!e.target.closest('.stk,#decorbar,#ov,.toast'))selStk=null,drawStickers()},true);}
 /* ===== garage ===== */
