@@ -589,6 +589,60 @@ details.grp[open]{padding-bottom:12px}
 @media(max-width:700px){.feedadd{grid-template-columns:minmax(0,1fr) auto}.feedadd #fdUrl{grid-column:1/-1;grid-row:2}}
 .feedrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.feedrow>i{width:12px;height:12px;border-radius:50%;flex:none}.feedrow>div{flex:1;min-width:0;display:grid}.feedrow small{color:var(--mut);font-size:13px}.fdhome{display:flex!important;align-items:center;gap:4px;font-weight:500!important;font-size:14px;margin:0!important}
 .fdhelp{margin-top:8px;font-size:14px}.fdhelp summary{cursor:pointer;font-weight:600}.fdhelp p{margin:6px 0;color:var(--mut)}
+.tmore{margin-top:10px;width:100%;justify-content:center}
+/* widgets adapt to their size: compact layouts for small cards (laptop and phone) */
+.hs{container:hs/inline-size}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.qs{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+@container hs (max-width:330px){
+ .hs h2{font-size:20px;line-height:1.15}
+ .hs .hd{flex-wrap:wrap;gap:6px}
+ /* jar: just the jar, the number and the bar */
+ .xpbox{padding:12px}
+ .xpbox .gsel,.xpbox .xps .ln,.xpbox .kds,.xpbox>.sub,.xpbox .shelf,.xpbox .jarbtn span{display:none}
+ .xpbox .xpg{grid-template-columns:minmax(0,1fr);gap:4px;justify-items:center}
+ .xpbox .jsvg{width:min(170px,100%)}
+ .xpbox .xps{width:100%;gap:4px}
+ .xpbox .xbig{font-size:34px;text-align:center}
+ .xpbox .xbig small{display:block;font-size:13px}
+ /* what's hot: icon, name and heat word, top four */
+ [data-hs=hot] .cardbox{padding:12px}
+ [data-hs=hot] .sub,[data-hs=hot] .hr .n,[data-hs=hot] .hr .heat,[data-hs=hot] .cardbox>p:last-child,[data-hs=hot] .hr:nth-of-type(n+5){display:none}
+ [data-hs=hot] .hr{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"a b t";gap:8px}
+ [data-hs=hot] .hr .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+ /* quests: ring and name */
+ [data-hs=quests] .cardbox{padding:12px}
+ [data-hs=quests] .q .n,[data-hs=quests] .q .acts,[data-hs=quests] .qimg,[data-hs=quests] .hd .chip{display:none}
+ [data-hs=quests] .q{grid-template-columns:44px minmax(0,1fr);padding:8px;gap:8px}
+ [data-hs=quests] .q .rg{width:44px;height:44px;grid-row:auto}
+ /* lists: titles only, first five */
+ [data-hs=lists] .htodo{padding:12px;margin-bottom:0}
+ [data-hs=lists] .tadd,[data-hs=lists] .hqa,[data-hs=lists] .hlf,[data-hs=lists] .ezline,[data-hs=lists] .titem .sd,[data-hs=lists] .ez,[data-hs=lists] .lk,[data-hs=lists] .mvs,[data-hs=lists] .tmore,[data-hs=lists] .titem:nth-child(n+6){display:none}
+ [data-hs=lists] .hls button{font-size:13px;padding:6px 0}
+ [data-hs=lists] .hls button span{display:none}
+ [data-hs=lists] .titem{padding:8px 0 8px 8px;gap:8px}
+ /* reminders: the message and its main button */
+ .nbox{padding:10px 12px}
+ .nbox .ntabs,.nbox .acts .chip:not(.pri){display:none}
+ /* status and runs: the headline only */
+ .hs .msnr,.hs .wsl{display:none}
+ .hs .msnb{gap:10px}
+ .hs .odo span{font-size:22px;padding:5px 4px}
+}
+@container hs (max-width:200px){
+ .hs h2{font-size:17px}
+ .xpbox .jsvg{width:100%}
+ .xpbox .xbig{font-size:28px}
+ [data-hs=hot] .hr .htag{display:none}
+ [data-hs=quests] .q{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .nbox .acts{display:none}
+ .hs .msnb .msnav{display:none}
+ .hs .odo span{font-size:16px;padding:4px 3px}
+ [data-hs=lists] .hls{display:flex;overflow-x:auto;scrollbar-width:none}
+ [data-hs=lists] .hls button{flex:none;padding:6px 10px}
+ .cdn{font-size:40px}
+}
+
 .cardbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 @media(min-width:701px){
  .tabs.pinned{position:fixed;top:0;left:0;right:0;z-index:20;margin:0;padding:6px max(5vw,16px,calc((100vw - 1240px)/2));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgb(0 0 0/.18);animation:tabsin .18s ease-out}
@@ -840,15 +894,15 @@ function vHome(){
   const strong=[...by('hobbies').map(x=>({x,h:hobHeat(x),k:'Hobby',n:hobDays(x).size+' sessions logged'})),...by('people').map(x=>({x,h:pplHeat(x),k:'Person',p:1,n:(s=>s?'seen '+ago(-dd(s)):'not logged yet')(seen(x))})),...(by('workout').length||by('plan').length?[{x:{id:'',title:'Training'},h:trainHeat(),k:'Exercise',n:by('workout').length+' workouts logged'}]:[]),...(by('phdlog').length?[{x:{id:'',title:'PhD momentum'},h:phdHeat(),k:'Research log',n:by('phdlog').length+' entries'}]:[])].sort((a,b)=>b.h-a.h).slice(0,7);
   const near=[...evRange(T(),add(T(),30)).map(e=>({e,n:Math.max(0,dd(e.date))})),...[...by('todo'),...by('phdtodo')].filter(x=>!x.done&&x.date&&dd(x.date)>=0&&dd(x.date)<=30).map(e=>({e,n:dd(e.date),todo:1}))].sort((a,b)=>a.n-b.n).slice(0,7);
   const hot=`<section class="cardbox"><div class="hd"><h2>What's hot</h2></div><p class="sub">How often you're doing each hobby and seeing each person. It cools off if you leave it.</p>${strong.map(({x,h,k,n,p})=>`<div class="hr">${p?avatar(x,28):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="tt" ${p?`data-pe`:`data-ed`}="${esc(x.id)}">${esc(x.title)}<span class="n">${k} · ${esc(n)}</span></span>${heatBar(h)}${heatTag(h)}</div>`).join('')}<p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`;
-  const tds=[...by('todo'),...by('phdtodo')],ez=tds.filter(x=>!x.done&&x.easy).length,ezw=tds.filter(x=>x.done&&x.easy&&x.doneAt>=add(T(),-6)).length,open_=tds.filter(x=>!x.done&&(todoF!=='easy'||x.easy)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')),dn=tds.filter(x=>x.done).length;
-  const todoBody=`<div class="hd hlf"><button class="chip" data-tf="all" aria-pressed="${todoF!=='easy'}">All</button><button class="chip ezc" data-tf="easy" aria-pressed="${todoF==='easy'}">Easy wins ${ez}</button>${dn?`<button class="chip" data-clearall>Clear ${dn} finished</button>`:''}</div>
+  const tds=[...by('todo'),...by('phdtodo')],ez=tds.filter(x=>!x.done&&x.easy).length,ezw=tds.filter(x=>x.done&&x.easy&&x.doneAt>=add(T(),-6)).length,tf=x=>todoF==='easy'?x.easy:todoF==='life'?x.sec==='todo':todoF==='phd'?x.sec==='phdtodo':true,open_=tds.filter(x=>!x.done&&tf(x)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(!!b.easy-!!a.easy)),dn=tds.filter(x=>x.done).length,TMAX=6,shown=todoMore?open_:open_.slice(0,TMAX),nLife=tds.filter(x=>!x.done&&x.sec==='todo').length,nPhd=tds.filter(x=>!x.done&&x.sec==='phdtodo').length;
+  const todoBody=`<div class="hd hlf"><button class="chip" data-tf="all" aria-pressed="${todoF==='all'}">All</button><button class="chip" data-tf="life" aria-pressed="${todoF==='life'}">Life ${nLife}</button><button class="chip" data-tf="phd" aria-pressed="${todoF==='phd'}">PhD ${nPhd}</button><button class="chip ezc" data-tf="easy" aria-pressed="${todoF==='easy'}">Easy wins ${ez}</button>${dn?`<button class="chip" data-clearall>Clear ${dn} finished</button>`:''}</div>
   <form class="tadd" id="tadd" autocomplete="off"><input id="taddT" placeholder="Add something to do…" aria-label="New to-do"><input type="date" id="taddD" aria-label="Due date (optional)"><select id="taddS" aria-label="List"><option value="todo">Life</option><option value="phdtodo">PhD</option></select><label class="ezt"><input type="checkbox" id="taddE"> Easy win</label><button class="btn" type="submit">Add</button></form>
-  ${ez||ezw?`<p class="ezline">${ez?`${ez} easy win${ez===1?'':'s'} waiting. Pick one and knock it off.`:''}${ezw?` You've done ${ezw} this week.`:''}</p>`:''}<div class="tgrid">${open_.map(x=>{const n=x.date?dd(x.date):null;return `<div class="titem" style="--h:${n===null?'var(--line)':hc(dueHeat(n))}"><input type="checkbox" class="ck" data-ck="${esc(x.id)}" aria-label="Done"><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}${x.easy?' <span class="ez">Easy win</span>':''}${x.sec==='phdtodo'?' <span class="lk" style="--c:var(--blu)">PhD</span>':''}</span><span class="sd">${n===null?'':n<0?`<b class="late">${-n}d late</b>`:n===0?'<b>Today</b>':n===1?'Tomorrow':nice(x.date)}</span></div>`}).join('')||'<p class="empty">All clear. Nice.</p>'}</div>`;
+  ${ez||ezw?`<p class="ezline">${ez?`${ez} easy win${ez===1?'':'s'} waiting. Pick one and knock it off.`:''}${ezw?` You've done ${ezw} this week.`:''}</p>`:''}<div class="tgrid">${shown.map(x=>{const n=x.date?dd(x.date):null;return `<div class="titem" style="--h:${n===null?'var(--line)':hc(dueHeat(n))}"><input type="checkbox" class="ck" data-ck="${esc(x.id)}" aria-label="Done"><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}${x.easy?' <span class="ez">Easy win</span>':''}${x.sec==='phdtodo'?' <span class="lk" style="--c:var(--blu)">PhD</span>':''}</span><span class="sd">${n===null?'':n<0?`<b class="late">${-n}d late</b>`:n===0?'<b>Today</b>':n===1?'Tomorrow':nice(x.date)}</span></div>`}).join('')||'<p class="empty">All clear. Nice.</p>'}</div>${open_.length>TMAX?`<button type="button" class="chip tmore" data-tmore>${todoMore?'Show less':`Show ${open_.length-TMAX} more`}</button>`:''}`;
   const inb=by('inbox'),gl=by('goals'),mvOpts=`<option value="">Move to…</option><option value="todo">To do</option><option value="phdtodo">PhD action</option><option value="goals">Life goal</option><option value="wins">Good thing</option><option value="quests">Quest</option><option value="hobbies">Hobby</option><option value="event">Calendar</option>`;
   const quick=(sec,ph)=>`<form class="hqa" data-hqa="${sec}" autocomplete="off"><input placeholder="${ph}" aria-label="${ph}" name="t"><button class="btn" type="submit">Add</button></form>`;
   const inbBody=quick('inbox','Dump a thought…')+(inb.length?`<div class="tgrid">${inb.map(x=>`<div class="titem" style="--h:var(--mut)"><span class="bul" style="--c:var(--mut)"></span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span><select class="chip mvs" data-mv="${esc(x.id)}" aria-label="Move ${esc(x.title)}">${mvOpts}</select></div>`).join('')}</div>`:'<p class="empty">Empty head. Anything you dump here can be moved somewhere proper later.</p>');
   const glBody=quick('goals','Add a life goal…')+(gl.length?`<div class="tgrid">${gl.map(x=>`<div class="titem" style="--h:var(--grn)"><span class="bul" style="--c:var(--grn)"></span><span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span>${x.note?`<span class="n" style="display:block">${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}</div>`:'<p class="empty">The bigger picture goes here.</p>');
-  const HL=[['todo','To do',open_.length],['inbox','Brain dump',inb.length],['goals','Goals',gl.length]];
+  const HL=[['todo','To do',tds.filter(x=>!x.done).length],['inbox','Brain dump',inb.length],['goals','Goals',gl.length]];
   const todo=`<section class="htodo"><nav class="hls" aria-label="Lists">${HL.map(([k,l,n])=>`<button type="button" data-hl="${k}" aria-pressed="${homeList===k}">${l}<span>${n}</span></button>`).join('')}</nav>${homeList==='inbox'?inbBody:homeList==='goals'?glBody:todoBody}</section>`;
   return homeSections({reminders:`<div id="nslot" class="nudges">${nudges()}</div>`,dice:diceHtml(),lists:todo,hot,jar:xpSection(),quests:`<section class="cardbox"><div class="hd"><h2>Current quests</h2><button class="chip" data-new="quests">+ Quest</button></div><div class="qs">${qs||'<p class="empty">No quests yet.</p>'}</div></section>`});
 }
@@ -1303,8 +1357,8 @@ function vPhd(){
   </div>`;
 }
 document.addEventListener('submit',e=>{if(e.target.id!=='tadd')return;e.preventDefault();const t=$('taddT').value.trim();if(!t)return;const it={id:uid(),sec:$('taddS').value,title:t};if($('taddE').checked)it.easy=true;const d=$('taddD').value;if(d)it.date=d;put(it);setTimeout(()=>$('taddT')?.focus(),0)});
-let todoF='all';
-document.addEventListener('click',e=>{const f=e.target.closest('[data-tf]');if(f){todoF=f.dataset.tf;render();return}if(e.target.closest('[data-clearall]'))[...by('todo'),...by('phdtodo')].filter(x=>x.done).forEach(x=>drop(x,true))});
+let todoF='all',todoMore=false;try{todoF=localStorage.getItem('tlm-tf')||'all';todoMore=localStorage.getItem('tlm-tm')==='1'}catch(e){}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-tf]');if(f){todoF=f.dataset.tf;try{localStorage.setItem('tlm-tf',todoF)}catch(err){}render();return}if(e.target.closest('[data-tmore]')){todoMore=!todoMore;try{localStorage.setItem('tlm-tm',todoMore?'1':'')}catch(err){}render();return}if(e.target.closest('[data-clearall]'))[...by('todo'),...by('phdtodo')].filter(x=>x.done).forEach(x=>drop(x,true))});
 document.addEventListener('change',e=>{const s=e.target.closest('[data-st]');if(!s)return;const it=get(s.dataset.st);if(it)put({...it,status:s.value})});
 document.addEventListener('click',e=>{if(e.target.closest('#ov'))return;
   if(e.target.closest('[data-tgl]')){showDone=!showDone;render()}
