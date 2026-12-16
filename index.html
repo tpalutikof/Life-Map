@@ -613,9 +613,11 @@ details.grp[open]{padding-bottom:12px}
  [data-hs=hot] .hr .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
  /* quests: ring and name */
  [data-hs=quests] .cardbox{padding:12px}
- [data-hs=quests] .q .n,[data-hs=quests] .q .acts,[data-hs=quests] .qimg,[data-hs=quests] .hd .chip{display:none}
- [data-hs=quests] .q{grid-template-columns:44px minmax(0,1fr);padding:8px;gap:8px}
- [data-hs=quests] .q .rg{width:44px;height:44px;grid-row:auto}
+ [data-hs=quests] .q .n,[data-hs=quests] .qimg,[data-hs=quests] .hd .chip{display:none}
+ [data-hs=quests] .q{grid-template-columns:44px minmax(0,1fr);padding:8px;gap:4px 8px}
+ [data-hs=quests] .q .rg{width:44px;height:44px;grid-row:span 2}
+ [data-hs=quests] .q .acts{grid-column:2;gap:4px}
+ [data-hs=quests] .q .acts .chip{min-height:30px;padding:0 10px;font-size:14px}
  /* lists: titles only, first five */
  [data-hs=lists] .htodo{padding:12px;margin-bottom:0}
  [data-hs=lists] .tadd,[data-hs=lists] .hqa,[data-hs=lists] .hlf,[data-hs=lists] .ezline,[data-hs=lists] .titem .sd,[data-hs=lists] .ez,[data-hs=lists] .lk,[data-hs=lists] .mvs,[data-hs=lists] .tmore,[data-hs=lists] .titem:nth-child(n+6){display:none}
@@ -636,6 +638,8 @@ details.grp[open]{padding-bottom:12px}
  .xpbox .xbig{font-size:28px}
  [data-hs=hot] .hr .htag{display:none}
  [data-hs=quests] .q{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ [data-hs=quests] .q .rg{grid-row:auto}
+ [data-hs=quests] .q .acts{grid-column:1;justify-content:center}
  .nbox .acts{display:none}
  .hs .msnb .msnav{display:none}
  .hs .odo span{font-size:16px;padding:4px 3px}
