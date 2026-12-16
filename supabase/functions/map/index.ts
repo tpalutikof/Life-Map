@@ -58,7 +58,7 @@ const D = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], M = ["Jan", "Feb", 
 const nice = (day: string) => { const [y, m, d] = day.split("-").map(Number); return `${D[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${M[m - 1]}`; };
 
 /* ---------- what's due right now (pure, so it can be tested) ---------- */
-type Item = { id: string; sec: string; title?: string; date?: string; time?: string; end?: string; done?: boolean; note?: string; people?: string[]; nophone?: boolean; caldue?: boolean };
+type Item = { id: string; sec: string; title?: string; date?: string; time?: string; end?: string; done?: boolean; note?: string; people?: string[]; nophone?: boolean; caldue?: boolean; last?: string; every?: number | string; snooze?: string };
 type Msg = { key: string; title: string; body: string; url: string };
 export function dueNow(items: Item[], now = londonNow()): Msg[] {
   const out: Msg[] = [], today = now.date, tmrw = addDays(today, 1), morning = now.mins >= 8 * 60 + 30, evening = now.mins >= 18 * 60;
@@ -78,8 +78,27 @@ export function dueNow(items: Item[], now = londonNow()): Msg[] {
     if (x.date === addDays(today, 3) && morning) out.push({ key: `dl3:${x.id}:${x.date}`, title: `${phd}due in 3 days`, body: `${t} (${nice(x.date!)})`, url: x.sec === "phdtodo" ? "./#phd" : "./#home" });
     if (x.date === today && morning) out.push({ key: `dl0:${x.id}:${x.date}`, title: `${phd}due today`, body: t, url: x.sec === "phdtodo" ? "./#phd" : "./#home" });
   }
+  // Sunday evening: the week in review, opening the Weeks tab
+  const [y0, m0, d0] = today.split("-").map(Number);
+  if (new Date(Date.UTC(y0, m0 - 1, d0)).getUTCDay() === 0 && now.mins >= 18 * 60 + 30) out.push({ key: `week:${today}`, title: "Your week in review", body: weekSummary(items, today), url: "./#weeks" });
   return out;
 }
+export function weekSummary(items: Item[], today: string) {
+  const mon = addDays(today, -6), next = addDays(today, 7), bits: string[] = [];
+  const wins = items.filter((x) => x.sec === "wins" && x.date && x.date >= mon && x.date <= today).length;
+  bits.push(wins ? `${wins} good thing${wins === 1 ? "" : "s"} in the jar` : "Add a good thing from this week");
+  const plans = items.filter((x) => x.sec === "event" && x.date && x.date > today && x.date <= next).length;
+  if (plans) bits.push(`${plans} plan${plans === 1 ? "" : "s"} next week`);
+  const evs = items.filter((x) => x.sec === "event" && x.date);
+  const due = items.filter((p) => p.sec === "people" && !(p.snooze && p.snooze > today) && !evs.some((e) => e.date! > today && e.people?.includes(p.id))).map((p) => {
+    let last = p.last || ""; for (const e of evs) if (e.people?.includes(p.id) && e.date! <= today && e.date! > last) last = e.date!;
+    const days = last ? Math.round((Date.UTC(yy(today), mo(today), da(today)) - Date.UTC(yy(last), mo(last), da(last))) / 864e5) : -1;
+    return { p, days, every: +(p.every || 21) };
+  }).filter((x) => x.days >= x.every).sort((a, b) => b.days / b.every - a.days / a.every);
+  if (due[0]) bits.push(`catch up with ${due[0].p.title}`);
+  return bits.join(" · ") + ". Tap for your look-back.";
+}
+const yy = (d: string) => +d.slice(0, 4), mo = (d: string) => +d.slice(5, 7) - 1, da = (d: string) => +d.slice(8, 10);
 
 /* ---------- calendar feed (pure) ---------- */
 export const normT = (t = "") => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -319,7 +338,7 @@ async function tick() {
   const { data } = await sb.from("push_subs").select("owner");
   const owners = [...new Set((data ?? []).map((r: { owner: string }) => r.owner))];
   for (const owner of owners) {
-    for (const m of dueNow(await itemsOf(owner, ["event", "todo", "phdtodo"]))) {
+    for (const m of dueNow(await itemsOf(owner, ["event", "todo", "phdtodo", "wins", "people"]))) {
       if (await once(owner, m.key)) await sendTo(owner, { title: m.title, body: m.body, url: m.url, tag: m.key });
     }
   }
