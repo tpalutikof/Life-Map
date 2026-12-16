@@ -1242,6 +1242,7 @@ document.addEventListener('click',async e=>{const t=e.target;if(!window.SB)retur
   const rm=t.closest?.('[data-fdrm]');if(rm){if(!confirm('Stop showing this calendar on the map?'))return;await SB.from('cal_feeds').delete().eq('id',rm.dataset.fdrm);await loadExt(true)}});
 document.addEventListener('change',async e=>{const t=e.target;if(t.dataset?.fdhome&&window.SB){await SB.from('cal_feeds').update({home:t.checked}).eq('id',t.dataset.fdhome);await loadExt(true)}
   if(t.id==='calDue'){put({...setDoc(),caldue:t.checked?undefined:false})}});
+$('dFields').addEventListener('input',e=>{if(e.target.id!=='f_date')return;const L=document.querySelector('[data-needdate]');if(L)L.hidden=!e.target.value});
 /* phone: notifications and calendar feed (website only) */
 function phoneHtml(){const P=window.mapPhone,needInstall=P.ios()&&!P.installed();
   return `<details class="grp"><summary>Notifications</summary><p class="n" id="pnMsg" style="color:var(--mut);font-size:14px;margin:0 0 6px">${needInstall?'On iPhone, notifications only work from the Home Screen app. In Safari tap Share, then Add to Home Screen, open the map from there and come back here.':'Hangout replies and suggestions, the day before and morning of each plan, an hour before timed plans, and deadlines 3 days before and on the day.'}</p>
@@ -2009,7 +2010,7 @@ function open(it,isNew){
   $('dFields').innerHTML=C.f.map(([k,lab,ty])=>{const v=esc(it[k]??'');
     if(ty==='area')return `<label for="f_${k}">${lab}</label><textarea id="f_${k}">${v}</textarea>`;
     if(ty==='range')return `<label for="f_${k}">${lab}: <span id="pv">${+it[k]||0}%</span></label><input type="range" id="f_${k}" min="0" max="100" step="5" value="${+it[k]||0}">`;
-    if(ty==='check')return `<label class="cb"><input type="checkbox" id="f_${k}" ${it[k]?'checked':''}>${lab}</label>`;
+    if(ty==='check')return `<label class="cb" ${k==='nophone'&&(it.sec==='todo'||it.sec==='phdtodo')?`data-needdate ${it.date?'':'hidden'}`:''}><input type="checkbox" id="f_${k}" ${it[k]?'checked':''}>${lab}</label>`;
     if(ty==='num')return `<label for="f_${k}">${lab}</label><input type="number" id="f_${k}" min="1" max="365" value="${v||(k==='every'?21:'')}">`;
     if(ty==='people')return `<label>${lab}</label><div class="pp" id="pp"></div><div class="newp"><input id="np" placeholder="Add someone new" aria-label="New person name"><button type="button" class="ghost" id="npb">Add</button></div>`;
     if(ty==='img')return imgField(lab,it.img);
@@ -2038,7 +2039,7 @@ $('dlg').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;if(cur.
     if(!el)continue;it[k]=ty==='check'?el.checked:ty==='range'||ty==='num'?+el.value:el.value.trim()}
   if(!it.title&&it.sec!=='settings')return;
   if(it.end&&(!it.date||it.end<=it.date))delete it.end;
-  if(it.sec==='todo'||it.sec==='phdtodo'){if(!it.easy)delete it.easy}
+  if(it.sec==='todo'||it.sec==='phdtodo'){if(!it.easy)delete it.easy;if(!it.date||!it.nophone)delete it.nophone}
   for(const p of cur.newP)if(cur.ppl.has(p.id))put(p);
   if(it.sec==='event'&&!it.date)it.date=T();
   put(it);close();
