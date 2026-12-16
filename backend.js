@@ -74,6 +74,20 @@
     document.body.append(d);
   }
 
+  function warn(e) {
+    const go = () => {
+      document.querySelector('.tlm-warn')?.remove();
+      const d = document.createElement('div');
+      d.className = 'tlm-warn';
+      d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:98;background:#9b2c2c;color:#fff;padding:12px 14px;border-radius:12px;font:500 15px/1.35 Barlow,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.3)';
+      d.textContent = "Can't reach your saved map, so changes stay on this device for now. (" + (e?.message || e?.code || 'unknown error') + ')';
+      d.onclick = () => d.remove();
+      document.body.append(d);
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+  }
+
   /* ---------- db: same shape the app already uses ---------- */
   let map = new Map(), listeners = [];
   try { (JSON.parse(localStorage.getItem(CK)) || []).forEach(d => map.set(d.id, d)); } catch (e) {}
@@ -110,7 +124,7 @@
       onSnapshot(cb, onErr) {
         listeners.push(cb);
         if (map.size) setTimeout(emit, 0);
-        load().then(subscribe).catch(e => { if (!map.size) { if (navigator.onLine) onErr?.(e); else setTimeout(emit, 0); } });
+        load().then(subscribe).catch(e => { if (navigator.onLine) warn(e); if (!map.size) { if (navigator.onLine) onErr?.(e); else setTimeout(emit, 0); } });
         return () => { listeners = listeners.filter(f => f !== cb); };
       }
     }),

@@ -82,6 +82,11 @@ create policy "own hangout replies" on public.hangout_replies for all to authent
   using (exists (select 1 from public.hangouts h where h.id = hangout_id and h.owner = auth.uid()))
   with check (exists (select 1 from public.hangouts h where h.id = hangout_id and h.owner = auth.uid()));
 
+-- Let the website (signed in as you) use these tables. New Supabase projects don't do this automatically.
+-- The rules above still decide which rows you can see: only your own.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.items, public.hangouts, public.hangout_options, public.hangout_replies to authenticated;
+
 -- What a friend sees: the plan, its options, and other invitees' first names, ticks and comments.
 create or replace function public.invite_get(p_token text)
 returns jsonb language sql stable security definer set search_path = public as $$
