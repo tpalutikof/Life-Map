@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>You're invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e9,#1b140f);--ink:light-dark(#2e1f15,#f1e6da);--mut:light-dark(#7a6555,#b9a594);--line:light-dark(#e6d8c7,#3b2c21);--card:light-dark(#fcf7f1,#241a13);--acc:light-dark(#b9541d,#e0864f);--grn:light-dark(#4f7a47,#a8c4a0);--amb:light-dark(#c28417,#e6ae4a);--no:light-dark(#9b4a3c,#e09484)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:24px 16px calc(40px + env(safe-area-inset-bottom))}
+h1{font:700 40px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:4px 0 8px;letter-spacing:.01em}
+h2{font:700 22px/1.2 "Barlow Condensed",Barlow,sans-serif;margin:26px 0 8px;letter-spacing:.02em;text-transform:uppercase;color:var(--mut)}
+.from{color:var(--mut);margin:0;font-weight:600}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 0;white-space:pre-wrap}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.opt .t{font-weight:600;font-size:18px}.opt .by{color:var(--mut);font-size:14px}
+.who{color:var(--mut);font-size:14px;margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.seg button{font:600 15px Barlow,sans-serif;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true][data-v=yes]{background:var(--grn);border-color:var(--grn);color:var(--bg)}
+.seg button[aria-pressed=true][data-v=maybe]{background:var(--amb);border-color:var(--amb);color:var(--bg)}
+.seg button[aria-pressed=true][data-v=no]{background:var(--no);border-color:var(--no);color:var(--bg)}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,textarea,select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{font:600 17px Barlow,sans-serif;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);margin-top:16px;cursor:pointer}
+.ghost{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.msg{color:var(--mut);font-size:15px;min-height:1.4em;margin:8px 0 0}
+.people{display:grid;gap:6px}.person{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.person small{color:var(--mut)}
+.final{background:var(--grn);color:var(--bg);border-radius:14px;padding:16px;margin-top:14px}.final b{font:700 26px/1.1 "Barlow Condensed",sans-serif;display:block}
+.tabs{display:flex;gap:6px;margin-top:6px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.small{color:var(--mut);font-size:13px;margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app"><p class="from">Loading the plan…</p></main>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const C = window.MAP_CONFIG || {}, $ = id => document.getElementById(id), app = $('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const token = new URLSearchParams(location.search).get('t') || '';
+const KEY = 'tlm-invite-' + token;
+let sb, plan, me = {}, votes = {}, sugKind = 'when';
+try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = s => { const [y, m, d] = s.split('-').map(Number), x = new Date(y, m - 1, d); return `${D[x.getDay()]} ${d} ${M[m - 1]}`; };
+const lab = o => o.kind === 'when' ? (o.day ? day(o.day) : '') + (o.start_time ? ' · ' + o.start_time : '') + (o.label ? ' · ' + o.label : '') : o.label;
+const fail = t => { app.innerHTML = `<h1>Hmm.</h1><p>${t}</p>`; };
+
+async function load() {
+  if (!token) return fail('This link is missing its code. Ask for the link again.');
+  if (!C.url || C.url.includes('YOUR-')) return fail('This invite page is not set up yet.');
+  sb = sb || supabase.createClient(C.url, C.anonKey, { auth: { persistSession: false } });
+  const { data, error } = await sb.rpc('invite_get', { p_token: token });
+  if (error) return fail('Could not load the plan. Check your connection and try again.');
+  if (!data) return fail('This plan no longer exists. It may have been deleted.');
+  plan = data;
+  const mine = me.id && plan.replies.find(r => r.id === me.id);
+  if (mine && !Object.keys(votes).length) votes = { ...mine.votes };
+  draw();
+}
+
+function draw() {
+  const p = plan, open = p.status === 'open', mine = me.id && p.replies.find(r => r.id === me.id);
+  document.title = p.title;
+  const others = p.replies.filter(r => r.id !== me.id);
+  const opt = o => {
+    const y = p.replies.filter(r => r.votes[o.id] === 'yes').map(r => r.name), m = p.replies.filter(r => r.votes[o.id] === 'maybe').map(r => r.name);
+    return `<div class="opt"><div class="t">${esc(lab(o))}</div>${o.added_by ? `<div class="by">suggested by ${esc(o.added_by)}</div>` : ''}
+      ${y.length || m.length ? `<div class="who">${y.length ? '✓ ' + esc(y.join(', ')) : ''}${y.length && m.length ? ' · ' : ''}${m.length ? 'maybe ' + esc(m.join(', ')) : ''}</div>` : ''}
+      ${open ? `<div class="seg" role="group" aria-label="${esc(lab(o))}">${[['yes', 'Works'], ['maybe', 'Maybe'], ['no', 'Can’t']].map(([v, t]) => `<button type="button" data-o="${o.id}" data-v="${v}" aria-pressed="${votes[o.id] === v}">${t}</button>`).join('')}</div>` : ''}</div>`;
+  };
+  const W = p.options.filter(o => o.kind === 'when'), P = p.options.filter(o => o.kind === 'where');
+  const fin = p.final || {}, fw = p.options.find(o => o.id === fin.when), fp = p.options.find(o => o.id === fin.where);
+  app.innerHTML = `<p class="from">${esc(p.host)} is planning</p><h1>${esc(p.title)}</h1>${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
+    ${!open ? `<div class="final">It's decided<b>${esc([fw && lab(fw), fp && lab(fp)].filter(Boolean).join(' · ') || 'See you there')}</b></div>` : ''}
+    ${open ? `<p class="msg" style="margin-top:14px">Tap what works for you, then send. You can change it any time from this link on this phone.</p>` : ''}
+    ${W.length ? `<h2>When</h2>${W.map(opt).join('')}` : ''}${P.length ? `<h2>Where</h2>${P.map(opt).join('')}` : ''}
+    ${open ? `<label for="nm">Your name</label><input id="nm" maxlength="40" autocomplete="given-name" value="${esc(mine?.name || me.name || '')}" placeholder="First name is fine">
+      <label for="cm">Anything to add? (optional)</label><textarea id="cm" rows="2" maxlength="500">${esc(mine?.comment || '')}</textarea>
+      <button class="btn" id="send">${mine ? 'Update my answer' : 'Send my answer'}</button><p class="msg" id="sm" role="status"></p>
+      <h2>Suggest something else</h2>
+      <div class="tabs"><button type="button" class="ghost" data-k="when" aria-pressed="${sugKind === 'when'}">A time</button><button type="button" class="ghost" data-k="where" aria-pressed="${sugKind === 'where'}">A place</button></div>
+      <div id="sgw" ${sugKind === 'when' ? '' : 'hidden'}><div class="row"><div><label for="sd">Day</label><input id="sd" type="date"></div><div><label for="st">Time (optional)</label><input id="st" type="time"></div></div></div>
+      <div id="sgp" ${sugKind === 'where' ? '' : 'hidden'}><label for="sp">Place</label><input id="sp" maxlength="120" placeholder="Somewhere you'd like to go"></div>
+      <button class="ghost" id="sug" style="margin-top:10px;width:100%">Add suggestion</button><p class="msg" id="gm" role="status"></p>` : ''}
+    <h2>Who's coming</h2>${p.replies.length ? `<div class="people">${p.replies.map(r => { const y = Object.values(r.votes).filter(v => v === 'yes').length; return `<div class="person"><span>${esc(r.name)}${r.id === me.id ? ' (you)' : ''}${r.comment ? `<br><small>${esc(r.comment)}</small>` : ''}</span><small>${y ? y + ' option' + (y === 1 ? '' : 's') + ' work' + (y === 1 ? 's' : '') : 'replied'}</small></div>`; }).join('')}</div>` : `<p class="msg">Nobody has answered yet${others.length ? '' : '. You could be first'}.</p>`}
+    <p class="small">Your name, answers and comment are seen by ${esc(p.host)} and everyone with this link. No account needed.</p>`;
+}
+
+app.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.o) { votes[b.dataset.o] = votes[b.dataset.o] === b.dataset.v ? undefined : b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', votes[b.dataset.o] === x.dataset.v)); return; }
+  if (b.dataset.k) { sugKind = b.dataset.k; keepInputs(draw); return; }
+  if (b.id === 'send') {
+    const name = $('nm').value.trim(), m = $('sm');
+    if (!name) { m.textContent = 'Add your name so they know who you are.'; $('nm').focus(); return; }
+    const v = Object.fromEntries(Object.entries(votes).filter(([, x]) => x));
+    b.disabled = true; m.textContent = 'Sending…';
+    const { data, error } = await sb.rpc('invite_reply', { p_token: token, p_name: name, p_votes: v, p_comment: $('cm').value, p_reply_id: me.id || null, p_edit_key: me.key || null });
+    if (error) { b.disabled = false; m.textContent = /closed/.test(error.message) ? 'This plan has already been decided.' : 'That did not send. Check your connection and try again.'; return; }
+    me = { id: data.id, key: data.edit_key, name }; try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (er) {}
+    await load(); const sm = $('sm'); if (sm) sm.textContent = 'Sent. Thanks! Come back to this link any time to change it.';
+  }
+  if (b.id === 'sug') {
+    const g = $('gm'), name = $('nm')?.value.trim() || me.name || 'A friend';
+    const args = { p_token: token, p_kind: sugKind, p_day: null, p_time: null, p_label: null, p_name: name };
+    if (sugKind === 'when') { args.p_day = $('sd').value || null; args.p_time = $('st').value || null; if (!args.p_day) { g.textContent = 'Pick a day first.'; return; } }
+    else { args.p_label = $('sp').value.trim(); if (!args.p_label) { g.textContent = 'Type a place first.'; return; } }
+    b.disabled = true;
+    const { data: id, error } = await sb.rpc('invite_suggest', args);
+    if (error) { b.disabled = false; g.textContent = /full/.test(error.message) ? 'This plan has plenty of options already.' : 'Could not add that. Try again.'; return; }
+    votes[id] = 'yes'; await keepInputs(load); const gm = $('gm'); if (gm) gm.textContent = 'Added, and marked as working for you. Remember to send your answer.';
+  }
+});
+async function keepInputs(fn) { const n = $('nm')?.value, c = $('cm')?.value; await fn(); if (n != null && $('nm')) $('nm').value = n; if (c != null && $('cm')) $('cm').value = c; }
+load();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && plan) keepInputs(load); });
+</script>
+</body>
+</html>

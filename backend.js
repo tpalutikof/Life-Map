@@ -1,0 +1,155 @@
+/* Tommy's map on its own website.
+   Gives the app the same storage interface it had on Claude (window.claude.use('db' | 'assets')),
+   backed by Supabase: sign-in, a private `items` table and a private `photos` bucket.
+   Keeps a copy in this browser so the map opens offline. */
+(() => {
+  const C = window.MAP_CONFIG || {};
+  window.SITE = true;
+  if (!C.url || !C.anonKey || C.url.includes('YOUR-')) {
+    document.addEventListener('DOMContentLoaded', () => showSetup());
+    window.claude = { use: () => new Promise(() => {}) };
+    return;
+  }
+  const sb = supabase.createClient(C.url, C.anonKey, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'tlm-auth' } });
+  window.SB = sb;
+  let uid = null, readyFn;
+  const ready = new Promise(r => (readyFn = r));
+  const CK = 'tlm-cache';
+
+  /* ---------- service worker: offline app + private photos ---------- */
+  function tellSW(session) {
+    const msg = { type: 'auth', url: C.url, key: C.anonKey, token: session?.access_token || null, uid: session?.user?.id || null };
+    navigator.serviceWorker?.controller?.postMessage(msg);
+    navigator.serviceWorker?.ready.then(r => r.active?.postMessage(msg)).catch(() => {});
+  }
+  if ('serviceWorker' in navigator) {
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!had && !sessionStorage.getItem('tlm-sw-reload')) { sessionStorage.setItem('tlm-sw-reload', '1'); location.reload(); }
+    });
+  }
+
+  /* ---------- sign in ---------- */
+  function signedIn(session) {
+    tellSW(session);
+    if (uid) return;
+    uid = session.user.id;
+    document.querySelector('.tlm-login')?.remove();
+    readyFn();
+    setTimeout(() => dispatchEvent(new Event('site-ready')), 0);
+  }
+  sb.auth.onAuthStateChange((ev, s) => { if (s) signedIn(s); else if (ev === 'SIGNED_OUT') location.reload(); });
+  sb.auth.getSession().then(({ data }) => {
+    if (data.session) signedIn(data.session);
+    else if (localStorage.getItem(CK) && !navigator.onLine) { uid = 'offline'; readyFn(); }
+    else showLogin();
+  });
+  window.signOut = async () => { try { localStorage.removeItem(CK); localStorage.removeItem('tommy-life-map-pending'); } catch (e) {} await sb.auth.signOut(); };
+
+  function showLogin() {
+    const go = () => {
+      if (document.querySelector('.tlm-login')) return;
+      const d = document.createElement('div');
+      d.className = 'tlm-login';
+      d.innerHTML = `<form><h1>Tommy's map</h1><p>Sign in to open your map.</p>
+        <label>Email<input type="email" name="e" autocomplete="username" required></label>
+        <label>Password<input type="password" name="p" autocomplete="current-password" required></label>
+        <button>Sign in</button><p class="m" role="status"></p></form>`;
+      d.querySelector('form').onsubmit = async ev => {
+        ev.preventDefault();
+        const f = ev.target, m = f.querySelector('.m');
+        m.textContent = 'Signing in…';
+        const { error } = await sb.auth.signInWithPassword({ email: f.e.value.trim(), password: f.p.value });
+        if (error) m.textContent = navigator.onLine ? 'That email and password did not match.' : 'You are offline. Connect to sign in.';
+      };
+      document.body.append(d);
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+  }
+  function showSetup() {
+    const d = document.createElement('div');
+    d.className = 'tlm-login';
+    d.innerHTML = `<form><h1>Almost there</h1><p>Add your Supabase address and public key to <b>config.js</b>, as the setup guide shows, then reload.</p></form>`;
+    document.body.append(d);
+  }
+
+  /* ---------- db: same shape the app already uses ---------- */
+  let map = new Map(), listeners = [];
+  try { (JSON.parse(localStorage.getItem(CK)) || []).forEach(d => map.set(d.id, d)); } catch (e) {}
+  const saveCache = () => { try { localStorage.setItem(CK, JSON.stringify([...map.values()])); } catch (e) {} };
+  const emit = () => { saveCache(); const snap = { docs: [...map.values()].map(d => ({ id: d.id, data: () => d })) }; listeners.forEach(f => f(snap)); };
+  async function load() {
+    if (!uid || uid === 'offline') return;
+    const all = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from('items').select('id,data').range(from, from + 999);
+      if (error) throw error;
+      all.push(...data);
+      if (data.length < 1000) break;
+    }
+    map = new Map(all.map(r => [r.id, { ...r.data, id: r.id }]));
+    emit();
+  }
+  let subbed = false;
+  function subscribe() {
+    if (subbed || !uid || uid === 'offline') return;
+    subbed = true;
+    sb.channel('items').on('postgres_changes', { event: '*', schema: 'public', table: 'items' }, p => {
+      if (p.eventType === 'DELETE') { if (p.old?.id) map.delete(p.old.id); }
+      else if (p.new?.owner === uid) map.set(p.new.id, { ...p.new.data, id: p.new.id });
+      emit();
+    }).subscribe();
+  }
+  addEventListener('online', () => load().catch(() => {}));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load().catch(() => {}); });
+  addEventListener('site-ready', () => { subscribe(); });
+
+  const dbNs = {
+    collection: () => ({
+      onSnapshot(cb, onErr) {
+        listeners.push(cb);
+        if (map.size) setTimeout(emit, 0);
+        load().then(subscribe).catch(e => { if (!map.size) { if (navigator.onLine) onErr?.(e); else setTimeout(emit, 0); } });
+        return () => { listeners = listeners.filter(f => f !== cb); };
+      }
+    }),
+    doc: path => {
+      const id = path.split('/').pop();
+      return {
+        async set(data) {
+          const { error } = await sb.from('items').upsert({ owner: uid, id, data, updated_at: new Date().toISOString() });
+          if (error) throw error;
+          map.set(id, { ...data, id }); saveCache();
+        },
+        async delete() {
+          const { error } = await sb.from('items').delete().eq('id', id);
+          if (error) throw error;
+          map.delete(id); saveCache();
+        }
+      };
+    }
+  };
+
+  /* ---------- photos: private bucket, served to the page by the service worker ---------- */
+  const ext = b => ({ 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' }[b.type] || 'jpg');
+  async function putPhoto(id, blob) {
+    const { error } = await sb.storage.from('photos').upload(`${uid}/${id}`, blob, { upsert: true, contentType: blob.type || 'image/jpeg', cacheControl: '31536000' });
+    if (error) throw error;
+    try { const c = await caches.open('tlm-photos'); await c.put(new URL('_blob/' + encodeURIComponent(id), location.href).href, new Response(blob, { headers: { 'content-type': blob.type || 'image/jpeg' } })); } catch (e) {}
+    return { id };
+  }
+  const assetsNs = {
+    upload: blob => putPhoto(crypto.randomUUID() + '.' + ext(blob), blob),
+    uploadAs: (id, blob) => putPhoto(id, blob)
+  };
+
+  window.claude = {
+    use: async name => {
+      await ready;
+      if (name === 'db') return dbNs;
+      if (name === 'assets') return uid === 'offline' ? null : assetsNs;
+      return null;
+    }
+  };
+})();
