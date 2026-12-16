@@ -30,7 +30,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261216221654'</script>
+<script>window.SITE=true;window.BUILD='20261216223439'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -579,6 +579,26 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .rgl{display:flex;align-items:center;gap:8px}.rgl input{flex:1}.rgl span{font-size:13px;color:var(--mut)}
 
 
+.dlg.arrw{width:min(680px,100%)}
+.ahelp{color:var(--mut);font-size:14px;margin:10px 0 8px}
+.abrd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);min-height:84px;align-content:start}
+.abrd.p{grid-template-columns:repeat(2,minmax(0,1fr))}
+.abrd .atile{grid-column:1/-1}.abrd .atile.m{grid-column:span 2}.abrd .atile.s{grid-column:span 1}
+.abrd.w .atile.m.r{grid-column:3/span 2}.abrd.w .atile.s.r{grid-column:4/span 1}
+.abrd.p .atile.m,.abrd.p .atile.m.r{grid-column:1/-1}.abrd.p .atile.s.r{grid-column:2/span 1}
+.atile{min-height:64px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font-size:13px;line-height:1.2;box-shadow:0 1px 0 var(--line)}
+.atile b{font-weight:650;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.atile .ab{display:flex;gap:4px;align-items:center}
+.atile .sz{margin-right:auto;color:var(--mut);font-size:12px}
+.atile button{min-height:26px;min-width:26px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.atile button[hidden],.abrd [data-tadd],.atray [data-thide],.atray [data-tside],.atray .sz{display:none}
+.atray{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px;border:1.5px dashed var(--line);align-content:flex-start}
+.atray .atile{min-height:0;flex-direction:row;align-items:center;gap:8px;opacity:.8;padding:5px 6px 5px 10px}
+.abrd.over,.atray.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.atile.dragging{opacity:.3}.aghost button{display:none}
+.aghost{position:fixed;z-index:300;pointer-events:none;transform:rotate(2deg) scale(1.03);box-shadow:0 10px 24px rgb(0 0 0/.25);opacity:.95;cursor:grabbing;margin:0}
+.attl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 10px;align-items:center;padding-bottom:12px}
+.attl label{font-size:14px;margin:0!important}.attl input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);min-width:0}
 details.grp{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin:10px 0;background:color-mix(in srgb,var(--card) 60%,transparent)}
 details.grp>summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
 details.grp>summary::-webkit-details-marker{display:none}
@@ -1783,11 +1803,44 @@ function applyTitles(){const t=homeCfg().titles||{};
 /* arrange panel */
 function openArrange(){cur={jar:true,arr:true};drawArrange();$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
 function drawArrange(){const c=homeCfg();
-  const ph=LAY()==='phone',own=!!setDoc().homeP;
-  $('dFields').innerHTML=`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b>. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}<p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Edit a card's title in its box, or clear the box to hide the title. Like iPhone widgets: Small is a quarter of the width on a laptop and half on a phone, Medium is half on a laptop and full width on a phone, Large always fills the row. Left or Right picks which side a smaller one sits on, leaving space beside it.</p>
+  const ph=LAY()==='phone',own=!!setDoc().homeP;$('dlg').classList.add('arrw');
+  const lab=k=>{const t=k in c.titles?c.titles[k]:'';return esc(t||HSEC[k][0])};
+  const tile=(k,inTray)=>{const sz=szOf(c,k);return `<div class="atile ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''}" data-k="${k}" title="${inTray?'Drag up, or tap +, to add':'Drag to move · tap to resize'}"><b>${lab(k)}</b><span class="ab"><span class="sz">${SZN[sz]}</span><button type="button" data-tside="${k}" ${sz==='l'||(ph&&sz==='m')?'hidden':''} aria-label="Move to the other side">${c.side[k]==='r'?'▸':'◂'}</button><button type="button" data-thide="${k}" aria-label="Hide ${HSEC[k][0]}">×</button><button type="button" data-tadd="${k}" aria-label="Add ${HSEC[k][0]}">+</button></span></div>`};
+  const vis=c.order.filter(k=>!c.hidden.includes(k)),hid=c.order.filter(k=>c.hidden.includes(k));
+  $('dFields').innerHTML=`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b>. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}
   <label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span class="aname">Weeks ahead (in the header)</span><select class="chip" data-awkn aria-label="How many weeks">${[2,4,6,8].map(n=>`<option value="${n}" ${n===c.wkn?'selected':''}>${n} weeks</option>`).join('')}</select></label>
-  ${c.order.map((k,i)=>{const on=!c.hidden.includes(k),sz=szOf(c,k);return `<div class="arow ${on?'':'off'}"><input type="checkbox" data-ashow="${k}" ${on?'checked':''} aria-label="Show ${HSEC[k][0]}"><span class="aname">${HSEC[k][0]}</span><button type="button" class="chip" data-asize="${k}" aria-label="Size">${SZN[sz]}</button><button type="button" class="chip" data-aside="${k}" ${sz==='l'?'disabled':''} aria-label="Side">${c.side[k]==='r'?'Right':'Left'}</button><button type="button" class="chip" data-amv="${k}:-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" class="chip" data-amv="${k}:1" ${i===c.order.length-1?'disabled':''} aria-label="Move down">↓</button><input class="atitle" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" aria-label="Title shown on ${HSEC[k][0]}" maxlength="40"></div>`}).join('')}
-  <button type="button" class="ghost" data-areset style="margin-top:10px">Reset to default layout</button>`}
+  <p class="ahelp">Drag cards to move them. Tap a card to change its size: Small, Medium, Large. ◂ ▸ swaps which side a smaller card sits on.</p>
+  <div class="abrd ${ph?'p':'w'}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
+  <p class="ahelp" style="margin-top:14px">Not on your Home. Drag one up, or tap +, to add it. Drag a card down here to hide it.</p>
+  <div class="atray" id="atray">${hid.map(k=>tile(k,true)).join('')||''}</div>
+  <details class="grp" ${cur.tOpen?'open':''} data-attl><summary>Card titles</summary><p class="ahelp">Rename a card, or clear the box to hide its title.</p><div class="attl">${vis.map(k=>`<label for="at_${k}">${HSEC[k][0]}</label><input id="at_${k}" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" maxlength="40">`).join('')}</div></details>
+  <button type="button" class="ghost" data-areset style="margin-top:6px">Reset to default layout</button>`}
+function arrSave(){const brd=[...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k),tr=[...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k);saveHome({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
+$('dFields').addEventListener('toggle',e=>{if(cur?.arr&&e.target.matches('[data-attl]'))cur.tOpen=e.target.open},true);
+$('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=homeCfg();
+  if(b=e.target.closest('[data-tside]')){const k=b.dataset.tside;saveHome({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
+  else if(b=e.target.closest('[data-thide]')){$('atray').append(b.closest('.atile'));arrSave()}
+  else if(b=e.target.closest('[data-tadd]')){$('abrd').append(b.closest('.atile'));arrSave()}});
+/* drag cards around the mini Home (mouse, pen or finger) */
+{let d=null;
+ const scroller=()=>$('dlg');
+ $('dFields').addEventListener('pointerdown',e=>{const t=e.target.closest('.atile');if(!t||!cur?.arr||e.target.closest('button')||e.button>0)return;
+   const r=t.getBoundingClientRect();d={t,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,w:r.width,on:false,id:e.pointerId};t.setPointerCapture?.(e.pointerId)});
+ document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;
+   if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;d.on=true;d.g=d.t.cloneNode(true);d.g.classList.add('aghost');d.g.style.width=d.w+'px';document.body.append(d.g);d.t.classList.add('dragging')}
+   e.preventDefault();d.g.style.left=(e.clientX-d.ox)+'px';d.g.style.top=(e.clientY-d.oy)+'px';
+   const sc=scroller(),sr=sc.getBoundingClientRect();if(e.clientY<sr.top+50)sc.scrollTop-=10;else if(e.clientY>sr.bottom-50)sc.scrollTop+=10;
+   const el=document.elementFromPoint(e.clientX,e.clientY),o=el?.closest('.atile'),brd=$('abrd'),tray=$('atray');
+   brd.classList.toggle('over',!!el?.closest('#abrd'));tray.classList.toggle('over',!!el?.closest('#atray'));
+   if(o&&o!==d.t){const r=o.getBoundingClientRect(),after=o.classList.contains('l')||!o.closest('#abrd')?(o.closest('#atray')?e.clientX>r.left+r.width/2:e.clientY>r.top+r.height/2):e.clientX>r.left+r.width/2;if(after?o.nextElementSibling!==d.t:o.previousElementSibling!==d.t)after?o.after(d.t):o.before(d.t);return}
+   if(o===d.t)return;
+   if(el?.closest('#atray')){if(d.t.parentElement!==tray)tray.append(d.t)}
+   else if(el?.closest('#abrd')){const ls=brd.lastElementChild;if(!ls||e.clientY>ls.getBoundingClientRect().bottom)brd.append(d.t)}});
+ const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;
+   $('abrd')?.classList.remove('over');$('atray')?.classList.remove('over');
+   if(x.on){x.g.remove();x.t.classList.remove('dragging');if(e.type==='pointerup')arrSave();else setTimeout(drawArrange,30);return}
+   if(e.type==='pointerup'&&x.t.closest('#abrd')){const c=homeCfg(),k=x.t.dataset.k;saveHome({size:{...c.size,[k]:{s:'m',m:'l',l:'s'}[szOf(c,k)]}});setTimeout(drawArrange,30)}};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
 const HT0={status:'Status',notes:'Notes',countdown:'Countdown',strava:'Runs & rides',counter:'Visits',jar:'This week’s jar',hot:'What\'s hot',quests:'Current quests',reminders:'Reminders',dice:'',lists:''};
 function htitle(k){const s=document.querySelector(`[data-hs="${k}"]`);if(!s)return k in HT0?HT0[k]:HSEC[k][0];const el=s.querySelector('h2');const tn=el&&[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return tn?tn.textContent.trim():''}
 $('dFields').addEventListener('click',e=>{if(!cur?.arr||!e.target.closest('[data-acopy]'))return;const s={...setDoc()};delete s.homeP;items=items.map(x=>x.id==='settings'?s:x);put(s);setTimeout(drawArrange,30)});
@@ -2107,7 +2160,7 @@ function open(it,isNew){
 }
 function drawPP(){$('pp').innerHTML=[...people(),...cur.newP].map(p=>`<button type="button" class="chip" data-pp="${esc(p.id)}" aria-pressed="${cur.ppl.has(p.id)}">${avatar(p,28)}${esc(p.title)}</button>`).join('')}
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const id=b.dataset.pp;cur.ppl.has(id)?cur.ppl.delete(id):cur.ppl.add(id);drawPP()});
-function close(){$('ov').classList.remove('on');cur=null;document.querySelector('#dlg button[type=submit]').textContent='Save';$('dCancel').style.display='';previewSkin=null;applySkin()}
+function close(){$('ov').classList.remove('on');$('dlg').classList.remove('arrw');cur=null;document.querySelector('#dlg button[type=submit]').textContent='Save';$('dCancel').style.display='';previewSkin=null;applySkin()}
 $('dlg').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;if(cur.wset){saveWset();return}if(cur.jar){close();return}if(cur.wk){saveWk();return}if(cur.uploading){$('imgMsg').textContent='Still uploading the picture…';return}if(cur.settings){saveSettings();return}const it={...cur.it};
   for(const[k,,ty]of F[it.sec].f){if(ty==='img'){it.img=cur.img;continue}const el=$('f_'+k);
     if(ty==='people'){it.people=[...cur.ppl];continue}
