@@ -1149,7 +1149,7 @@ async function hSave(x,m){const msg=$('hEm'),title=$('hT').value.trim();if(!titl
 
 /* backup: export everything (items + photos) as one zip; restore on the website */
 function photoIds(){const S=new Set(),walk=v=>{if(!v)return;if(typeof v==='string'){if(v.length>4&&!/\s/.test(v))S.add(v);return}if(Array.isArray(v))return v.forEach(walk);if(typeof v==='object')Object.values(v).forEach(walk)};
-  for(const x of items){if(x.img)S.add(x.img);if(x.cover)S.add(x.cover);if(x.id==='settings'){walk(x.w?.frame);walk(x.w?.btns);if(x.w?.status?.img)S.add(x.w.status.img)}}return[...S]}
+  for(const x of items){if(x.img)S.add(x.img);if(x.cover)S.add(x.cover);if(x.id==='settings'){if(x.bg)S.add(x.bg);if(x.bgP)S.add(x.bgP);walk(x.w?.frame);walk(x.w?.btns);if(x.w?.status?.img)S.add(x.w.status.img)}}return[...S]}
 async function exportBackup(){const msg=$('bkMsg');msg.textContent='Packing your map…';
   try{const Z=await loadJSZip(),z=new Z(),ids=photoIds();let n=0;
     for(const id of ids){try{const r=await fetch(blob(id));if(r.ok&&/image/.test(r.headers.get('content-type')||'image')){z.file('photos/'+encodeURIComponent(id),await r.blob());n++}}catch(e){}msg.textContent=`Packing photos ${n}/${ids.length}…`}
