@@ -30,7 +30,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261216234309'</script>
+<script>window.SITE=true;window.BUILD='20261216235158'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -573,12 +573,22 @@ body{background:transparent}
 .wbks .hd+.wbk{border-top:0}
 .wbk>img,.wbph{width:52px;height:40px;border-radius:8px;object-fit:cover;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c)}.wbph svg{width:40px;height:26px}
 .wbt{display:grid;gap:3px;min-width:0}.wbt>b{font-size:16px}.wbt .bst{justify-self:start}.wbt .n{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbt .bar{height:5px}
-.wbk .bst{font-size:12px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);font-weight:600}
+.wbk .bst,.bsi .bst{font-size:12px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);font-weight:600}
 .gst{display:flex;flex-wrap:wrap;gap:6px 20px}.gst b{font:700 28px/1 "Barlow Condensed",Barlow,sans-serif}.gst small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
 .gbars{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:12px;border-bottom:1px solid var(--line)}
 .gb{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}.gb i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0}.gb.now i{opacity:.55}.gb:hover i{filter:brightness(1.18)}
 .gax{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
 .wsh{margin:6px 0 0;font-size:13px;color:var(--mut)}.wstr .gbars{height:70px;margin-top:6px}.wsr{font-size:13px}
+.bsl{display:grid;grid-auto-flow:column;grid-auto-columns:100%;column-gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:4px;border-radius:10px}.bsl::-webkit-scrollbar{display:none}
+.bsd{scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.bsi{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--c)}
+.bsi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bsi svg{width:55%;height:auto}
+.bsi .bst{position:absolute;left:8px;top:8px;background:color-mix(in srgb,var(--card) 85%,transparent)!important}
+.bsd>b{font-size:17px;margin-top:4px}.bsd .n{font-size:13px;color:var(--mut)}.bsd .bar{height:5px}
+.bdots{display:flex;justify-content:center;gap:6px;margin-top:8px}.bdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}.bdots button[aria-current=true]{background:var(--acc);width:18px;border-radius:4px}
+.bnav{display:flex;gap:4px;margin-left:auto}.bnav .chip{min-height:30px;padding:0 10px}.wbks .hd{gap:6px}
+.hs.st .wbks.slides{display:flex;flex-direction:column}.hs.st .bsl{flex:1 0 auto;grid-auto-rows:1fr}.hs.st .bsi{flex:1 0 auto}
+@container hs (max-width:330px){.bnav{display:none}.bsd>b{font-size:15px}}
 .gtip{position:fixed;z-index:400;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:7px;white-space:nowrap}
 @container hs (max-width:330px){.wgr .pw{display:none}.gst b{font-size:22px}.wbk{grid-template-columns:40px minmax(0,1fr);gap:8px}.wbk>img,.wbph{width:40px;height:32px}.wbt .bar{display:none}}
 @media(max-width:700px){.hgrid.pack{row-gap:0}.hgrid.pack>.hs{padding-bottom:14px}}
@@ -1772,11 +1782,26 @@ function homeSections(parts){const c=homeCfg();
   const html={...parts,strava:wStrava(),status:wStatus(),frame:wFrame(),notes:wNotes(),countdown:wCount(),buttons:wButtons(),counter:wCounter(),bikes:wBikes(),chart:wChart('chart'),chart2:wChart('chart2')};
   return `<div class="hgrid ${c.pack?'pack':''}">${c.order.filter(k=>!c.hidden.includes(k)&&html[k]).map(k=>`<div class="hs ${szOf(c,k)} ${szOf(c,k)!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}" data-hs="${k}">${html[k]}</div>`).join('')}</div>`}
 /* bikes from the garage */
-function wBikes(){const order=Object.keys(BST),bs=by('bike').filter(b=>b.status!=='sold').sort((a,b)=>order.indexOf(a.status||'project')-order.indexOf(b.status||'project'));
-  if(!bs.length)return `<section class="wbks"><a class="hd" href="#garage" style="text-decoration:none;color:inherit"><h2>Bikes</h2></a><p class="empty">Add bikes in the Garage and they’ll show here.</p></section>`;
-  return `<section class="wbks"><a class="hd" href="#garage" style="text-decoration:none;color:inherit"><h2>Bikes</h2></a>${bs.map((b,i)=>{const[sl,sc]=BST[b.status]||BST.project,js=bikeJobs(b.id),jd=js.filter(j=>j.done).length,nx=js.find(j=>!j.done),ps=bikeParts(b.id),pn=ps.filter(p=>p.status==='need').length,mk=bikeKm(b);
-    return `<button type="button" class="wbk ${i>=3?'xtra':''}" ${i>=3?'data-more="1"':''} data-bike="${esc(b.id)}" style="--c:${sc}">${b.img?`<img src="${blob(b.img)}" alt="">`:`<span class="wbph">${bikeSvg}</span>`}<span class="wbt"><b>${esc(b.title)}</b> <span class="bst">${sl}</span>
-    ${js.length?`<span class="bar"><i style="width:${jd/js.length*100}%"></i></span>`:''}<span class="n">${[js.length?`${jd} of ${js.length} jobs`:'',pn?`${pn} part${pn>1?'s':''} needed`:'',mk.km?`${Math.round(mk.km).toLocaleString()} km`:''].filter(Boolean).join(' · ')||esc([b.frame,b.colour].filter(Boolean).join(' · '))}</span>${nx?`<span class="n wbn xtra" data-more="2">Next: ${esc(nx.title)}</span>`:''}</span></button>`}).join('')}</section>`}
+function bikeMode(){const m=W().bikes?.mode||'auto';return m==='auto'?(szOf(homeCfg(),'bikes')==='s'?'slides':'list'):m}
+function wBikes(){const order=Object.keys(BST),bs=by('bike').filter(b=>b.status!=='sold').sort((a,b)=>order.indexOf(a.status||'project')-order.indexOf(b.status||'project')),sl=bikeMode()==='slides'&&bs.length>0;
+  const head=`<div class="hd"><h2><a href="#garage" style="color:inherit;text-decoration:none">Bikes</a></h2>${sl&&bs.length>1?`<span class="bnav"><button type="button" class="chip" data-bsn="-1" aria-label="Previous bike">‹</button><button type="button" class="chip" data-bsn="1" aria-label="Next bike">›</button></span>`:''}<button class="chip" data-wedit="bikes">Edit</button></div>`;
+  if(!bs.length)return `<section class="wbks">${head}<p class="empty">Add bikes in the Garage and they’ll show here.</p></section>`;
+  const info=b=>{const js=bikeJobs(b.id),jd=js.filter(j=>j.done).length,nx=js.find(j=>!j.done),pn=bikeParts(b.id).filter(p=>p.status==='need').length,mk=bikeKm(b);return{js,jd,nx,line:[js.length?`${jd} of ${js.length} jobs`:'',pn?`${pn} part${pn>1?'s':''} needed`:'',mk.km?`${Math.round(mk.km).toLocaleString()} km`:''].filter(Boolean).join(' · ')||esc([b.frame,b.colour].filter(Boolean).join(' · '))}};
+  if(sl)return `<section class="wbks slides">${head}<div class="bsl" data-bsl>${bs.map(b=>{const[sn,sc]=BST[b.status]||BST.project,f=info(b);
+    return `<button type="button" class="bsd" data-bike="${esc(b.id)}" style="--c:${sc}"><span class="bsi">${b.img?`<img src="${blob(b.img)}" alt="">`:bikeSvg}<span class="bst">${sn}</span></span><b>${esc(b.title)}</b>${f.js.length?`<span class="bar"><i style="width:${f.jd/f.js.length*100}%"></i></span>`:''}<span class="n">${f.line}</span>${f.nx?`<span class="n xtra" data-more="1">Next: ${esc(f.nx.title)}</span>`:''}</button>`}).join('')}</div>${bs.length>1?`<div class="bdots">${bs.map((b,i)=>`<button type="button" data-bsd="${i}" aria-label="Show ${esc(b.title)}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</section>`;
+  return `<section class="wbks">${head}${bs.map((b,i)=>{const[sn,sc]=BST[b.status]||BST.project,f=info(b);
+    return `<button type="button" class="wbk ${i>=3?'xtra':''}" ${i>=3?'data-more="1"':''} data-bike="${esc(b.id)}" style="--c:${sc}">${b.img?`<img src="${blob(b.img)}" alt="">`:`<span class="wbph">${bikeSvg}</span>`}<span class="wbt"><b>${esc(b.title)}</b> <span class="bst">${sn}</span>
+    ${f.js.length?`<span class="bar"><i style="width:${f.jd/f.js.length*100}%"></i></span>`:''}<span class="n">${f.line}</span>${f.nx?`<span class="n wbn xtra" data-more="2">Next: ${esc(f.nx.title)}</span>`:''}</span></button>`}).join('')}</section>`}
+/* bike slideshow: moves on by itself every few seconds; swiping, scrolling or the arrows take over for a while */
+{let at=Date.now(),auto=false;
+ const box=()=>document.querySelector('[data-bsl]'),idx=b=>Math.round(b.scrollLeft/Math.max(1,b.clientWidth+16));
+ const go=(b,i,smooth=true)=>{const n=b.children.length;i=(i+n)%n;auto=true;b.scrollTo({left:b.children[i].offsetLeft-b.firstElementChild.offsetLeft,behavior:smooth?'smooth':'auto'});setTimeout(()=>auto=false,700)};
+ const dots=b=>{const i=idx(b);b.parentElement.querySelectorAll('[data-bsd]').forEach((d,j)=>d.setAttribute('aria-current',j===i))};
+ setInterval(()=>{const b=box();if(!b||view!=='home'||document.hidden||b.children.length<2||b.matches(':hover'))return;if(Date.now()-at<(+W().bikes?.sec||6)*1000)return;at=Date.now();go(b,idx(b)+1)},500);
+ document.addEventListener('scroll',e=>{if(e.target?.matches?.('[data-bsl]')){dots(e.target);if(!auto)at=Date.now()+8000}},true);
+ document.addEventListener('click',e=>{let t;const b=box();if(!b)return;
+   if(t=e.target.closest('[data-bsn]')){at=Date.now()+8000;go(b,idx(b)+ +t.dataset.bsn)}
+   else if(t=e.target.closest('[data-bsd]')){at=Date.now()+8000;go(b,+t.dataset.bsd)}})}
 /* graphs: a weekly bar chart of something from the map */
 const GM={run:['Km run','km',()=>sacts().filter(isRun).map(a=>[a.date,+a.km||0])],ride:['Km ridden','km',()=>sacts().filter(isRide).map(a=>[a.date,+a.km||0])],
   workouts:['Workouts','workouts',()=>by('workout').map(w=>[w.date,1])],xp:['XP earned','XP',()=>xpLog().map(x=>[x.d,x.xp])],wins:['Good things','good things',()=>by('wins').map(w=>[w.date||tsDay(w),1])],
@@ -1805,6 +1830,7 @@ function openW(k){
   cur={wset:k};const w=W();let f='';
   if(k==='status'){const s=w.status||{};cur.img=s.img;f=imgField('Display picture',s.img)+[['msg','Personal message'],['music','Listening to'],['reading','Reading'],['playing','Playing'],['mood','Mood']].map(([a,l])=>`<label for="w_${a}">${l}</label><input id="w_${a}" value="${esc(s[a]||'')}">`).join('')}
   if(k==='notes')f=`<label for="w_notes">Notes</label><textarea id="w_notes" style="min-height:180px">${esc(w.notes||'')}</textarea>`;
+  if(k==='bikes'){const c=w.bikes||{},m=c.mode||'auto',sec=+c.sec||6;f=`<label for="w_mode">Show bikes as</label><select id="w_mode">${[['auto','Automatic: slideshow when Small, list when bigger'],['slides','Slideshow'],['list','List']].map(([v,l])=>`<option value="${v}" ${v===m?'selected':''}>${l}</option>`).join('')}</select><label for="w_sec">Time on each bike (slideshow)</label><select id="w_sec">${[[3,'3 seconds'],[6,'6 seconds'],[10,'10 seconds'],[20,'20 seconds'],[60,'1 minute']].map(([v,l])=>`<option value="${v}" ${v===sec?'selected':''}>${l}</option>`).join('')}</select><p class="n" style="color:var(--mut);font-size:14px">Swipe or scroll the slideshow to flick through faster.</p>`}
   if(k==='chart'||k==='chart2'){const c=w[k]||{},m=GM[c.m]?c.m:(k==='chart2'?'xp':'run'),n=[8,12,26,52].includes(+c.n)?+c.n:12;f=`<label for="w_m">Show</label><select id="w_m">${Object.entries(GM).map(([v,[t]])=>`<option value="${v}" ${v===m?'selected':''}>${t} per week</option>`).join('')}</select><label for="w_n">Over</label><select id="w_n">${[8,12,26,52].map(v=>`<option value="${v}" ${v===n?'selected':''}>${v===52?'a year':v+' weeks'}</option>`).join('')}</select>`}
   if(k==='countdown'){const c=w.cd||{};f=`<label for="w_title">Counting down to</label><input id="w_title" value="${esc(c.title||'')}"><label for="w_date">Date</label><input type="date" id="w_date" value="${esc(c.date||'')}">`}
   $('dTitle').textContent=HSEC[k][0];$('dFields').innerHTML=f;$('dDel').style.visibility='hidden';$('ov').classList.add('on')}
@@ -1813,6 +1839,7 @@ function saveWset(){const k=cur.wset,v=id=>$('w_'+id)?.value.trim()||'';
   if(k==='notes')saveW({notes:$('w_notes').value});
   if(k==='countdown')saveW({cd:{title:v('title'),date:v('date')}});
   if(k==='chart'||k==='chart2')saveW({[k]:{m:v('m'),n:+v('n')}});
+  if(k==='bikes')saveW({bikes:{mode:v('mode'),sec:+v('sec')}});
   close()}
 function openImgList(k){cur={jar:true,ilist:k};const key=k==='frame'?'frame':'btns',ims=W()[key]||[];
   $('dTitle').textContent=HSEC[k][0];
@@ -1871,7 +1898,7 @@ function packHome(){const g=document.querySelector('.hgrid');packRO?.disconnect(
   run();packRO=new ResizeObserver(()=>{if(!packQ)packQ=requestAnimationFrame(run)});
   for(const it of g.children)for(const c of it.children)packRO.observe(c);packRO.observe(g)}
 /* arrange panel */
-function openArrange(){cur={jar:true,arr:true};drawArrange();$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
+function openArrange(){cur={jar:true,arr:true};$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');if(view==='home')packHome();drawArrange();requestAnimationFrame(()=>{if(cur?.arr)drawArrange()});document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
 function drawArrange(){const c=homeCfg();
   const ph=LAY()==='phone',own=!!setDoc().homeP;$('dlg').classList.add('arrw');
   const lab=k=>{const t=k in c.titles?c.titles[k]:'';return esc(t||HSEC[k][0])};
