@@ -32,6 +32,7 @@ input,textarea,select{font:inherit;width:100%;padding:10px 12px;border:1px solid
 .ghost{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
 .msg{color:var(--mut);font-size:15px;min-height:1.4em;margin:8px 0 0}
 .people{display:grid;gap:6px}.person{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.person small{color:var(--mut)}
+.cal{display:grid;gap:8px;margin-top:12px}.cal button,.cal a{font:600 16px Barlow,sans-serif;min-height:46px;border-radius:10px;border:0;background:var(--bg);color:var(--ink);display:grid;place-items:center;text-decoration:none;cursor:pointer}
 .final{background:var(--grn);color:var(--bg);border-radius:14px;padding:16px;margin-top:14px}.final b{font:700 26px/1.1 "Barlow Condensed",sans-serif;display:block}
 .tabs{display:flex;gap:6px;margin-top:6px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .small{color:var(--mut);font-size:13px;margin-top:22px}
@@ -80,7 +81,7 @@ function draw() {
   const W = p.options.filter(o => o.kind === 'when'), P = p.options.filter(o => o.kind === 'where');
   const fin = p.final || {}, fw = p.options.find(o => o.id === fin.when), fp = p.options.find(o => o.id === fin.where);
   app.innerHTML = `<p class="from">${esc(p.host)} is planning</p><h1>${esc(p.title)}</h1>${p.note ? `<div class="note">${esc(p.note)}</div>` : ''}
-    ${!open ? `<div class="final">It's decided<b>${esc([fw && lab(fw), fp && lab(fp)].filter(Boolean).join(' · ') || 'See you there')}</b></div>` : ''}
+    ${!open ? `<div class="final">It's decided<b>${esc([fw && lab(fw), fp && lab(fp)].filter(Boolean).join(' · ') || 'See you there')}</b>${fw?.day ? `<div class="cal"><button type="button" id="ics">Add to Apple / Outlook calendar</button><a id="gcal" href="${esc(gcal(p, fw, fp))}" target="_blank" rel="noopener">Add to Google Calendar</a></div>` : ''}</div>` : ''}
     ${open ? `<p class="msg" style="margin-top:14px">Tap what works for you, then send. You can change it any time from this link on this phone.</p>` : ''}
     ${W.length ? `<h2>When</h2>${W.map(opt).join('')}` : ''}${P.length ? `<h2>Where</h2>${P.map(opt).join('')}` : ''}
     ${open ? `<label for="nm">Your name</label><input id="nm" maxlength="40" autocomplete="given-name" value="${esc(mine?.name || me.name || '')}" placeholder="First name is fine">
@@ -95,8 +96,54 @@ function draw() {
     <p class="small">Your name, answers and comment are seen by ${esc(p.host)} and everyone with this link. No account needed.</p>`;
 }
 
+
+/* calendar: times are UK times; converted to UTC so they land right on any phone */
+function londonToUTC(day, time) {
+  const [y, m, d] = day.split('-').map(Number), [hh, mm] = (time || '00:00').split(':').map(Number);
+  let t = Date.UTC(y, m - 1, d, hh, mm);
+  for (let i = 0; i < 2; i++) {
+    const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t));
+    const g = k => +f.find(x => x.type === k).value;
+    const shown = Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'));
+    t -= shown - Date.UTC(y, m - 1, d, hh, mm);
+  }
+  return new Date(t);
+}
+const stamp = dt => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+const dayStr = day => day.replace(/-/g, '');
+const nextDay = day => { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10).replace(/-/g, ''); };
+function calTimes(fw) {
+  if (fw.start_time) { const s = londonToUTC(fw.day, fw.start_time); return { allDay: false, s: stamp(s), e: stamp(new Date(+s + 3 * 36e5)) }; }
+  return { allDay: true, s: dayStr(fw.day), e: nextDay(fw.day) };
+}
+function calNote(p) { return [p.note, `Planned with ${p.host}. Plan: ${location.href}`].filter(Boolean).join('\n\n'); }
+function gcal(p, fw, fp) {
+  const t = calTimes(fw), q = new URLSearchParams({ action: 'TEMPLATE', text: p.title, dates: `${t.s}/${t.e}`, details: calNote(p) });
+  if (fp?.label) q.set('location', fp.label);
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function icsText(p, fw, fp) {
+  const t = calTimes(fw), e = x => String(x || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tommy map//Hangouts//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+    `UID:${token}-${fw.id}@tommy-map`, `DTSTAMP:${stamp(new Date())}`,
+    t.allDay ? `DTSTART;VALUE=DATE:${t.s}` : `DTSTART:${t.s}`, t.allDay ? `DTEND;VALUE=DATE:${t.e}` : `DTEND:${t.e}`,
+    `SUMMARY:${e(p.title)}`, fp?.label ? `LOCATION:${e(fp.label)}` : '', `DESCRIPTION:${e(calNote(p))}`, `URL:${location.href}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Reminder', 'TRIGGER:-PT2H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean);
+  return L.join('\r\n') + '\r\n';
+}
+function saveIcs() {
+  const fin = plan.final || {}, fw = plan.options.find(o => o.id === fin.when), fp = plan.options.find(o => o.id === fin.where);
+  if (!fw?.day) return;
+  const name = (plan.title.replace(/[^\w\- ]+/g, '').trim() || 'hangout') + '.ics';
+  const blob = new Blob([icsText(plan, fw, fp)], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 5000);
+}
+
 app.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'ics') return saveIcs();
   if (b.dataset.o) { votes[b.dataset.o] = votes[b.dataset.o] === b.dataset.v ? undefined : b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', votes[b.dataset.o] === x.dataset.v)); return; }
   if (b.dataset.k) { sugKind = b.dataset.k; keepInputs(draw); return; }
   if (b.id === 'send') {
