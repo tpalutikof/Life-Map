@@ -124,7 +124,7 @@ button{cursor:pointer}
     </div></form>
   </div>
   <div class="wkhd" id="wkhd"><h2>Next 8 weeks</h2><button class="gear" type="button" data-new="event" style="margin:0">+ Plan something</button><a class="gear" href="#calendar" style="margin:0;display:inline-grid;place-items:center;text-decoration:none">Calendar</a></div><div id="weeks" class="weeks" aria-label="The next eight weeks"></div>
-  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div id="tabsent" aria-hidden="true"></div><nav class="tabs" id="tabs" aria-label="Sections"></nav>
 </div></header>
 
 <style>
@@ -577,6 +577,17 @@ body.hasbg main,body.hasbg .cover{--card:color-mix(in srgb,var(--card0) var(--ca
 body.hasbg .wk{background:color-mix(in srgb,var(--bg0) var(--cardop,100%),transparent)}
 body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.hasbg.frost .wk,body.hasbg.frost .cap{-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}
 .rgl{display:flex;align-items:center;gap:8px}.rgl input{flex:1}.rgl span{font-size:13px;color:var(--mut)}
+
+.cardbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+@media(min-width:701px){
+ .tabs.pinned{position:fixed;top:0;left:0;right:0;z-index:20;margin:0;padding:6px max(5vw,16px,calc((100vw - 1240px)/2));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgb(0 0 0/.18);animation:tabsin .18s ease-out}
+ .tabs.pinned a{color:var(--ink);font-size:18px;padding:7px 14px;border-radius:10px}
+ .tabs.pinned a[aria-current=page]{background:color-mix(in srgb,var(--acc) 20%,var(--bg))}
+ .tabs.pinned a:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+}
+.xppop{z-index:40}
+@keyframes tabsin{from{transform:translateY(-100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.tabs.pinned{animation:none}}
 #bgimg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--bg) var(--bgd,30%),transparent),color-mix(in srgb,var(--bg) var(--bgd,30%),transparent)),var(--bgi) center/cover no-repeat}
 body.hasbg::before{display:none}
 body.hasbg .cover,body.hasbg .cover.ph{background:transparent}
@@ -815,7 +826,7 @@ function vHome(){
   const w=by('wins').sort((a,b)=>(b.date||'')>(a.date||'')?1:-1);
   const strong=[...by('hobbies').map(x=>({x,h:hobHeat(x),k:'Hobby',n:hobDays(x).size+' sessions logged'})),...by('people').map(x=>({x,h:pplHeat(x),k:'Person',p:1,n:(s=>s?'seen '+ago(-dd(s)):'not logged yet')(seen(x))})),...(by('workout').length||by('plan').length?[{x:{id:'',title:'Training'},h:trainHeat(),k:'Exercise',n:by('workout').length+' workouts logged'}]:[]),...(by('phdlog').length?[{x:{id:'',title:'PhD momentum'},h:phdHeat(),k:'Research log',n:by('phdlog').length+' entries'}]:[])].sort((a,b)=>b.h-a.h).slice(0,7);
   const near=[...evRange(T(),add(T(),30)).map(e=>({e,n:Math.max(0,dd(e.date))})),...[...by('todo'),...by('phdtodo')].filter(x=>!x.done&&x.date&&dd(x.date)>=0&&dd(x.date)<=30).map(e=>({e,n:dd(e.date),todo:1}))].sort((a,b)=>a.n-b.n).slice(0,7);
-  const hot=`<section><div class="hd"><h2>What's hot</h2></div><p class="sub">How often you're doing each hobby and seeing each person. It cools off if you leave it.</p>${strong.map(({x,h,k,n,p})=>`<div class="hr">${p?avatar(x,28):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="tt" ${p?`data-pe`:`data-ed`}="${esc(x.id)}">${esc(x.title)}<span class="n">${k} · ${esc(n)}</span></span>${heatBar(h)}${heatTag(h)}</div>`).join('')}<p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`;
+  const hot=`<section class="cardbox"><div class="hd"><h2>What's hot</h2></div><p class="sub">How often you're doing each hobby and seeing each person. It cools off if you leave it.</p>${strong.map(({x,h,k,n,p})=>`<div class="hr">${p?avatar(x,28):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="tt" ${p?`data-pe`:`data-ed`}="${esc(x.id)}">${esc(x.title)}<span class="n">${k} · ${esc(n)}</span></span>${heatBar(h)}${heatTag(h)}</div>`).join('')}<p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`;
   const tds=[...by('todo'),...by('phdtodo')],ez=tds.filter(x=>!x.done&&x.easy).length,ezw=tds.filter(x=>x.done&&x.easy&&x.doneAt>=add(T(),-6)).length,open_=tds.filter(x=>!x.done&&(todoF!=='easy'||x.easy)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')),dn=tds.filter(x=>x.done).length;
   const todoBody=`<div class="hd hlf"><button class="chip" data-tf="all" aria-pressed="${todoF!=='easy'}">All</button><button class="chip ezc" data-tf="easy" aria-pressed="${todoF==='easy'}">Easy wins ${ez}</button>${dn?`<button class="chip" data-clearall>Clear ${dn} finished</button>`:''}</div>
   <form class="tadd" id="tadd" autocomplete="off"><input id="taddT" placeholder="Add something to do…" aria-label="New to-do"><input type="date" id="taddD" aria-label="Due date (optional)"><select id="taddS" aria-label="List"><option value="todo">Life</option><option value="phdtodo">PhD</option></select><label class="ezt"><input type="checkbox" id="taddE"> Easy win</label><button class="btn" type="submit">Add</button></form>
@@ -826,7 +837,7 @@ function vHome(){
   const glBody=quick('goals','Add a life goal…')+(gl.length?`<div class="tgrid">${gl.map(x=>`<div class="titem" style="--h:var(--grn)"><span class="bul" style="--c:var(--grn)"></span><span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span>${x.note?`<span class="n" style="display:block">${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}</div>`:'<p class="empty">The bigger picture goes here.</p>');
   const HL=[['todo','To do',open_.length],['inbox','Brain dump',inb.length],['goals','Goals',gl.length]];
   const todo=`<section class="htodo"><nav class="hls" aria-label="Lists">${HL.map(([k,l,n])=>`<button type="button" data-hl="${k}" aria-pressed="${homeList===k}">${l}<span>${n}</span></button>`).join('')}</nav>${homeList==='inbox'?inbBody:homeList==='goals'?glBody:todoBody}</section>`;
-  return homeSections({reminders:`<div id="nslot" class="nudges">${nudges()}</div>`,dice:diceHtml(),lists:todo,hot,jar:xpSection(),quests:`<section><div class="hd"><h2>Current quests</h2><button class="chip" data-new="quests">+ Quest</button></div><div class="qs">${qs||'<p class="empty">No quests yet.</p>'}</div></section>`});
+  return homeSections({reminders:`<div id="nslot" class="nudges">${nudges()}</div>`,dice:diceHtml(),lists:todo,hot,jar:xpSection(),quests:`<section class="cardbox"><div class="hd"><h2>Current quests</h2><button class="chip" data-new="quests">+ Quest</button></div><div class="qs">${qs||'<p class="empty">No quests yet.</p>'}</div></section>`});
 }
 
 function vCal(){
@@ -1611,6 +1622,12 @@ function applyTitles(){const t=homeCfg().titles||{};
     if(!h2)continue;
     if(!v){h2.hidden=true;const hd=h2.closest('.hd');if(hd&&![...hd.children].some(c=>c!==h2&&!c.hidden))hd.hidden=true;continue}
     const tn=[...h2.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=v+' ';else h2.prepend(v+' ')}}
+
+/* laptop: the section menu pins to the top once you scroll past it */
+{const sent=$('tabsent'),tabs=$('tabs'),wideQ=matchMedia('(min-width:701px)');
+ const set=on=>{on=on&&wideQ.matches;if(tabs.classList.contains('pinned')===on)return;sent.style.height=on?tabs.offsetHeight+'px':'';tabs.classList.toggle('pinned',on)};
+ new IntersectionObserver(([e])=>set(!e.isIntersecting&&e.boundingClientRect.top<0)).observe(sent);
+ wideQ.addEventListener?.('change',()=>set(sent.getBoundingClientRect().top<0))}
 /* arrange panel */
 function openArrange(){cur={jar:true,arr:true};drawArrange();$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
 function drawArrange(){const c=homeCfg();
