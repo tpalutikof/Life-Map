@@ -602,8 +602,9 @@ details.grp[open]{padding-bottom:12px}
  /* jar: just the jar, the number and the bar */
  .xpbox{padding:12px}
  .xpbox .gsel,.xpbox .xps .ln,.xpbox .kds,.xpbox>.sub,.xpbox .shelf,.xpbox .jarbtn span{display:none}
+ .xpbox .xps .ln:nth-child(3){display:flex;justify-content:space-between;font-size:14px}
  .xpbox .xpg{grid-template-columns:minmax(0,1fr);gap:4px;justify-items:center}
- .xpbox .jsvg{width:min(170px,100%)}
+ .xpbox .jsvg{width:min(180px,100%)}
  .xpbox .xps{width:100%;gap:4px}
  .xpbox .xbig{font-size:34px;text-align:center}
  .xpbox .xbig small{display:block;font-size:13px}
@@ -648,6 +649,7 @@ details.grp[open]{padding-bottom:12px}
 @container hs (max-width:200px){
  .hs h2{font-size:17px}
  .xpbox .jsvg{width:100%}
+ .xpbox .xps .ln:nth-child(3),.xpbox .xps .ln:nth-child(5){display:flex;justify-content:space-between;font-size:12px;white-space:nowrap;gap:4px}
  .xpbox .xbig{font-size:28px}
  [data-hs=quests] .q{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
  [data-hs=quests] .q .rg{grid-row:auto}
