@@ -1249,7 +1249,7 @@ function phoneHtml(){const P=window.mapPhone,needInstall=P.ios()&&!P.installed()
   </details><details class="grp"><summary>Map on your phone's calendar</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Your plans and deadlines show up in your phone's calendar and keep themselves up to date. Anyone with the link could see your plans, so keep it to yourself.</p>
   <div class="bkrow"><button type="button" class="ghost" id="calApple">iPhone / Mac calendar</button><button type="button" class="ghost" id="calGoogle">Google Calendar</button><button type="button" class="ghost" id="calCopy">Copy link</button></div>
   <button type="button" class="ghost" id="calNew" style="margin-top:6px">Make a new link</button><p class="n" id="calMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>
-  <label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="calDue" ${setDoc().caldue===false?'':'checked'}> Include deadlines</label><p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">Plans already in your phone's calendar are left out automatically. For anything else, open the plan and tick <i>Leave off my phone calendar</i>.</p>
+  <label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="calDue" ${setDoc().caldue===false?'':'checked'}> Include to-dos and PhD actions with a date</label><p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">Plans already in your phone's calendar are left out automatically. To keep a single plan, to-do or PhD action off it, open it and tick <i>Leave off my phone calendar</i>.</p>
   </details>${feedsHtml()}`}
 async function phoneState(){const P=window.mapPhone,on=$('pnOn');if(!on)return;const st=await P.state().catch(()=>'off'),m=$('pnMsg');
   on.hidden=st==='on'||st==='unsupported'||st==='denied';$('pnTest').hidden=$('pnOff').hidden=st!=='on';
@@ -1987,13 +1987,13 @@ const F={
   people:{name:'Person',f:[['img','Photo','img'],['title','Name'],['note','Who they are'],['every','Nudge me if I haven’t seen them in … days','num'],['last','Last saw them (if not on the calendar)','date'],['bday','Birthday (optional)','date']]},
   hobbies:{name:'Hobby',f:[['title','Hobby'],['skill','Skill it trains','skill'],['note','Notes'],['last','Last did it','date'],['img','Picture (optional)','img']]},
   quests:{name:'Quest',f:[['title','Quest'],['skill','Skill it trains when finished','skill'],['note','Next step','area'],['prog','Progress','range'],['img','Picture (optional)','img']]},
-  todo:{name:'To do',f:[['title','Task'],['date','By when (optional)','date'],['easy','Easy win: quick and low effort','check']]},
+  todo:{name:'To do',f:[['title','Task'],['date','By when (optional)','date'],['easy','Easy win: quick and low effort','check'],...(window.SITE?[['nophone','Leave off my phone calendar','check']]:[])]},
   goals:{name:'Life goal',f:[['title','Goal'],['note','Why it matters','area']]},
   wins:{name:'Good thing',f:[['title','Good thing'],['date','When','date'],['phd','PhD win','check']]},
   phdms:{name:'Milestone',f:[['title','Milestone'],['date','Date (leave blank if not set yet)','date'],['done','Done','check'],['note','Notes','area']]},
   stream:{name:'Workstream',f:[['title','Workstream'],['status','Status','status'],['note','Next step','area'],['prog','Progress','range'],['img','Picture (optional)','img']]},
   phdlog:{name:'Log entry',f:[['title','What happened'],['date','Date','date'],['kind','Type','logkind'],['note','Notes, results, actions','area']]},
-  phdtodo:{name:'PhD action',f:[['title','Action'],['date','Due (optional)','date'],['easy','Easy win: quick and low effort','check']]},
+  phdtodo:{name:'PhD action',f:[['title','Action'],['date','Due (optional)','date'],['easy','Easy win: quick and low effort','check'],...(window.SITE?[['nophone','Leave off my phone calendar','check']]:[])]},
   phdteam:{name:'Team member',f:[['title','Name'],['note','Role']]},
   settings:{name:'PhD details',f:[['phdTitle','Thesis topic'],['phdStart','PhD start date','date'],['phdEnd','Expected finish','date']]},
   inbox:{name:'Brain dump',f:[['title','Thought']]},

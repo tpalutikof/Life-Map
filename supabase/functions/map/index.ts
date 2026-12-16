@@ -112,7 +112,7 @@ export function buildIcs(items: Item[], nowStamp = stamp(new Date()), already: {
     if (desc) L.push(`DESCRIPTION:${esc(desc)}`);
     L.push("END:VEVENT");
   }
-  for (const x of items.filter((x) => st?.caldue !== false && (x.sec === "todo" || x.sec === "phdtodo") && x.date && !x.done && x.date >= from)) {
+  for (const x of items.filter((x) => st?.caldue !== false && (x.sec === "todo" || x.sec === "phdtodo") && x.date && !x.done && !x.nophone && x.date >= from)) {
     L.push("BEGIN:VEVENT", `UID:${x.id}@tommy-map-due`, `DTSTAMP:${nowStamp}`, `SUMMARY:${esc((x.sec === "phdtodo" ? "PhD due: " : "Due: ") + (x.title || ""))}`,
       `DTSTART;VALUE=DATE:${x.date!.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${addDays(x.date!, 1).replace(/-/g, "")}`, "TRANSP:TRANSPARENT", "END:VEVENT");
   }
