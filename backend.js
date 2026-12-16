@@ -191,6 +191,12 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return (await r.json()).sent;
     },
+    async ext() {
+      const { data } = await sb.auth.getSession();
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + data.session?.access_token }, body: JSON.stringify({ type: 'ext' }) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    },
     async calLink(fresh) {
       if (fresh) await sb.from('cal_tokens').delete().eq('owner', uid);
       let { data, error } = await sb.from('cal_tokens').select('token').maybeSingle();

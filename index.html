@@ -578,6 +578,11 @@ body.hasbg .wk{background:color-mix(in srgb,var(--bg0) var(--cardop,100%),transp
 body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.hasbg.frost .wk,body.hasbg.frost .cap{-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}
 .rgl{display:flex;align-items:center;gap:8px}.rgl input{flex:1}.rgl span{font-size:13px;color:var(--mut)}
 
+
+.feedadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:6px;margin-top:6px}.feedadd input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:0}
+@media(max-width:700px){.feedadd{grid-template-columns:minmax(0,1fr) auto}.feedadd #fdUrl{grid-column:1/-1;grid-row:2}}
+.feedrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.feedrow>i{width:12px;height:12px;border-radius:50%;flex:none}.feedrow>div{flex:1;min-width:0;display:grid}.feedrow small{color:var(--mut);font-size:13px}.fdhome{display:flex!important;align-items:center;gap:4px;font-weight:500!important;font-size:14px;margin:0!important}
+.fdhelp{margin-top:8px;font-size:14px}.fdhelp summary{cursor:pointer;font-weight:600}.fdhelp p{margin:6px 0;color:var(--mut)}
 .cardbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 @media(min-width:701px){
  .tabs.pinned{position:fixed;top:0;left:0;right:0;z-index:20;margin:0;padding:6px max(5vw,16px,calc((100vw - 1240px)/2));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgb(0 0 0/.18);animation:tabsin .18s ease-out}
@@ -713,7 +718,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor'];
+const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue'];
 const clean=o=>{const r={};for(const k of KEYS){const v=o[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))r[k]=v}return r};
 const AV=['#d9622b','#2f7d3e','#1d74b8','#c2366f','#7a5bc2','#a07a10','#0f8a83'];
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return AV[Math.abs(h)%AV.length]};
@@ -728,14 +733,16 @@ const get=id=>items.find(x=>x.id===id);
 const people=()=>by('people').sort((a,b)=>a.title.localeCompare(b.title));
 
 /* derived */
-function evRange(a,b){
+function evRange(a,b,home){
   const r=by('event').filter(e=>e.date&&e.date<=b&&(e.end||e.date)>=a);
+  if(extEv.length){const hid=new Set(extFeeds.filter(f=>f.home===false).map(f=>f.id));
+    for(const x of extEv)if(x.date<=b&&(x.end||x.date)>=a&&!(home&&hid.has(x.fid))&&!r.some(m=>m.date===x.date&&sameThing(m.title,x.title)))r.push({...x,ext:true})}
   for(const m of by('phdms'))if(m.date&&!m.done&&m.date>=a&&m.date<=b)r.push({...m,look:true});
   const y0=+a.slice(0,4),y1=+b.slice(0,4);
   for(const p of by('people'))if(p.bday)for(let y=y0;y<=y1;y++){const d=y+p.bday.slice(4);if(d>=a&&d<=b)r.push({id:'bd-'+p.id,bd:p.id,title:p.title+"'s birthday",date:d,people:[p.id],look:true})}
   return r.sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
 }
-const evCol=e=>e.bd?'var(--pnk)':e.look?'var(--cov)':e.people?.length?'var(--pnk)':e.hobby?'var(--grn)':'var(--blu)';
+const evCol=e=>e.ext?(e.col||'var(--mut)'):e.bd?'var(--pnk)':e.look?'var(--cov)':e.people?.length?'var(--pnk)':e.hobby?'var(--grn)':'var(--blu)';
 function seen(p){let d=p.last||'';for(const e of by('event'))if(e.date<=T()&&e.people?.includes(p.id)&&e.date>d)d=e.date;return d||null}
 function nextWith(p){return evRange(T(),add(T(),365)).find(e=>!e.bd&&e.people?.includes(p.id))}
 function hobLast(h){let d=h.last||'';for(const e of by('event'))if(e.hobby===h.id&&e.date<=T()&&e.date>d)d=e.date;return d||null}
@@ -820,7 +827,7 @@ function ring(f,c,label,sz=64){const r=sz/2-6,C=2*Math.PI*r;return `<svg class="
 const pav=e=>`<span class="avs">${(e.people||[]).map(get).filter(Boolean).map(p=>avatar(p,24)).join('')}</span>`;
 
 function vHome(){
-  const up=evRange(T(),add(T(),120)).slice(0,10);
+  const up=evRange(T(),add(T(),120),true).slice(0,10);
   const tix=up.length?up.map(e=>{const n0=dd(e.date),now=n0<0,n=Math.max(0,n0);const h=now?1:dueHeat(n);return `<button class="tic ${e.look?'look':''}" style="--c:${hc(h)}" ${e.bd?`data-pe="${esc(e.bd)}"`:`data-ev="${esc(e.id)}"`}><span class="num">${now?'Now':n===0?'Today':n===1?'Tmrw':n}${n>1?'<small>days</small>':''}</span><span class="tt">${esc(e.title)}</span><span class="dt">${e.end?(now?'until '+nice(e.end):nice(e.date)+' – '+nice(e.end)):nice(e.date)}${e.time?' · '+esc(e.time):''}</span>${heatBar(h)}${pav(e)}</button>`}).join(''):'<p class="empty">Nothing planned yet. Add something on the calendar.</p>';
   const qs=by('quests').map(q=>{const p=Math.max(0,Math.min(100,+q.prog||0));return `<div class="q">${q.img?`<img class="qimg" src="${blob(q.img)}" alt="">`:''}${ring(p/100,'var(--blu)',p+'%')}<span class="tt" data-ed="${esc(q.id)}">${esc(q.title)}</span><span class="n">${esc(q.note||'')}</span><div class="acts"><button class="chip" data-q="-" data-id="${esc(q.id)}">−10</button><button class="chip" data-q="+" data-id="${esc(q.id)}">+10</button>${p>=100?`<button class="chip pri" data-q="done" data-id="${esc(q.id)}">Done! Into the jar</button>`:''}</div></div>`}).join('');
   const w=by('wins').sort((a,b)=>(b.date||'')>(a.date||'')?1:-1);
@@ -849,7 +856,7 @@ function vCal(){
   const grid=cells.map(d=>{const s=ymd(d),list=evs.filter(e=>e.date<=s&&(e.end||e.date)>=s);
     return `<div class="day ${d.getMonth()!==m?'out':''} ${s===T()?'today':''} ${s===selDay&&!rangeMode?'sel':''} ${rangeA&&s===rangeA?'ra':''}" data-day="${s}" role="button" tabindex="0" aria-label="${nice(s)}"><span class="dn">${d.getDate()}</span>${list.slice(0,3).map(e=>`<button class="ev ${e.end?(s===e.date?'sp sp1':s===e.end?'sp sp2':'sp'):''}" style="--c:${evCol(e)}" ${e.bd?`data-pe="${esc(e.bd)}"`:`data-ev="${esc(e.id)}"`}>${e.time?esc(e.time)+' ':''}${esc(e.title)}</button>`).join('')}${list.length>3?`<span class="more">+${list.length-3} more</span>`:''}<span class="dots">${list.map(e=>`<i style="--c:${evCol(e)}"></i>`).join('')}</span></div>`}).join('');
   const dayEv=evRange(selDay,selDay);
-  const ag=dayEv.map(e=>`<div class="ag" style="--c:${evCol(e)}"><span class="tm">${e.time?esc(e.time):'All day'}</span><div><div class="tt" ${e.bd?`data-pe="${esc(e.bd)}"`:`data-ev="${esc(e.id)}"`}>${esc(e.title)}</div>${e.end?`<div class="n">${nice(e.date)} – ${nice(e.end)}</div>`:''}${e.note?`<div class="n">${esc(e.note)}</div>`:''}${e.hobby&&get(e.hobby)?`<div class="n">Hobby: ${esc(get(e.hobby).title)}</div>`:''}</div>${pav(e)}</div>`).join('');
+  const ag=dayEv.map(e=>`<div class="ag" style="--c:${evCol(e)}"><span class="tm">${e.time?esc(e.time):'All day'}</span><div><div class="tt" ${e.bd?`data-pe="${esc(e.bd)}"`:`data-ev="${esc(e.id)}"`}>${esc(e.title)}</div>${e.end?`<div class="n">${nice(e.date)} – ${nice(e.end)}</div>`:''}${e.ext?`<div class="n">${e.loc?esc(e.loc.split('\n')[0])+' · ':''}From ${esc(e.src)}</div>`:''}${e.note?`<div class="n">${esc(e.note)}</div>`:''}${e.hobby&&get(e.hobby)?`<div class="n">Hobby: ${esc(get(e.hobby).title)}</div>`:''}</div>${pav(e)}</div>`).join('');
   return `${rangeMode?`<p class="rhint">${rangeA?`From <b>${nice(rangeA)}</b>. Now tap the last day.`:'Tap the first day of your plan.'} <button class="chip" data-rng>Cancel</button></p>`:''}<div class="calhd"><h2>${MONL[m]} ${y}</h2><button class="chip pri" data-rng>${rangeMode?'Cancel':'Pick dates'}</button><button class="chip" data-cal="-1" aria-label="Previous month">‹ Prev</button><button class="chip" data-cal="0">Today</button><button class="chip" data-cal="1" aria-label="Next month">Next ›</button></div>
   <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="wd">${x}</div>`).join('')}${grid}</div>
   <section class="agenda"><div class="hd"><h2>${nice(selDay)}</h2><button class="chip pri" data-new="event" data-date="${selDay}">+ Add on this day</button></div>${ag||'<p class="empty">Nothing on this day. Tap a day on the calendar to see it here.</p>'}</section>`;
@@ -1056,7 +1063,7 @@ $('dFields').addEventListener('input',e=>{const i=e.target.closest('[data-cv]');
 $('dFields').addEventListener('click',e=>{if(e.target.id!=='cvreset'||!cur?.settings)return;cur.cx={};writeCustom(setDoc());drawPickers()});
 function openSettings(){const s=setDoc();cur={settings:true,skin:s.skin||'earthen',cover:s.cover,bg:LAY()==='phone'?s.bgP:s.bg,bgdim:s.bgdim??30,cardop:s.cardop??100,frost:!!s.frost,cx:{...((s.custom||{})[s.skin||'earthen']||{})}};const xw=s.xpw||{};
   $('dTitle').textContent='Customise';
-  $('dFields').innerHTML=`<label>Theme</label><div class="sk">${Object.entries(SKINS).map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${cur.skin===k}"><span class="sw">${v.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`).join('')}</div><label>Adjust this theme's colours</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div>${imgField(LAY()==='phone'?'Background photo (phone)':'Background photo (laptop)',cur.bg,'bg')}<p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">The page scrolls over it and the header goes see-through. ${LAY()==='phone'?'Set on your phone, so it\'s cropped to fit a phone screen. Your laptop can have its own.':'Phones use this too unless you set a phone one from your phone.'}</p><label for="bgdim">Darken the background</label><input type="range" id="bgdim" min="0" max="75" step="5" value="${cur.bgdim}" aria-label="Darken the background"><label for="cardop">See-through cards <span class="n" style="color:var(--mut);font-weight:400">(with a background photo)</span></label><div class="rgl"><span>Solid</span><input type="range" id="cardop" min="0" max="100" step="5" value="${100-cur.cardop}" aria-label="How see-through the cards are"><span>None</span></div><label class="ezt" style="margin-top:6px;width:max-content"><input type="checkbox" id="frost" ${cur.frost?'checked':''}> Frosted glass (blurs the photo behind cards)</label>${imgField('Header photo',s.cover,'cover')}<label>XP for each thing</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p><label>Backup</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div>${window.SITE?'<label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="bkKeep" checked> Keep this map\'s theme, layouts and backgrounds</label>':''}<p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>${window.mapPhone?phoneHtml():''}`;if(window.mapPhone)setTimeout(phoneState,0);
+  $('dFields').innerHTML=`<label>Theme</label><div class="sk">${Object.entries(SKINS).map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${cur.skin===k}"><span class="sw">${v.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`).join('')}</div><label>Adjust this theme's colours</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div>${imgField(LAY()==='phone'?'Background photo (phone)':'Background photo (laptop)',cur.bg,'bg')}<p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">The page scrolls over it and the header goes see-through. ${LAY()==='phone'?'Set on your phone, so it\'s cropped to fit a phone screen. Your laptop can have its own.':'Phones use this too unless you set a phone one from your phone.'}</p><label for="bgdim">Darken the background</label><input type="range" id="bgdim" min="0" max="75" step="5" value="${cur.bgdim}" aria-label="Darken the background"><label for="cardop">See-through cards <span class="n" style="color:var(--mut);font-weight:400">(with a background photo)</span></label><div class="rgl"><span>Solid</span><input type="range" id="cardop" min="0" max="100" step="5" value="${100-cur.cardop}" aria-label="How see-through the cards are"><span>None</span></div><label class="ezt" style="margin-top:6px;width:max-content"><input type="checkbox" id="frost" ${cur.frost?'checked':''}> Frosted glass (blurs the photo behind cards)</label>${imgField('Header photo',s.cover,'cover')}<label>XP for each thing</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p><label>Backup</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div>${window.SITE?'<label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="bkKeep" checked> Keep this map\'s theme, layouts and backgrounds</label>':''}<p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>${window.mapPhone?phoneHtml():''}`;if(window.mapPhone){setTimeout(phoneState,0);setTimeout(drawFeeds,0)}
   $('dDel').style.visibility='hidden';$('ov').classList.add('on');drawPickers()}
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b||!cur?.settings)return;cur.skin=b.dataset.sk;cur.cx={...((setDoc().custom||{})[cur.skin]||{})};previewSkin=cur.skin;for(const x of document.querySelectorAll('[data-sk]'))x.setAttribute('aria-pressed',x.dataset.sk===cur.skin);applySkin();drawPickers()});
 function saveSettings(){const bgk=LAY()==='phone'?'bgP':'bg',bgv=cur.bg,bgd=cur.bgdim,cop=cur.cardop,frs=cur.frost;const xw={};for(const i of document.querySelectorAll('[data-xpk]')){const v=i.value.trim();if(v!==''&&+v!==XK[i.dataset.xpk][1])xw[i.dataset.xpk]=Math.max(0,Math.round(+v))}const s0=setDoc(),s={...s0,[bgk]:bgv,bgdim:bgd,cardop:cop,frost:frs||undefined,skin:cur.skin,cover:cur.cover,xpw:xw,custom:{...(s0.custom||{}),[cur.skin]:cur.cx||{}}};previewSkin=null;cur=null;$('ov').classList.remove('on');put(s)}
@@ -1195,13 +1202,49 @@ document.addEventListener('click',e=>{if(e.target.id==='bkOut')exportBackup()});
 document.addEventListener('change',e=>{if(e.target.id==='bkIn'&&e.target.files[0])importBackup(e.target.files[0])});
 
 
+
+/* imported calendars (iCloud / Outlook links, read through the map's Supabase function) */
+const normT=t=>(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+function sameThing(a,b){const x=normT(a),y=normT(b);return !!x&&!!y&&(x===y||(Math.min(x.length,y.length)>=4&&(x.includes(y)||y.includes(x))))}
+let extEv=[],extFeeds=[],extAt=0,extErr={};
+try{const c=JSON.parse(localStorage.getItem('tlm-ext')||'null');if(c){extEv=c.ev||[];extFeeds=c.feeds||[];extAt=c.at||0}}catch(e){}
+async function loadExt(force){if(!window.mapPhone||!window.SB)return;if(!force&&Date.now()-extAt<15*60e3)return;
+  try{const {data:f}=await SB.from('cal_feeds').select('id,name,url,color,home').order('created_at');extFeeds=f||[];
+    if(!extFeeds.length){extEv=[]}else{const r=await mapPhone.ext();extEv=r.events||[];extErr=Object.fromEntries((r.feeds||[]).filter(x=>!x.ok).map(x=>[x.id,x.err]))}
+    extAt=Date.now();try{localStorage.setItem('tlm-ext',JSON.stringify({ev:extEv,feeds:extFeeds.map(({url,...x})=>x),at:extAt}))}catch(e){}
+    if(['home','calendar'].includes(view))render();drawFeeds()}catch(e){}}
+addEventListener('site-ready',()=>loadExt(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadExt()});
+const FCOL=['#6db3ec','#b58fd8','#6cc27b','#e6ae4a','#f07aa8'];
+function feedsHtml(){return `<label>Your calendars on the map</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Show events from your iPhone (iCloud), Outlook or Google calendars on the map. Read-only: change them in your calendar app. Plans that are in both only show once.</p>
+  <div id="feedList"></div>
+  <div class="feedadd"><input id="fdName" maxlength="40" placeholder="Name, e.g. Uni Outlook" aria-label="Calendar name"><input id="fdUrl" placeholder="Paste the calendar link (webcal:// or https://…)" aria-label="Calendar link"><button type="button" class="ghost" id="fdAdd">Add</button></div>
+  <details class="fdhelp"><summary>How to get the link</summary>
+  <p><b>iPhone (iCloud) calendar:</b> open Calendar, tap <i>Calendars</i>, tap ⓘ next to the calendar, turn on <i>Public Calendar</i>, then <i>Share Link… → Copy</i>.</p>
+  <p><b>Outlook (personal or uni):</b> on outlook.com or Outlook on the web, open Settings → Calendar → Shared calendars → Publish a calendar. Pick the calendar and <i>Can view all details</i>, press Publish, then copy the <i>ICS</i> link. Some universities switch this off; if there's no Publish option, that's why.</p>
+  <p><b>Google:</b> on calendar.google.com, Settings → the calendar → <i>Secret address in iCal format</i>.</p>
+  <p>Treat these links like a password: anyone with one can read that calendar.</p></details>
+  <p class="n" id="fdMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>`}
+function drawFeeds(){const L=$('feedList');if(!L)return;
+  L.innerHTML=extFeeds.length?extFeeds.map(f=>{const n=extEv.filter(e=>e.fid===f.id).length,err=extErr[f.id];return `<div class="feedrow"><i style="background:${esc(f.color||'var(--mut)')}"></i><div><b>${esc(f.name)}</b><small>${err?'Couldn’t read it: '+esc(err):n+' events in the next few months'}</small></div><label class="fdhome"><input type="checkbox" data-fdhome="${esc(f.id)}" ${f.home===false?'':'checked'}> Home</label><button type="button" class="chip" data-fdrm="${esc(f.id)}">Remove</button></div>`}).join(''):'<p class="n" style="font-size:14px;margin:0">None yet.</p>'}
+document.addEventListener('click',async e=>{const t=e.target;if(!window.SB)return;const m=$('fdMsg');
+  if(t.id==='fdAdd'){const name=$('fdName').value.trim()||'My calendar',url=$('fdUrl').value.trim();
+    if(!/^(webcal|https?):\/\//i.test(url)){m.textContent='That doesn’t look like a calendar link. It should start with webcal:// or https://';return}
+    t.disabled=true;m.textContent='Adding…';const {error}=await SB.from('cal_feeds').insert({name,url:url.replace(/^webcal:/i,'https:'),color:FCOL[extFeeds.length%FCOL.length]});t.disabled=false;
+    if(error){m.textContent='Couldn’t save it ('+error.message+'). Has the calendar setup been run in Supabase?';return}
+    $('fdName').value=$('fdUrl').value='';m.textContent='Reading your calendar…';await loadExt(true);m.textContent=extFeeds.some(f=>extErr[f.id])?'Saved, but one calendar couldn’t be read. Check its link.':'Added. Its events now show on your calendar.'}
+  const rm=t.closest?.('[data-fdrm]');if(rm){if(!confirm('Stop showing this calendar on the map?'))return;await SB.from('cal_feeds').delete().eq('id',rm.dataset.fdrm);await loadExt(true)}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset?.fdhome&&window.SB){await SB.from('cal_feeds').update({home:t.checked}).eq('id',t.dataset.fdhome);await loadExt(true)}
+  if(t.id==='calDue'){put({...setDoc(),caldue:t.checked?undefined:false})}});
 /* phone: notifications and calendar feed (website only) */
 function phoneHtml(){const P=window.mapPhone,needInstall=P.ios()&&!P.installed();
   return `<label>Notifications on this device</label><p class="n" id="pnMsg" style="color:var(--mut);font-size:14px;margin:0 0 6px">${needInstall?'On iPhone, notifications only work from the Home Screen app. In Safari tap Share, then Add to Home Screen, open the map from there and come back here.':'Hangout replies and suggestions, the day before and morning of each plan, an hour before timed plans, and deadlines 3 days before and on the day.'}</p>
   ${needInstall?'':`<div class="bkrow"><button type="button" class="ghost" id="pnOn">Turn on</button><button type="button" class="ghost" id="pnTest" hidden>Send a test</button><button type="button" class="ghost" id="pnOff" hidden>Turn off here</button></div>`}
   <label>Phone calendar</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Your plans and deadlines show up in your phone's calendar and keep themselves up to date. Anyone with the link could see your plans, so keep it to yourself.</p>
   <div class="bkrow"><button type="button" class="ghost" id="calApple">iPhone / Mac calendar</button><button type="button" class="ghost" id="calGoogle">Google Calendar</button><button type="button" class="ghost" id="calCopy">Copy link</button></div>
-  <button type="button" class="ghost" id="calNew" style="margin-top:6px">Make a new link</button><p class="n" id="calMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>`}
+  <button type="button" class="ghost" id="calNew" style="margin-top:6px">Make a new link</button><p class="n" id="calMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>
+  <label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="calDue" ${setDoc().caldue===false?'':'checked'}> Include deadlines</label><p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">Plans already in your phone's calendar are left out automatically. For anything else, open the plan and tick <i>Leave off my phone calendar</i>.</p>
+  ${feedsHtml()}`}
 async function phoneState(){const P=window.mapPhone,on=$('pnOn');if(!on)return;const st=await P.state().catch(()=>'off'),m=$('pnMsg');
   on.hidden=st==='on'||st==='unsupported'||st==='denied';$('pnTest').hidden=$('pnOff').hidden=st!=='on';
   if(st==='on')m.textContent='On for this device. Hangout replies, upcoming plans and deadlines will arrive here.';
@@ -1917,7 +1960,7 @@ function weeks(){
   const t=today(),mon=add(T(),-((t.getDay()+6)%7));let out='';
   for(let w=0;w<8;w++){
     const a=add(mon,7*w),b=add(a,6),from=a<T()?T():a;
-    const L=evRange(from,b).map(e=>({e,d:e.date<from?from:e.date,ms:e.sec==='phdms'}));
+    const L=evRange(from,b,true).map(e=>({e,d:e.date<from?from:e.date,ms:e.sec==='phdms'}));
     for(const x of [...by('todo'),...by('phdtodo')])if(!x.done&&x.date&&x.date>=from&&x.date<=b)L.push({e:x,d:x.date,td:1});
     L.sort((p,q)=>p.d.localeCompare(q.d));
     const heat=dueHeat(Math.max(0,dd(a))),nm=w===0?'This week':w===1?'Next week':`w/c ${pd(a).getDate()} ${MON[pd(a).getMonth()]}`;
@@ -1934,7 +1977,7 @@ function weeks(){
 
 /* editor */
 const F={
-  event:{name:'Plan',f:[['title','What'],['date','Date (or first day)','date'],['end','Last day (optional, for multi-day plans)','date'],['time','Time (optional)','time'],['people','Who with','people'],['hobby','Hobby (optional)','hobby'],['look','Something to look forward to','check'],['note','Notes','area']]},
+  event:{name:'Plan',f:[['title','What'],['date','Date (or first day)','date'],['end','Last day (optional, for multi-day plans)','date'],['time','Time (optional)','time'],['people','Who with','people'],['hobby','Hobby (optional)','hobby'],['look','Something to look forward to','check'],...(window.SITE?[['nophone','Leave off my phone calendar (it’s already in there)','check']]:[]),['note','Notes','area']]},
   people:{name:'Person',f:[['img','Photo','img'],['title','Name'],['note','Who they are'],['every','Nudge me if I haven’t seen them in … days','num'],['last','Last saw them (if not on the calendar)','date'],['bday','Birthday (optional)','date']]},
   hobbies:{name:'Hobby',f:[['title','Hobby'],['skill','Skill it trains','skill'],['note','Notes'],['last','Last did it','date'],['img','Picture (optional)','img']]},
   quests:{name:'Quest',f:[['title','Quest'],['skill','Skill it trains when finished','skill'],['note','Next step','area'],['prog','Progress','range'],['img','Picture (optional)','img']]},
@@ -2010,7 +2053,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#ov'))return;
   const q=s=>e.target.closest(s);let b;
   if(b=q('[data-new]')){const s=b.dataset.new;newItem(s,s==='event'?{date:b.dataset.date||(view==='calendar'?selDay:T())}:s==='wins'?{date:T(),...(b.dataset.phdwin!==undefined?{phd:true}:{})}:s==='people'?{every:21}:s==='phdlog'?{date:T(),kind:'lab'}:s==='stream'?{status:'active'}:s==='bike'?{status:'project'}:{});return}
-  if(b=q('[data-ev]')){const it=get(b.dataset.ev);if(it)open(it);return}
+  if(b=q('[data-ev]')){const it=get(b.dataset.ev);if(it)open(it);else{const x=extEv.find(z=>z.id===b.dataset.ev);if(x)toast(`${x.title} · ${nice(x.date)}${x.time?' at '+x.time:''}${x.loc?' · '+x.loc.split('\n')[0]:''}. From ${x.src}: change it in your calendar app.`,false)}return}
   if(b=q('[data-pe]')){const it=get(b.dataset.pe);if(it)open(it);return}
   if(b=q('[data-ed]')){const it=get(b.dataset.ed);if(it)open(it);return}
   if(b=q('[data-cal]')){const v=+b.dataset.cal;if(v===0){const t=today();calM=new Date(t.getFullYear(),t.getMonth(),1);selDay=T()}else calM=new Date(calM.getFullYear(),calM.getMonth()+v,1);render();return}
