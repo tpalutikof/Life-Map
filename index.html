@@ -588,7 +588,7 @@ body.decor #view,body.decor #nudges{pointer-events:none}
 .msnb small{color:#3fb85f;font-weight:600}
 .msnmsg{margin:2px 0 0;font-style:italic;overflow-wrap:anywhere}
 .msnr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:15px}.msnr dt{color:var(--mut)}.msnr dd{margin:0;overflow-wrap:anywhere}
-.pfr{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000;border:6px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);transform:rotate(-1deg)}
+.pframe{cursor:pointer}.pfr{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000;border:6px solid var(--pfc,#fff);box-shadow:0 3px 10px rgba(0,0,0,.25);transform:rotate(-1deg)}
 .pfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.pfr img.on{opacity:1}
 .paper{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:28px;padding:4px 10px;background:repeating-linear-gradient(transparent 0 27px,color-mix(in srgb,var(--blu) 25%,transparent) 27px 28px);border-left:2px solid color-mix(in srgb,var(--pnk) 50%,transparent);min-height:84px}
 .cdn{font:700 64px/1 "Barlow Condensed",sans-serif;color:var(--acc)}.cdn small{font:500 16px Barlow,sans-serif;color:var(--mut);margin-left:6px}
@@ -612,6 +612,8 @@ body.decor #view,body.decor #nudges{pointer-events:none}
 .odo{display:flex;gap:3px}.odo span{font:700 30px/1 "Silkscreen",monospace;background:#111;color:#7CFC00;padding:6px 6px;border-radius:4px;box-shadow:inset 0 -6px 0 rgba(255,255,255,.06),inset 0 2px 4px rgba(0,0,0,.6)}
 .ilist{display:flex;flex-wrap:wrap;gap:8px}.ilist span{position:relative}.ilist img{height:80px;width:auto;border-radius:8px;display:block}.ilist.buttons img{height:31px;image-rendering:pixelated}
 .ilist button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--pnk);color:#fff;font-weight:700}
+.arow{flex-wrap:wrap}.aname{flex:1;min-width:0}.atitle{flex-basis:100%;margin-left:30px!important;max-width:calc(100% - 30px);font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+.fcols{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fcols button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.fcols button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.fcols input[type=color]{width:44px;height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
 .arow{display:flex!important;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line);margin:0!important;font-weight:500!important;font-size:15px!important}
 .arow span{flex:1;min-width:0}.arow.off span{color:var(--mut)}
 .arow input[type=checkbox]{width:22px!important;height:22px;min-height:0!important;accent-color:var(--acc)}
@@ -1517,14 +1519,14 @@ const SZN={s:'Small',m:'Medium',l:'Large'};
 const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:HSEC[k][1]};
 const HDEF=['reminders','dice','lists','hot','jar','quests'];
 function homeCfg(){const h=setDoc().home||{};const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
-  return{order,hidden:h.hidden||Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false}}
+  return{order,hidden:h.hidden||Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false,titles:h.titles||{}}}
 const W=()=>setDoc().w||{};
 function saveW(patch){const s=setDoc();put({...s,w:{...(s.w||{}),...patch}})}
-function saveHome(patch){const s=setDoc(),c=homeCfg();put({...s,home:{order:c.order,hidden:c.hidden,size:c.size,side:c.side,weeks:c.weeks,...patch}})}
+function saveHome(patch){const s=setDoc(),c=homeCfg();put({...s,home:{order:c.order,hidden:c.hidden,size:c.size,side:c.side,weeks:c.weeks,titles:c.titles,...patch}})}
 const wHead=(t,k)=>`<div class="hd"><h2>${t}</h2><button class="chip" data-wedit="${k}">Edit</button></div>`;
 function wStatus(){const s=W().status||{};const rows=[['Listening to',s.music],['Reading',s.reading],['Playing',s.playing],['Mood',s.mood]].filter(r=>r[1]);
   return `<section class="msn">${wHead('Status','status')}<div class="msnb"><span class="msnav">${avatar({title:'Tommy',img:s.img},52)}<i class="msndot"></i></span><div><b>Tommy</b> <small>(Online)</small><p class="msnmsg">${s.msg?esc(s.msg):'<span style="color:var(--mut)">Set a personal message…</span>'}</p></div></div>${rows.length?`<dl class="msnr">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}</section>`}
-function wFrame(){const ims=W().frame||[];return `<section class="pframe">${wHead('Photo frame','frame')}${ims.length?`<div class="pfr">${ims.map((id,i)=>`<img src="${blob(id)}" alt="" class="${i===0?'on':''}">`).join('')}</div>`:'<p class="empty">Add a few photos and they’ll slowly cycle here.</p>'}</section>`}
+function wFrame(){const w=W(),ims=w.frame||[];return `<section class="pframe" data-wedit="frame" title="Tap to edit the photo frame" style="--pfc:${esc(w.frameCol||'#ffffff')}">${ims.length?`<div class="pfr">${ims.map((id,i)=>`<img src="${blob(id)}" alt="" class="${i===0?'on':''}">`).join('')}</div>`:'<p class="empty">Add a few photos and they’ll slowly cycle here.</p>'}</section>`}
 function wNotes(){const n=W().notes||'';return `<section class="wnotes">${wHead('Notes','notes')}<div class="paper">${n?esc(n):'<span style="color:var(--mut)">Quotes, lyrics, scribbles…</span>'}</div></section>`}
 function wCount(){const c=W().cd||{};const n=c.date?dd(c.date):null;return `<section class="wcd">${wHead('Countdown','countdown')}${c.date?`<div class="cdn">${n<0?'0':n}<small>${n===1?'day':'days'}</small></div><p class="cdt">${n<0?'Done: ':'until '}<b>${esc(c.title||'the big day')}</b> · ${nice(c.date)}</p>`:'<p class="empty">Pick a date to count down to.</p>'}</section>`}
 function wButtons(){const ims=W().btns||[];return `<section class="wbtn" data-wedit="buttons" title="Tap to edit buttons">${ims.length?`<div class="bwall">${ims.map(id=>`<img src="${blob(id)}" alt="">`).join('')}</div>`:'<p class="empty">Add tiny 88×31 buttons, blinkies or badges. Save them from retro archives and upload here.</p>'}</section>`}
@@ -1543,7 +1545,7 @@ function homeSections(parts){const c=homeCfg();
 let counted=false;
 function countVisit(){if(counted||mode!=='db'||homeCfg().hidden.includes('counter'))return;counted=true;const c=get('counter');put({id:'counter',sec:'counter',n:(c?.n||0)+1})}
 /* photo frame rotation */
-setInterval(()=>{if(view!=='home'||document.hidden)return;const f=document.querySelector('.pfr');if(!f||f.children.length<2)return;const on=f.querySelector('.on'),nx=on?.nextElementSibling||f.firstElementChild;on?.classList.remove('on');nx.classList.add('on')},6000);
+let frameAt=Date.now();setInterval(()=>{if(view!=='home'||document.hidden)return;const f=document.querySelector('.pfr');if(!f||f.children.length<2)return;if(Date.now()-frameAt<(+W().frameSec||10)*1000)return;frameAt=Date.now();const on=f.querySelector('.on'),nx=on?.nextElementSibling||f.firstElementChild;on?.classList.remove('on');nx.classList.add('on')},500);
 
 /* widget editors */
 function openW(k){
@@ -1560,7 +1562,10 @@ function saveWset(){const k=cur.wset,v=id=>$('w_'+id)?.value.trim()||'';
   close()}
 function openImgList(k){cur={jar:true,ilist:k};const key=k==='frame'?'frame':'btns',ims=W()[key]||[];
   $('dTitle').textContent=HSEC[k][0];
-  $('dFields').innerHTML=`<p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">${k==='frame'?'Photos cycle every few seconds.':'Tiny images stay pixel-sharp. GIFs keep their animation.'}</p><div class="ilist ${k}">${ims.map((id,i)=>`<span><img src="${blob(id)}" alt=""><button type="button" data-irm="${i}" aria-label="Remove">×</button></span>`).join('')}</div>
+  const fw=W(),fsec=+fw.frameSec||10,fcol=fw.frameCol||'#ffffff';
+  const fset=k==='frame'?`<label for="fSec">Time on each photo</label><select id="fSec" data-fset="frameSec">${[[5,'5 seconds'],[10,'10 seconds'],[20,'20 seconds'],[30,'30 seconds'],[60,'1 minute'],[300,'5 minutes']].map(([v,l])=>`<option value="${v}" ${v===fsec?'selected':''}>${l}</option>`).join('')}</select>
+  <label>Border colour</label><div class="fcols">${['#ffffff','#f3e6cf','#1d1a17','#b9541d','#7a4a93','#6c8a65','#6db3ec','#f07aa8'].map(c=>`<button type="button" data-fcol="${c}" style="background:${c}" aria-label="Border ${c}" aria-pressed="${c===fcol}"></button>`).join('')}<input type="color" data-fset="frameCol" value="${esc(fcol)}" aria-label="Any colour"></div><label style="margin-top:12px">Photos</label>`:'';
+  $('dFields').innerHTML=fset+`<p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">${k==='frame'?'Add a few photos and they slowly cycle.':'Tiny images stay pixel-sharp. GIFs keep their animation.'}</p><div class="ilist ${k}">${ims.map((id,i)=>`<span><img src="${blob(id)}" alt=""><button type="button" data-irm="${i}" aria-label="Remove">×</button></span>`).join('')}</div>
   <label class="ghost" style="display:inline-grid;place-items:center;margin-top:10px;cursor:pointer;font-weight:600">Add images<input type="file" accept="image/*" multiple hidden data-iadd="${key}"></label><p class="n" id="imgMsg" style="color:var(--mut);font-size:14px"></p>`;
   $('dDel').style.visibility='hidden';$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Close';$('dCancel').style.display='none'}
 $('dFields').addEventListener('change',async e=>{const t=e.target.closest('[data-iadd]');if(!t||!cur?.ilist)return;if(!assets){$('imgMsg').textContent='Uploads aren’t available right now.';return}
@@ -1570,21 +1575,36 @@ $('dFields').addEventListener('change',async e=>{const t=e.target.closest('[data
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-irm]');if(!b||!cur?.ilist)return;const key=cur.ilist==='frame'?'frame':'btns',a=[...(W()[key]||[])];a.splice(+b.dataset.irm,1);saveW({[key]:a});const k=cur.ilist;setTimeout(()=>openImgList(k),50)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wedit]');if(b&&!e.target.closest('#ov'))openW(b.dataset.wedit)});
 
+
+$('dFields').addEventListener('change',e=>{const t=e.target.closest('[data-fset]');if(!t||cur?.ilist!=='frame')return;saveW({[t.dataset.fset]:t.dataset.fset==='frameSec'?+t.value:t.value});frameAt=Date.now();if(t.type==='color')for(const b of document.querySelectorAll('[data-fcol]'))b.setAttribute('aria-pressed',b.dataset.fcol===t.value)});
+$('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-fcol]');if(!b||cur?.ilist!=='frame')return;saveW({frameCol:b.dataset.fcol});for(const x of document.querySelectorAll('[data-fcol]'))x.setAttribute('aria-pressed',x===b);const ci=document.querySelector('[data-fset=frameCol]');if(ci)ci.value=b.dataset.fcol});
+/* card titles: rename or hide any Home card's heading (Arrange Home) */
+const NOTITLE=['frame','buttons'];
+function applyTitles(){const t=homeCfg().titles||{};
+  for(const el of document.querySelectorAll('[data-hs]')){const k=el.dataset.hs;if(!(k in t))continue;const v=t[k];
+    let h2=el.querySelector('.hd h2,h2');
+    if(!h2&&v){el.firstElementChild?.insertAdjacentHTML('afterbegin',`<div class="hd"><h2></h2></div>`);h2=el.querySelector('h2')}
+    if(!h2)continue;
+    if(!v){h2.hidden=true;const hd=h2.closest('.hd');if(hd&&![...hd.children].some(c=>c!==h2&&!c.hidden))hd.hidden=true;continue}
+    const tn=[...h2.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=v+' ';else h2.prepend(v+' ')}}
 /* arrange panel */
 function openArrange(){cur={jar:true,arr:true};drawArrange();$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
 function drawArrange(){const c=homeCfg();
-  $('dFields').innerHTML=`<p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Like iPhone widgets: Small is a quarter of the width on a laptop and half on a phone, Medium is half on a laptop and full width on a phone, Large always fills the row. Left or Right picks which side a smaller one sits on, leaving space beside it.</p>
+  $('dFields').innerHTML=`<p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Edit a card's title in its box, or clear the box to hide the title. Like iPhone widgets: Small is a quarter of the width on a laptop and half on a phone, Medium is half on a laptop and full width on a phone, Large always fills the row. Left or Right picks which side a smaller one sits on, leaving space beside it.</p>
   <label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span>Next 8 weeks (in the header)</span></label>
-  ${c.order.map((k,i)=>{const on=!c.hidden.includes(k),sz=szOf(c,k);return `<div class="arow ${on?'':'off'}"><input type="checkbox" data-ashow="${k}" ${on?'checked':''} aria-label="Show ${HSEC[k][0]}"><span>${HSEC[k][0]}</span><button type="button" class="chip" data-asize="${k}" aria-label="Size">${SZN[sz]}</button><button type="button" class="chip" data-aside="${k}" ${sz==='l'?'disabled':''} aria-label="Side">${c.side[k]==='r'?'Right':'Left'}</button><button type="button" class="chip" data-amv="${k}:-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" class="chip" data-amv="${k}:1" ${i===c.order.length-1?'disabled':''} aria-label="Move down">↓</button></div>`}).join('')}
+  ${c.order.map((k,i)=>{const on=!c.hidden.includes(k),sz=szOf(c,k);return `<div class="arow ${on?'':'off'}"><input type="checkbox" data-ashow="${k}" ${on?'checked':''} aria-label="Show ${HSEC[k][0]}"><span class="aname">${HSEC[k][0]}</span><button type="button" class="chip" data-asize="${k}" aria-label="Size">${SZN[sz]}</button><button type="button" class="chip" data-aside="${k}" ${sz==='l'?'disabled':''} aria-label="Side">${c.side[k]==='r'?'Right':'Left'}</button><button type="button" class="chip" data-amv="${k}:-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" class="chip" data-amv="${k}:1" ${i===c.order.length-1?'disabled':''} aria-label="Move down">↓</button><input class="atitle" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" aria-label="Title shown on ${HSEC[k][0]}" maxlength="40"></div>`}).join('')}
   <button type="button" class="ghost" data-areset style="margin-top:10px">Reset to default layout</button>`}
+const HT0={status:'Status',notes:'Notes',countdown:'Countdown',strava:'Runs & rides',counter:'Visits',jar:'This week’s jar',hot:'What\'s hot',quests:'Current quests',reminders:'Reminders',dice:'',lists:''};
+function htitle(k){const s=document.querySelector(`[data-hs="${k}"]`);if(!s)return k in HT0?HT0[k]:HSEC[k][0];const el=s.querySelector('h2');const tn=el&&[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return tn?tn.textContent.trim():''}
 $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=homeCfg();
   if(b=e.target.closest('[data-amv]')){const[k,d]=b.dataset.amv.split(':'),o=[...c.order],i=o.indexOf(k),j=i+ +d;[o[i],o[j]]=[o[j],o[i]];saveHome({order:o});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-asize]')){const k=b.dataset.asize,sz=szOf(c,k),nx={s:'m',m:'l',l:'s'}[sz];saveHome({size:{...c.size,[k]:nx}});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-aside]')){const k=b.dataset.aside;saveHome({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
-  else if(e.target.closest('[data-areset]')){saveHome({order:[...HDEF],hidden:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:{},side:{},weeks:true});setTimeout(drawArrange,30)}});
+  else if(e.target.closest('[data-areset]')){saveHome({order:[...HDEF],hidden:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:{},side:{},weeks:true,titles:{}});setTimeout(drawArrange,30)}});
 $('dFields').addEventListener('change',e=>{if(!cur?.arr)return;let t;const c=homeCfg();
   if(t=e.target.closest('[data-ashow]')){const k=t.dataset.ashow;let hd=c.hidden.filter(x=>x!==k);if(!t.checked)hd.push(k);let o=c.order;if(t.checked&&c.hidden.includes(k)){const r=c.order.filter(x=>x!==k);let at=0;r.forEach((x,i)=>{if(!c.hidden.includes(x))at=i+1});o=[...r.slice(0,at),k,...r.slice(at)]}saveHome({hidden:hd,order:o});setTimeout(drawArrange,30)}
-  else if(e.target.closest('[data-aweeks]'))saveHome({weeks:e.target.checked})});
+  else if(e.target.closest('[data-aweeks]'))saveHome({weeks:e.target.checked});
+  else if(t=e.target.closest('[data-atitle]'))saveHome({titles:{...c.titles,[t.dataset.atitle]:t.value.trim()}})});
 
 /* stickers */
 let decor=false,selStk=null;
@@ -1717,7 +1737,10 @@ async function routeFrom(name,getBuf,getText){try{
   if(/\.fit\.gz$/i.test(name))return thinPoly(fitPoints(await gunzipBuf(await getBuf())));
   }catch(e){}return''}
 async function gunzipText(buf){const ds=new DecompressionStream('gzip');const st=new Blob([buf]).stream().pipeThrough(ds);return await new Response(st).text()}
-function loadJSZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((ok,no)=>{const s=document.createElement('script');s.src=window.SITE?'vendor/jszip.min.js':'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=()=>no(new Error('zip'));document.head.append(s)})}
+function loadJSZip(){if(window.JSZip)return Promise.resolve(window.JSZip);
+  const src=[...(window.SITE?['vendor/jszip.min.js']:[]),'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'];
+  const one=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=()=>window.JSZip?ok(window.JSZip):no(new Error('zip'));s.onerror=()=>{s.remove();no(new Error('zip'))};document.head.append(s)});
+  return src.reduce((p,u)=>p.catch(()=>one(u)),Promise.reject()).catch(()=>{throw new Error('the zip reader could not load. Check your internet connection and try again.')})}
 function openStravaImport(){cur={jar:true,simp:true};$('dTitle').textContent='Import activities';
   $('dFields').innerHTML=`<p style="margin:0 0 8px">Choose your Strava export <b>zip</b> or the <b>activities.csv</b> inside it. Only the activities list is read. Activities you already have are skipped.</p>
   <label for="simpBack">How far back</label><select id="simpBack"><option value="90">Last 3 months</option><option value="365" selected>Last year</option><option value="100000">Everything</option></select>
@@ -1801,7 +1824,7 @@ $('weeks').style.display=$('wkhd').style.display=view==='home'?'':'none';
   if(mode==='wait')return;
   $('nudges').innerHTML=view==='home'?'':nudges();
   $('view').innerHTML=subTabs()+(view==='calendar'?vCal():view==='people'?vPeople():view==='hangouts'?vHang():view==='hobbies'?vHob():view==='training'?stravaSection()+vTrain():view==='cooking'?vCook():view==='garage'?vGarage():view==='phd'?vPhd():view==='skills'?vSkills():view==='ach'?vAch():view==='weeks'?vWeeks():view==='lists'?vLists():vHome());
-  if(view==='home'){$('weeks').innerHTML=weeks();const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
+  if(view==='home'){applyTitles();$('weeks').innerHTML=weeks();const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
   setTimeout(checkAch,0);
   drawStickers();countVisit();
   {const wk=homeCfg().weeks&&view==='home';$('weeks').style.display=$('wkhd').style.display=wk?'':'none'}
