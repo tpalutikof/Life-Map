@@ -570,6 +570,17 @@ body{background:transparent}
 .stk{position:absolute;z-index:0;pointer-events:none;transform-origin:50% 50%;touch-action:none}
 .stk.front{z-index:3}
 .stk img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+
+
+:root{--card0:var(--card);--bg0:var(--bg)}
+body.hasbg main,body.hasbg .cover{--card:color-mix(in srgb,var(--card0) var(--cardop,100%),transparent)}
+body.hasbg .wk{background:color-mix(in srgb,var(--bg0) var(--cardop,100%),transparent)}
+body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.hasbg.frost .wk,body.hasbg.frost .cap{-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}
+.rgl{display:flex;align-items:center;gap:8px}.rgl input{flex:1}.rgl span{font-size:13px;color:var(--mut)}
+#bgimg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--bg) var(--bgd,30%),transparent),color-mix(in srgb,var(--bg) var(--bgd,30%),transparent)),var(--bgi) center/cover no-repeat}
+body.hasbg::before{display:none}
+body.hasbg .cover,body.hasbg .cover.ph{background:transparent}
+body.hasbg .cover h1,body.hasbg .cover .jar{text-shadow:0 2px 10px rgb(0 0 0/.55)}
 body.decor .stk{pointer-events:auto;cursor:grab;outline:1px dashed color-mix(in srgb,var(--ink) 45%,transparent)}
 body.decor .stk.sel{outline:2px solid var(--acc);z-index:6}
 body.decor #view,body.decor #nudges{pointer-events:none}
@@ -612,7 +623,7 @@ body.decor #view,body.decor #nudges{pointer-events:none}
 .odo{display:flex;gap:3px}.odo span{font:700 30px/1 "Silkscreen",monospace;background:#111;color:#7CFC00;padding:6px 6px;border-radius:4px;box-shadow:inset 0 -6px 0 rgba(255,255,255,.06),inset 0 2px 4px rgba(0,0,0,.6)}
 .ilist{display:flex;flex-wrap:wrap;gap:8px}.ilist span{position:relative}.ilist img{height:80px;width:auto;border-radius:8px;display:block}.ilist.buttons img{height:31px;image-rendering:pixelated}
 .ilist button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--pnk);color:#fff;font-weight:700}
-.arow{flex-wrap:wrap}.aname{flex:1;min-width:0}.atitle{flex-basis:100%;margin-left:30px!important;max-width:calc(100% - 30px);font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+.arow{flex-wrap:wrap}.aname{flex:1;min-width:0}.lnote{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:15px}.atitle{flex-basis:100%;margin-left:30px!important;max-width:calc(100% - 30px);font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
 .fcols{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.fcols button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.fcols button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.fcols input[type=color]{width:44px;height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
 .arow{display:flex!important;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line);margin:0!important;font-weight:500!important;font-size:15px!important}
 .arow span{flex:1;min-width:0}.arow.off span{color:var(--mut)}
@@ -691,7 +702,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear'];
+const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost'];
 const clean=o=>{const r={};for(const k of KEYS){const v=o[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))r[k]=v}return r};
 const AV=['#d9622b','#2f7d3e','#1d74b8','#c2366f','#7a5bc2','#a07a10','#0f8a83'];
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return AV[Math.abs(h)%AV.length]};
@@ -972,6 +983,9 @@ const SKINS={earthen:{n:'Earthen',c:['#b9541d','#2e1f15','#c28417','#7a4a93','#6
 const setDoc=()=>items.find(x=>x.id==='settings')||{id:'settings',sec:'settings'};
 let previewSkin=null;
 function applySkin(){const s=setDoc();let sk=previewSkin||s.skin||'earthen';if(!SKINS[sk])sk='earthen';document.documentElement.dataset.skin=sk;writeCustom(s);try{localStorage.setItem('tlm-skin',sk)}catch(e){}
+  {const pv=cur?.settings,bid=pv&&'bg' in cur?cur.bg:(LAY()==='phone'?(s.bgP||s.bg):s.bg),dim=pv&&cur.bgdim!=null?cur.bgdim:(s.bgdim??30),cop=pv&&cur.cardop!=null?cur.cardop:(s.cardop??100),fr=pv&&cur.frost!=null?cur.frost:!!s.frost;document.body.style.setProperty('--cardop',cop+'%');document.body.classList.toggle('frost',fr&&cop<100);let L=$('bgimg');
+   if(bid){if(!L){L=document.createElement('div');L.id='bgimg';L.setAttribute('aria-hidden','true');document.body.prepend(L)}L.style.setProperty('--bgi',`url("${blob(bid)}")`);L.style.setProperty('--bgd',dim+'%');document.body.classList.add('hasbg')}
+   else{L?.remove();document.body.classList.remove('hasbg')}}
   const c=document.querySelector('.cover'),ph=cur?.settings&&'cover' in cur?cur.cover:s.cover;if(ph){c.classList.add('ph');c.style.setProperty('--ph',`url("${blob(ph)}")`)}else{c.classList.remove('ph');c.style.removeProperty('--ph')}}
 try{const k=localStorage.getItem('tlm-skin');if(k&&SKINS[k])document.documentElement.dataset.skin=k}catch(e){}
 let assets=null;(async()=>{try{assets=await window.claude?.use?.('assets')}catch(e){assets=null}})();
@@ -981,7 +995,7 @@ $('dFields').addEventListener('change',e=>{const t=e.target;if(!t.dataset.imgkey
   if(!assets){$('imgMsg').textContent='Photo uploads are not available right now. Try again in a moment.';return}
   openCrop(f,key,t)});
 /* crop: drag to move, pinch / scroll / slider to zoom, inside a frame shaped like where it shows */
-function aspectFor(key){if(key==='cover')return 2.5;if(cur?.wset==='status')return 1;const s=cur?.it?.sec;return s==='people'?1:s==='quests'?21/9:16/9}
+function aspectFor(key){if(key==='cover')return 2.5;if(key==='bg')return innerWidth/innerHeight;if(cur?.wset==='status')return 1;const s=cur?.it?.sec;return s==='people'?1:s==='quests'?21/9:16/9}
 async function openCrop(file,key,input){
   document.querySelector('.crop')?.remove();
   const msg=$('imgMsg'),url=URL.createObjectURL(file),img=new Image();img.src=url;
@@ -1012,11 +1026,11 @@ async function openCrop(file,key,input){
     const ow=key==='cover'?1800:round?600:1200,oh=Math.round(ow/ar),c=document.createElement('canvas');c.width=ow;c.height=oh;
     c.getContext('2d').drawImage(img,-tx/s,-ty/s,W/s,H/s,0,0,ow,oh);
     msg.textContent='Uploading…';box.querySelectorAll('button').forEach(b=>b.disabled=true);
-    try{const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));const res=await assets.upload(bl);if(cur){cur[key]=res.id;const pv=$('pv_'+key);pv.innerHTML=`<img src="${blob(res.id)}" alt="">`;msg.textContent='Ready. Save to keep it.';if(key==='cover')applySkin()}}
+    try{const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));const res=await assets.upload(bl);if(cur){cur[key]=res.id;const pv=$('pv_'+key);pv.innerHTML=`<img src="${blob(res.id)}" alt="">`;msg.textContent='Ready. Save to keep it.';if(key==='cover'||key==='bg')applySkin()}}
     catch(err){msg.textContent='That upload did not work. Try again.'}
     done()};
 }
-$('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-imgrm]');if(!b||!cur)return;const k=b.dataset.imgrm;cur[k]=undefined;$('pv_'+k).textContent='None';b.remove();if(k==='cover')applySkin()});
+$('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-imgrm]');if(!b||!cur)return;const k=b.dataset.imgrm;cur[k]=undefined;$('pv_'+k).textContent='None';b.remove();if(k==='cover'||k==='bg')applySkin()});
 
 /* theme colour overrides, per theme */
 const CV=[['--cov','Header'],['--covink','Header text'],['--bg','Background'],['--card','Cards'],['--ink','Text'],['--mut','Faint text'],['--line','Lines'],['--acc','Highlight'],['--pnk','People'],['--grn','Hobbies & goals'],['--blu','Quests & tasks']];
@@ -1029,12 +1043,15 @@ function pickersHtml(){return `<div class="cpk">${CV.map(([v,l])=>`<label class=
 function drawPickers(){const w=$('cvwrap');if(w)w.innerHTML=pickersHtml()}
 $('dFields').addEventListener('input',e=>{const i=e.target.closest('[data-cv]');if(!i||!cur?.settings)return;cur.cx={...cur.cx,[i.dataset.cv]:i.value};writeCustom(setDoc());const em=i.parentElement.querySelector('em');if(!em)i.parentElement.insertAdjacentHTML('beforeend','<em>changed</em>')});
 $('dFields').addEventListener('click',e=>{if(e.target.id!=='cvreset'||!cur?.settings)return;cur.cx={};writeCustom(setDoc());drawPickers()});
-function openSettings(){const s=setDoc();cur={settings:true,skin:s.skin||'earthen',cover:s.cover,cx:{...((s.custom||{})[s.skin||'earthen']||{})}};const xw=s.xpw||{};
+function openSettings(){const s=setDoc();cur={settings:true,skin:s.skin||'earthen',cover:s.cover,bg:LAY()==='phone'?s.bgP:s.bg,bgdim:s.bgdim??30,cardop:s.cardop??100,frost:!!s.frost,cx:{...((s.custom||{})[s.skin||'earthen']||{})}};const xw=s.xpw||{};
   $('dTitle').textContent='Customise';
-  $('dFields').innerHTML=`<label>Theme</label><div class="sk">${Object.entries(SKINS).map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${cur.skin===k}"><span class="sw">${v.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`).join('')}</div><label>Adjust this theme's colours</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div>${imgField('Header photo',s.cover,'cover')}<label>XP for each thing</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p><label>Backup</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div><p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>`;
+  $('dFields').innerHTML=`<label>Theme</label><div class="sk">${Object.entries(SKINS).map(([k,v])=>`<button type="button" data-sk="${k}" aria-pressed="${cur.skin===k}"><span class="sw">${v.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${v.n}</button>`).join('')}</div><label>Adjust this theme's colours</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div>${imgField(LAY()==='phone'?'Background photo (phone)':'Background photo (laptop)',cur.bg,'bg')}<p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">The page scrolls over it and the header goes see-through. ${LAY()==='phone'?'Set on your phone, so it\'s cropped to fit a phone screen. Your laptop can have its own.':'Phones use this too unless you set a phone one from your phone.'}</p><label for="bgdim">Darken the background</label><input type="range" id="bgdim" min="0" max="75" step="5" value="${cur.bgdim}" aria-label="Darken the background"><label for="cardop">See-through cards <span class="n" style="color:var(--mut);font-weight:400">(with a background photo)</span></label><div class="rgl"><span>Solid</span><input type="range" id="cardop" min="0" max="100" step="5" value="${100-cur.cardop}" aria-label="How see-through the cards are"><span>None</span></div><label class="ezt" style="margin-top:6px;width:max-content"><input type="checkbox" id="frost" ${cur.frost?'checked':''}> Frosted glass (blurs the photo behind cards)</label>${imgField('Header photo',s.cover,'cover')}<label>XP for each thing</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p><label>Backup</label><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div><p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>`;
   $('dDel').style.visibility='hidden';$('ov').classList.add('on');drawPickers()}
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b||!cur?.settings)return;cur.skin=b.dataset.sk;cur.cx={...((setDoc().custom||{})[cur.skin]||{})};previewSkin=cur.skin;for(const x of document.querySelectorAll('[data-sk]'))x.setAttribute('aria-pressed',x.dataset.sk===cur.skin);applySkin();drawPickers()});
-function saveSettings(){const xw={};for(const i of document.querySelectorAll('[data-xpk]')){const v=i.value.trim();if(v!==''&&+v!==XK[i.dataset.xpk][1])xw[i.dataset.xpk]=Math.max(0,Math.round(+v))}const s0=setDoc(),s={...s0,skin:cur.skin,cover:cur.cover,xpw:xw,custom:{...(s0.custom||{}),[cur.skin]:cur.cx||{}}};previewSkin=null;cur=null;$('ov').classList.remove('on');put(s)}
+function saveSettings(){const bgk=LAY()==='phone'?'bgP':'bg',bgv=cur.bg,bgd=cur.bgdim,cop=cur.cardop,frs=cur.frost;const xw={};for(const i of document.querySelectorAll('[data-xpk]')){const v=i.value.trim();if(v!==''&&+v!==XK[i.dataset.xpk][1])xw[i.dataset.xpk]=Math.max(0,Math.round(+v))}const s0=setDoc(),s={...s0,[bgk]:bgv,bgdim:bgd,cardop:cop,frost:frs||undefined,skin:cur.skin,cover:cur.cover,xpw:xw,custom:{...(s0.custom||{}),[cur.skin]:cur.cx||{}}};previewSkin=null;cur=null;$('ov').classList.remove('on');put(s)}
+
+$('dFields').addEventListener('input',e=>{if(!cur?.settings)return;const t=e.target;if(t.id==='bgdim')cur.bgdim=+t.value;else if(t.id==='cardop')cur.cardop=100-+t.value;else if(t.id==='frost')cur.frost=t.checked;else return;applySkin()});
+$('dFields').addEventListener('change',e=>{if(e.target.id==='frost'&&cur?.settings){cur.frost=e.target.checked;applySkin()}});
 $('gear').onclick=openSettings;
 $('decor').onclick=()=>decor?null:startDecor();
 $('dFields').addEventListener('click',e=>{if(e.target.id!=='xpreset')return;for(const i of document.querySelectorAll('[data-xpk]'))i.value=XK[i.dataset.xpk][1]});
@@ -1516,13 +1533,17 @@ document.addEventListener('click',e=>{let b;
 const HSEC={reminders:['Reminders','l'],dice:['Side-quest dice','l'],lists:['To do / dump / goals','l'],hot:['What’s hot','m'],jar:['This week’s jar','m'],quests:['Current quests','l'],
  status:['Status (MSN style)','m'],frame:['Photo frame','s'],notes:['Notes','m'],countdown:['Countdown','s'],strava:['Runs & rides (Strava)','m'],buttons:['Buttons','l'],counter:['Visits (hit counter)','s']};
 const SZN={s:'Small',m:'Medium',l:'Large'};
+/* two layouts: phone-sized screens keep their own Home arrangement and stickers */
+const LKQ=matchMedia('(max-width:700px)'),LAY=()=>LKQ.matches?'phone':'wide';
+LKQ.addEventListener?.('change',()=>{selStk=null;render()});
+function homeRaw(){const s=setDoc();return LAY()==='phone'&&s.homeP?s.homeP:(s.home||{})}
 const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:HSEC[k][1]};
 const HDEF=['reminders','dice','lists','hot','jar','quests'];
-function homeCfg(){const h=setDoc().home||{};const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
+function homeCfg(){const h=homeRaw();const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
   return{order,hidden:h.hidden||Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false,titles:h.titles||{}}}
 const W=()=>setDoc().w||{};
 function saveW(patch){const s=setDoc();put({...s,w:{...(s.w||{}),...patch}})}
-function saveHome(patch){const s=setDoc(),c=homeCfg();put({...s,home:{order:c.order,hidden:c.hidden,size:c.size,side:c.side,weeks:c.weeks,titles:c.titles,...patch}})}
+function saveHome(patch){const s=setDoc(),c=homeCfg();put({...s,[LAY()==='phone'?'homeP':'home']:{order:c.order,hidden:c.hidden,size:c.size,side:c.side,weeks:c.weeks,titles:c.titles,...patch}})}
 const wHead=(t,k)=>`<div class="hd"><h2>${t}</h2><button class="chip" data-wedit="${k}">Edit</button></div>`;
 function wStatus(){const s=W().status||{};const rows=[['Listening to',s.music],['Reading',s.reading],['Playing',s.playing],['Mood',s.mood]].filter(r=>r[1]);
   return `<section class="msn">${wHead('Status','status')}<div class="msnb"><span class="msnav">${avatar({title:'Tommy',img:s.img},52)}<i class="msndot"></i></span><div><b>Tommy</b> <small>(Online)</small><p class="msnmsg">${s.msg?esc(s.msg):'<span style="color:var(--mut)">Set a personal message…</span>'}</p></div></div>${rows.length?`<dl class="msnr">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}</section>`}
@@ -1590,12 +1611,14 @@ function applyTitles(){const t=homeCfg().titles||{};
 /* arrange panel */
 function openArrange(){cur={jar:true,arr:true};drawArrange();$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
 function drawArrange(){const c=homeCfg();
-  $('dFields').innerHTML=`<p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Edit a card's title in its box, or clear the box to hide the title. Like iPhone widgets: Small is a quarter of the width on a laptop and half on a phone, Medium is half on a laptop and full width on a phone, Large always fills the row. Left or Right picks which side a smaller one sits on, leaving space beside it.</p>
+  const ph=LAY()==='phone',own=!!setDoc().homeP;
+  $('dFields').innerHTML=`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b>. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}<p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Edit a card's title in its box, or clear the box to hide the title. Like iPhone widgets: Small is a quarter of the width on a laptop and half on a phone, Medium is half on a laptop and full width on a phone, Large always fills the row. Left or Right picks which side a smaller one sits on, leaving space beside it.</p>
   <label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span>Next 8 weeks (in the header)</span></label>
   ${c.order.map((k,i)=>{const on=!c.hidden.includes(k),sz=szOf(c,k);return `<div class="arow ${on?'':'off'}"><input type="checkbox" data-ashow="${k}" ${on?'checked':''} aria-label="Show ${HSEC[k][0]}"><span class="aname">${HSEC[k][0]}</span><button type="button" class="chip" data-asize="${k}" aria-label="Size">${SZN[sz]}</button><button type="button" class="chip" data-aside="${k}" ${sz==='l'?'disabled':''} aria-label="Side">${c.side[k]==='r'?'Right':'Left'}</button><button type="button" class="chip" data-amv="${k}:-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" class="chip" data-amv="${k}:1" ${i===c.order.length-1?'disabled':''} aria-label="Move down">↓</button><input class="atitle" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" aria-label="Title shown on ${HSEC[k][0]}" maxlength="40"></div>`}).join('')}
   <button type="button" class="ghost" data-areset style="margin-top:10px">Reset to default layout</button>`}
 const HT0={status:'Status',notes:'Notes',countdown:'Countdown',strava:'Runs & rides',counter:'Visits',jar:'This week’s jar',hot:'What\'s hot',quests:'Current quests',reminders:'Reminders',dice:'',lists:''};
 function htitle(k){const s=document.querySelector(`[data-hs="${k}"]`);if(!s)return k in HT0?HT0[k]:HSEC[k][0];const el=s.querySelector('h2');const tn=el&&[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return tn?tn.textContent.trim():''}
+$('dFields').addEventListener('click',e=>{if(!cur?.arr||!e.target.closest('[data-acopy]'))return;const s={...setDoc()};delete s.homeP;items=items.map(x=>x.id==='settings'?s:x);put(s);setTimeout(drawArrange,30)});
 $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=homeCfg();
   if(b=e.target.closest('[data-amv]')){const[k,d]=b.dataset.amv.split(':'),o=[...c.order],i=o.indexOf(k),j=i+ +d;[o[i],o[j]]=[o[j],o[i]];saveHome({order:o});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-asize]')){const k=b.dataset.asize,sz=szOf(c,k),nx={s:'m',m:'l',l:'s'}[sz];saveHome({size:{...c.size,[k]:nx}});setTimeout(drawArrange,30)}
@@ -1608,26 +1631,35 @@ $('dFields').addEventListener('change',e=>{if(!cur?.arr)return;let t;const c=hom
 
 /* stickers */
 let decor=false,selStk=null;
-const stickers=()=>by('sticker');
+const stickers=()=>by('sticker').filter(s=>(s.lay||'wide')===LAY());
+let stkDrag=false;
+function stkPos(s,L){if(s.anc){const c=document.querySelector(`[data-hs="${s.anc}"]`);if(!c)return null;const r=c.getBoundingClientRect();return{l:r.left-L.left+(+s.x||0)/100*r.width,t:r.top-L.top+(+s.y||0)}}return{l:(+s.x||0)/100*L.width,t:+s.y||0}}
 function drawStickers(){const L=$('stk');if(!L)return;
   if(view!=='home'){L.innerHTML='';return}
-  L.innerHTML=stickers().map(s=>`<div class="stk ${s.front?'front':''} ${decor&&selStk===s.id?'sel':''}" data-stk="${esc(s.id)}" style="left:${+s.x||0}%;top:${+s.y||0}px;width:${+s.sw||20}%;transform:rotate(${+s.rot||0}deg)"><img src="${blob(s.img)}" alt="" draggable="false">${decor&&selStk===s.id?'<i class="hdl hsc" data-h="scale"></i><i class="hdl hr" data-h="rot"></i>':''}</div>`).join('');
+  const LR=L.getBoundingClientRect();
+  L.innerHTML=stickers().map(s=>({s,p:stkPos(s,LR)})).filter(x=>x.p).map(({s,p})=>`<div class="stk ${s.front?'front':''} ${decor&&selStk===s.id?'sel':''}" data-stk="${esc(s.id)}" style="left:${p.l.toFixed(1)}px;top:${p.t.toFixed(1)}px;width:${+s.sw||20}%;transform:rotate(${+s.rot||0}deg)"><img src="${blob(s.img)}" alt="" draggable="false">${decor&&selStk===s.id?'<i class="hdl hsc" data-h="scale"></i><i class="hdl hr" data-h="rot"></i>':''}</div>`).join('');
   drawDecorBar()}
 function drawDecorBar(){const b=$('decorbar');if(!b)return;b.hidden=!decor||view!=='home';if(!decor)return;const s=selStk&&get(selStk);
   b.innerHTML=s?`<span>Sticker</span><button class="chip" data-sa="layer">${s.front?'Send behind cards':'Bring in front'}</button><button class="chip" data-sa="dup">Duplicate</button><button class="chip" data-sa="del">Delete</button><button class="chip" data-sa="desel">Done with it</button>`
-  :`<span>Decorating</span><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer">+ Sticker<input type="file" accept="image/*" multiple hidden id="stkadd"></label><button class="chip" data-sa="arrange">Arrange sections</button><button class="chip pri" data-sa="done">Done</button>`}
+  :`<span>Decorating</span><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer">+ Sticker<input type="file" accept="image/*" multiple hidden id="stkadd"></label><button class="chip" data-sa="arrange">Arrange sections</button>${LAY()==='phone'&&by('sticker').some(s=>(s.lay||'wide')==='wide')?'<button class="chip" data-sa="copystk">Copy laptop stickers</button>':''}<button class="chip pri" data-sa="done">Done</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa,s=selStk&&get(selStk);
   if(a==='done'){decor=false;selStk=null;document.body.classList.remove('decor');render()}
   else if(a==='arrange')openArrange();
   else if(a==='desel'){selStk=null;drawStickers()}
   else if(s&&a==='layer'){put({...s,front:!s.front});if(s.front)selStk=null;toast(s.front?'Sent behind the cards.':'Brought in front.',false)}
   else if(s&&a==='dup'){const id=uid();put({...s,id,x:Math.min(80,(+s.x||0)+4),y:(+s.y||0)+30});selStk=id}
-  else if(s&&a==='del'){selStk=null;drop(s)}});
+  else if(s&&a==='del'){selStk=null;drop(s)}
+  else if(a==='copystk'){const W0=by('sticker').filter(x=>(x.lay||'wide')==='wide');putMany(W0.map(x=>({...x,id:uid(),lay:'phone'})));toast(`Copied ${W0.length} sticker${W0.length===1?'':'s'}. Drag them where you like.`,false)}});
 document.addEventListener('change',async e=>{if(e.target.id!=='stkadd')return;if(!assets){toast('Uploads aren’t available right now.',false);return}
   const L=$('stk').getBoundingClientRect(),y0=Math.max(0,window.innerHeight*0.3-L.top);
-  for(const [i,f] of [...e.target.files].entries()){try{const big=f.type==='image/jpeg'&&f.size>1.5e6;const r=await assets.upload(big?await shrink(f,1200):f);const id=uid();put({id,sec:'sticker',img:r.id,x:30+i*6,y:Math.round(y0+i*30),sw:30,rot:(Math.random()*16-8).toFixed(1)});selStk=id}catch(err){toast('That sticker didn’t upload. Try a PNG or GIF.',false)}}
+  for(const [i,f] of [...e.target.files].entries()){try{const big=f.type==='image/jpeg'&&f.size>1.5e6;const r=await assets.upload(big?await shrink(f,1200):f);const id=uid();put({id,sec:'sticker',lay:LAY(),img:r.id,x:30+i*6,y:Math.round(y0+i*30),sw:30,rot:(Math.random()*16-8).toFixed(1)});selStk=id}catch(err){toast('That sticker didn’t upload. Try a PNG or GIF.',false)}}
   drawStickers();setTimeout(()=>document.querySelector('.stk.sel')?.scrollIntoView({block:'center',behavior:'smooth'}),60)});
 function startDecor(){decor=true;document.body.classList.add('decor');location.hash!=='#home'?location.hash='home':render();setTimeout(()=>toast('Add stickers, drag them around, pinch or use the handles to resize and rotate.',false),300)}
+/* where a dropped sticker belongs: the Home card under its middle, else the page */
+function stkAnchor(el,l,t){const L=$('stk').getBoundingClientRect(),cx=L.left+l+el.offsetWidth/2,cy=L.top+t+el.offsetHeight/2;
+  for(const c of document.querySelectorAll('[data-hs]')){const r=c.getBoundingClientRect();if(cx>=r.left&&cx<=r.right&&cy>=r.top&&cy<=r.bottom)return{anc:c.dataset.hs,x:+((l-(r.left-L.left))/r.width*100).toFixed(2),y:Math.round(t-(r.top-L.top))}}
+  return{anc:'',x:+(l/L.width*100).toFixed(2),y:Math.round(t)}}
+new ResizeObserver(()=>{if(view==='home'&&!stkDrag)drawStickers()}).observe($('view'));
 /* sticker gestures */
 {const pts=new Map();let g=null;
  const L=()=>$('stk').getBoundingClientRect();
@@ -1635,14 +1667,14 @@ function startDecor(){decor=true;document.body.classList.add('decor');location.h
    const id=el.dataset.stk;let el2=el;if(selStk!==id){selStk=id;drawStickers();el2=document.querySelector(`[data-stk="${id}"]`)}const el_=el2;
    el_.setPointerCapture?.(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
    const s=get(id),r=L(),b=el_.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
-   g={id,el:el_,h:e.target.dataset.h||'move',x:+s.x,y:+s.y,sw:+s.sw||20,rot:+s.rot||0,sx:e.clientX,sy:e.clientY,cx,cy,W:r.width,d0:Math.hypot(e.clientX-cx,e.clientY-cy),a0:Math.atan2(e.clientY-cy,e.clientX-cx)};
+   stkDrag=true;g={id,el:el_,h:e.target.dataset.h||'move',l0:el_.offsetLeft,t0:el_.offsetTop,x:+s.x,y:+s.y,sw:+s.sw||20,rot:+s.rot||0,sx:e.clientX,sy:e.clientY,cx,cy,W:r.width,d0:Math.hypot(e.clientX-cx,e.clientY-cy),a0:Math.atan2(e.clientY-cy,e.clientX-cx)};
    if(pts.size===2){const[p,q]=[...pts.values()];g.h='pinch';g.pd=Math.hypot(p.x-q.x,p.y-q.y);g.pa=Math.atan2(q.y-p.y,q.x-p.x)}});
  document.addEventListener('pointermove',e=>{if(!g||!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const st=g.el.style;
-   if(g.h==='move'&&pts.size===1){g.nx=g.x+(e.clientX-g.sx)/g.W*100;g.ny=g.y+(e.clientY-g.sy);st.left=g.nx+'%';st.top=g.ny+'px'}
+   if(g.h==='move'&&pts.size===1){g.nl=g.l0+(e.clientX-g.sx);g.nt=g.t0+(e.clientY-g.sy);st.left=g.nl+'px';st.top=g.nt+'px'}
    else if(g.h==='scale'){g.nsw=Math.max(4,Math.min(100,g.sw*Math.hypot(e.clientX-g.cx,e.clientY-g.cy)/g.d0));st.width=g.nsw+'%'}
    else if(g.h==='rot'){g.nrot=g.rot+(Math.atan2(e.clientY-g.cy,e.clientX-g.cx)-g.a0)*180/Math.PI;st.transform=`rotate(${g.nrot}deg)`}
    else if(g.h==='pinch'&&pts.size===2){const[p,q]=[...pts.values()];g.nsw=Math.max(4,Math.min(100,g.sw*Math.hypot(p.x-q.x,p.y-q.y)/g.pd));g.nrot=g.rot+(Math.atan2(q.y-p.y,q.x-p.x)-g.pa)*180/Math.PI;st.width=g.nsw+'%';st.transform=`rotate(${g.nrot}deg)`}});
- const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size||!g)return;const s=get(g.id);if(s){const n={...s};if(g.nx!=null){n.x=+g.nx.toFixed(2);n.y=Math.round(g.ny)}if(g.nsw!=null)n.sw=+g.nsw.toFixed(2);if(g.nrot!=null)n.rot=+g.nrot.toFixed(1);if(JSON.stringify(n)!==JSON.stringify(s))put(n)}g=null};
+ const end=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);stkDrag=false;if(pts.size||!g)return;const s=get(g.id);if(s){const n={...s};if(g.nl!=null){Object.assign(n,stkAnchor(g.el,g.nl,g.nt));if(!n.anc)delete n.anc}if(g.nsw!=null)n.sw=+g.nsw.toFixed(2);if(g.nrot!=null)n.rot=+g.nrot.toFixed(1);if(JSON.stringify(n)!==JSON.stringify(s))put(n)}g=null};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
  document.addEventListener('click',e=>{if(decor&&selStk&&!e.target.closest('.stk,#decorbar,#ov,.toast'))selStk=null,drawStickers()},true);}
 /* ===== garage ===== */
@@ -1826,8 +1858,9 @@ $('weeks').style.display=$('wkhd').style.display=view==='home'?'':'none';
   $('view').innerHTML=subTabs()+(view==='calendar'?vCal():view==='people'?vPeople():view==='hangouts'?vHang():view==='hobbies'?vHob():view==='training'?stravaSection()+vTrain():view==='cooking'?vCook():view==='garage'?vGarage():view==='phd'?vPhd():view==='skills'?vSkills():view==='ach'?vAch():view==='weeks'?vWeeks():view==='lists'?vLists():vHome());
   if(view==='home'){applyTitles();$('weeks').innerHTML=weeks();const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
   setTimeout(checkAch,0);
-  drawStickers();countVisit();
+  countVisit();
   {const wk=homeCfg().weeks&&view==='home';$('weeks').style.display=$('wkhd').style.display=wk?'':'none'}
+  drawStickers();
   if(view==='training'){drawProg();drawPace()}
 }
 
