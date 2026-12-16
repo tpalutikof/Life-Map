@@ -30,7 +30,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261216223439'</script>
+<script>window.SITE=true;window.BUILD='20261216232511'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -563,6 +563,9 @@ body{background:transparent}
 .hs.s .odo span{font-size:clamp(16px,5vw,26px);padding:5px 4px}
 .hs.s .cdn{font-size:clamp(40px,12vw,56px)}
 .hgrid>.hs>*,.hgrid>.hs>.nudges{margin:0!important}
+.hgrid.pack{grid-auto-rows:4px;row-gap:0;grid-auto-flow:row dense}.hgrid.pack>.hs{padding-bottom:22px;align-self:start}
+.hgrid>.hs.st{align-self:stretch;display:flex;flex-direction:column}.hgrid>.hs.st>*{flex:1 1 auto}
+@media(max-width:700px){.hgrid.pack{row-gap:0}.hgrid.pack>.hs{padding-bottom:14px}}
 .hgrid .two{margin:0!important}
 @media(max-width:700px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hs.m,.hs.m.r{grid-column:1/-1}.hs.s{grid-column:span 1}.hs.s.r{grid-column:2/span 1}}
 #nudges,#view{position:relative;z-index:1}
@@ -582,7 +585,7 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .dlg.arrw{width:min(680px,100%)}
 .ahelp{color:var(--mut);font-size:14px;margin:10px 0 8px}
 .abrd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);min-height:84px;align-content:start}
-.abrd.p{grid-template-columns:repeat(2,minmax(0,1fr))}
+.abrd.p{grid-template-columns:repeat(2,minmax(0,1fr))}.abrd{align-items:start}
 .abrd .atile{grid-column:1/-1}.abrd .atile.m{grid-column:span 2}.abrd .atile.s{grid-column:span 1}
 .abrd.w .atile.m.r{grid-column:3/span 2}.abrd.w .atile.s.r{grid-column:4/span 1}
 .abrd.p .atile.m,.abrd.p .atile.m.r{grid-column:1/-1}.abrd.p .atile.s.r{grid-column:2/span 1}
@@ -591,10 +594,12 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .atile .ab{display:flex;gap:4px;align-items:center}
 .atile .sz{margin-right:auto;color:var(--mut);font-size:12px}
 .atile button{min-height:26px;min-width:26px;padding:0 6px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
-.atile button[hidden],.abrd [data-tadd],.atray [data-thide],.atray [data-tside],.atray .sz{display:none}
+.atile button[hidden],.abrd [data-tadd],.atray [data-thide],.atray [data-tside],.atray [data-tst],.atray .sz{display:none}
 .atray{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border-radius:14px;border:1.5px dashed var(--line);align-content:flex-start}
 .atray .atile{min-height:0;flex-direction:row;align-items:center;gap:8px;opacity:.8;padding:5px 6px 5px 10px}
 .abrd.over,.atray.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.abrd.pack{grid-auto-rows:2px;row-gap:0;grid-auto-flow:row dense}.abrd.pack .atile{margin-bottom:8px;align-self:start}.abrd .atile.st{align-self:stretch}
+.atile [data-tst][aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .atile.dragging{opacity:.3}.aghost button{display:none}
 .aghost{position:fixed;z-index:300;pointer-events:none;transform:rotate(2deg) scale(1.03);box-shadow:0 10px 24px rgb(0 0 0/.25);opacity:.95;cursor:grabbing;margin:0}
 .attl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 10px;align-items:center;padding-bottom:12px}
@@ -1726,10 +1731,10 @@ function homeRaw(){const s=setDoc();return LAY()==='phone'&&s.homeP?s.homeP:(s.h
 const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:HSEC[k][1]};
 const HDEF=['reminders','dice','lists','hot','jar','quests'];
 function homeCfg(){const h=homeRaw();const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
-  return{order,hidden:h.hidden||Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false,wkn:[2,4,6,8].includes(+h.wkn)?+h.wkn:8,titles:h.titles||{}}}
+  return{order,hidden:h.hidden||Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false,wkn:[2,4,6,8].includes(+h.wkn)?+h.wkn:8,titles:h.titles||{},pack:!!h.pack,st:h.st||{}}}
 const W=()=>setDoc().w||{};
 function saveW(patch){const s=setDoc();put({...s,w:{...(s.w||{}),...patch}})}
-function saveHome(patch){const s=setDoc(),c=homeCfg();put({...s,[LAY()==='phone'?'homeP':'home']:{order:c.order,hidden:c.hidden,size:c.size,side:c.side,weeks:c.weeks,wkn:c.wkn,titles:c.titles,...patch}})}
+function saveHome(patch){const s=setDoc(),c=homeCfg();put({...s,[LAY()==='phone'?'homeP':'home']:{order:c.order,hidden:c.hidden,size:c.size,side:c.side,weeks:c.weeks,wkn:c.wkn,titles:c.titles,pack:c.pack,st:c.st,...patch}})}
 const wHead=(t,k)=>`<div class="hd"><h2>${t}</h2><button class="chip" data-wedit="${k}">Edit</button></div>`;
 function wStatus(){const s=W().status||{};const rows=[['Listening to',s.music],['Reading',s.reading],['Playing',s.playing],['Mood',s.mood]].filter(r=>r[1]);
   return `<section class="msn">${wHead('Status','status')}<div class="msnb"><span class="msnav">${avatar({title:'Tommy',img:s.img},52)}<i class="msndot"></i></span><div><b>Tommy</b> <small>(Online)</small><p class="msnmsg">${s.msg?esc(s.msg):'<span style="color:var(--mut)">Set a personal message…</span>'}</p></div></div>${rows.length?`<dl class="msnr">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}</section>`}
@@ -1747,7 +1752,7 @@ function wStrava(){const A=sacts();
 function wCounter(){const n=get('counter')?.n||0;return `<section class="wctr"><div class="hd"><h2>Visits</h2></div><div class="odo">${String(n).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('')}</div></section>`}
 function homeSections(parts){const c=homeCfg();
   const html={...parts,strava:wStrava(),status:wStatus(),frame:wFrame(),notes:wNotes(),countdown:wCount(),buttons:wButtons(),counter:wCounter()};
-  return `<div class="hgrid">${c.order.filter(k=>!c.hidden.includes(k)&&html[k]).map(k=>`<div class="hs ${szOf(c,k)} ${szOf(c,k)!=='l'&&c.side[k]==='r'?'r':''}" data-hs="${k}">${html[k]}</div>`).join('')}</div>`}
+  return `<div class="hgrid ${c.pack?'pack':''}">${c.order.filter(k=>!c.hidden.includes(k)&&html[k]).map(k=>`<div class="hs ${szOf(c,k)} ${szOf(c,k)!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}" data-hs="${k}">${html[k]}</div>`).join('')}</div>`}
 /* hit counter: one visit per page load */
 let counted=false;
 function countVisit(){if(counted||mode!=='db'||homeCfg().hidden.includes('counter'))return;counted=true;const c=get('counter');put({id:'counter',sec:'counter',n:(c?.n||0)+1})}
@@ -1800,25 +1805,50 @@ function applyTitles(){const t=homeCfg().titles||{};
  const set=on=>{on=on&&wideQ.matches;if(tabs.classList.contains('pinned')===on)return;space.style.height=on?tabs.offsetHeight+'px':'';tabs.classList.toggle('pinned',on)};
  new IntersectionObserver(([e])=>set(!e.isIntersecting&&e.boundingClientRect.top<0)).observe(sent);
  wideQ.addEventListener?.('change',()=>set(sent.getBoundingClientRect().top<0))}
+/* fit cards into gaps: a masonry grid. Each card spans as many 4px rows as its height;
+   'stretch' cards grow down to the next card below them (or the bottom of the grid). */
+const HU=4,natH={};
+function packGrid(g,U,nat){const its=[...g.children];if(!its.length)return;
+  const hs=its.map(nat);its.forEach((it,i)=>{const v='span '+Math.max(1,Math.ceil(hs[i]/U));if(it.style.gridRowEnd!==v)it.style.gridRowEnd=v});
+  const st=its.filter(i=>i.classList.contains('st'));if(!st.length)return;
+  const R=its.map(i=>i.getBoundingClientRect()),gb=g.getBoundingClientRect().bottom;
+  st.forEach(it=>{const r=R[its.indexOf(it)];let t=gb;its.forEach((o,j)=>{const q=R[j];if(o!==it&&q.left<r.right-2&&q.right>r.left+2&&q.top>=r.bottom-2)t=Math.min(t,q.top)});
+    const v='span '+Math.max(1,Math.round((t-r.top)/U));if(it.style.gridRowEnd!==v)it.style.gridRowEnd=v})}
+function measureHome(g){const its=[...g.children];
+  for(const it of its){it.style.alignSelf='start';for(const c of it.children)c.style.height='auto'}
+  const out=its.map(it=>it.offsetHeight);
+  for(const it of its){it.style.alignSelf='';for(const c of it.children)c.style.height=''}
+  its.forEach((it,i)=>natH[it.dataset.hs]=out[i]);natW=g.clientWidth;return out}
+let packRO=null,packQ=0,natW=0;
+function packHome(){const g=document.querySelector('.hgrid');packRO?.disconnect();if(!g)return;
+  const run=()=>{packQ=0;if(!g.isConnected)return;const nh=measureHome(g);if(g.classList.contains('pack'))packGrid(g,HU,it=>nh[[...g.children].indexOf(it)]);else for(const it of g.children)it.style.gridRowEnd=''};
+  run();packRO=new ResizeObserver(()=>{if(!packQ)packQ=requestAnimationFrame(run)});
+  for(const it of g.children)for(const c of it.children)packRO.observe(c);packRO.observe(g)}
 /* arrange panel */
 function openArrange(){cur={jar:true,arr:true};drawArrange();$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
 function drawArrange(){const c=homeCfg();
   const ph=LAY()==='phone',own=!!setDoc().homeP;$('dlg').classList.add('arrw');
   const lab=k=>{const t=k in c.titles?c.titles[k]:'';return esc(t||HSEC[k][0])};
-  const tile=(k,inTray)=>{const sz=szOf(c,k);return `<div class="atile ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''}" data-k="${k}" title="${inTray?'Drag up, or tap +, to add':'Drag to move · tap to resize'}"><b>${lab(k)}</b><span class="ab"><span class="sz">${SZN[sz]}</span><button type="button" data-tside="${k}" ${sz==='l'||(ph&&sz==='m')?'hidden':''} aria-label="Move to the other side">${c.side[k]==='r'?'▸':'◂'}</button><button type="button" data-thide="${k}" aria-label="Hide ${HSEC[k][0]}">×</button><button type="button" data-tadd="${k}" aria-label="Add ${HSEC[k][0]}">+</button></span></div>`};
+  const tile=(k,inTray)=>{const sz=szOf(c,k);return `<div class="atile ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}" data-k="${k}" title="${inTray?'Drag up, or tap +, to add':'Drag to move · tap to resize'}"><b>${lab(k)}</b><span class="ab"><span class="sz">${SZN[sz]}</span><button type="button" data-tside="${k}" ${sz==='l'||(ph&&sz==='m')?'hidden':''} aria-label="Move to the other side">${c.side[k]==='r'?'▸':'◂'}</button><button type="button" data-tst="${k}" aria-pressed="${!!c.st[k]}" aria-label="Stretch to fill the space below" title="Stretch to fill the space below">↕</button><button type="button" data-thide="${k}" aria-label="Hide ${HSEC[k][0]}">×</button><button type="button" data-tadd="${k}" aria-label="Add ${HSEC[k][0]}">+</button></span></div>`};
   const vis=c.order.filter(k=>!c.hidden.includes(k)),hid=c.order.filter(k=>c.hidden.includes(k));
   $('dFields').innerHTML=`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b>. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}
   <label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span class="aname">Weeks ahead (in the header)</span><select class="chip" data-awkn aria-label="How many weeks">${[2,4,6,8].map(n=>`<option value="${n}" ${n===c.wkn?'selected':''}>${n} weeks</option>`).join('')}</select></label>
-  <p class="ahelp">Drag cards to move them. Tap a card to change its size: Small, Medium, Large. ◂ ▸ swaps which side a smaller card sits on.</p>
-  <div class="abrd ${ph?'p':'w'}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
+  <label class="arow"><input type="checkbox" data-apack ${c.pack?'checked':''}><span class="aname">Fit cards into gaps <small style="display:block;color:var(--mut);font-weight:400">Cards stack up in columns, so small ones can sit beside a tall one.</small></span></label>
+  <p class="ahelp">Drag cards to move them. Tap a card to change its size: Small, Medium, Large. ◂ ▸ swaps which side a smaller card sits on. ↕ stretches a card to fill the empty space below it.</p>
+  <div class="abrd ${ph?'p':'w'} ${c.pack?'pack':''}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
   <p class="ahelp" style="margin-top:14px">Not on your Home. Drag one up, or tap +, to add it. Drag a card down here to hide it.</p>
   <div class="atray" id="atray">${hid.map(k=>tile(k,true)).join('')||''}</div>
   <details class="grp" ${cur.tOpen?'open':''} data-attl><summary>Card titles</summary><p class="ahelp">Rename a card, or clear the box to hide its title.</p><div class="attl">${vis.map(k=>`<label for="at_${k}">${HSEC[k][0]}</label><input id="at_${k}" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" maxlength="40">`).join('')}</div></details>
-  <button type="button" class="ghost" data-areset style="margin-top:6px">Reset to default layout</button>`}
+  <button type="button" class="ghost" data-areset style="margin-top:6px">Reset to default layout</button>`;
+  /* give each mini card roughly its real height, scaled down */
+  const brd=$('abrd'),gw=document.querySelector('.hgrid')?.clientWidth||natW||1000,sc=Math.min(.6,(brd.clientWidth-20)/gw);
+  for(const t of brd.children){const k=t.dataset.k,h=natH[k]?Math.round(natH[k]*sc):({s:90,m:90,l:70})[szOf(c,k)];t._h=Math.max(58,h);t.style.minHeight=t._h+'px'}
+  if(c.pack)packGrid(brd,2,t=>Math.max(t._h,t.offsetHeight)+8);else{const g=brd;[...g.children].forEach(t=>t.style.gridRowEnd='')}}
 function arrSave(){const brd=[...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k),tr=[...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k);saveHome({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
 $('dFields').addEventListener('toggle',e=>{if(cur?.arr&&e.target.matches('[data-attl]'))cur.tOpen=e.target.open},true);
 $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=homeCfg();
   if(b=e.target.closest('[data-tside]')){const k=b.dataset.tside;saveHome({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
+  else if(b=e.target.closest('[data-tst]')){const k=b.dataset.tst;saveHome({st:{...c.st,[k]:!c.st[k]}});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-thide]')){$('atray').append(b.closest('.atile'));arrSave()}
   else if(b=e.target.closest('[data-tadd]')){$('abrd').append(b.closest('.atile'));arrSave()}});
 /* drag cards around the mini Home (mouse, pen or finger) */
@@ -1835,7 +1865,8 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=home
    if(o&&o!==d.t){const r=o.getBoundingClientRect(),after=o.classList.contains('l')||!o.closest('#abrd')?(o.closest('#atray')?e.clientX>r.left+r.width/2:e.clientY>r.top+r.height/2):e.clientX>r.left+r.width/2;if(after?o.nextElementSibling!==d.t:o.previousElementSibling!==d.t)after?o.after(d.t):o.before(d.t);return}
    if(o===d.t)return;
    if(el?.closest('#atray')){if(d.t.parentElement!==tray)tray.append(d.t)}
-   else if(el?.closest('#abrd')){const ls=brd.lastElementChild;if(!ls||e.clientY>ls.getBoundingClientRect().bottom)brd.append(d.t)}});
+   else if(el?.closest('#abrd')){const ls=brd.lastElementChild;if(!ls||e.clientY>ls.getBoundingClientRect().bottom)brd.append(d.t)}
+   if(d.t.parentElement===brd&&brd.classList.contains('pack')&&!d.t.style.gridRowEnd){d.t.style.gridRowEnd='span 34';d.t.style.minHeight='58px'}else if(d.t.parentElement===tray){d.t.style.gridRowEnd='';d.t.style.minHeight=''}});
  const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;
    $('abrd')?.classList.remove('over');$('atray')?.classList.remove('over');
    if(x.on){x.g.remove();x.t.classList.remove('dragging');if(e.type==='pointerup')arrSave();else setTimeout(drawArrange,30);return}
@@ -1848,10 +1879,11 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=home
   if(b=e.target.closest('[data-amv]')){const[k,d]=b.dataset.amv.split(':'),o=[...c.order],i=o.indexOf(k),j=i+ +d;[o[i],o[j]]=[o[j],o[i]];saveHome({order:o});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-asize]')){const k=b.dataset.asize,sz=szOf(c,k),nx={s:'m',m:'l',l:'s'}[sz];saveHome({size:{...c.size,[k]:nx}});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-aside]')){const k=b.dataset.aside;saveHome({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
-  else if(e.target.closest('[data-areset]')){saveHome({order:[...HDEF],hidden:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:{},side:{},weeks:true,wkn:8,titles:{}});setTimeout(drawArrange,30)}});
+  else if(e.target.closest('[data-areset]')){saveHome({order:[...HDEF],hidden:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:{},side:{},weeks:true,wkn:8,titles:{},pack:false,st:{}});setTimeout(drawArrange,30)}});
 $('dFields').addEventListener('change',e=>{if(!cur?.arr)return;let t;const c=homeCfg();
   if(t=e.target.closest('[data-ashow]')){const k=t.dataset.ashow;let hd=c.hidden.filter(x=>x!==k);if(!t.checked)hd.push(k);let o=c.order;if(t.checked&&c.hidden.includes(k)){const r=c.order.filter(x=>x!==k);let at=0;r.forEach((x,i)=>{if(!c.hidden.includes(x))at=i+1});o=[...r.slice(0,at),k,...r.slice(at)]}saveHome({hidden:hd,order:o});setTimeout(drawArrange,30)}
   else if(e.target.closest('[data-aweeks]'))saveHome({weeks:e.target.checked});
+  else if(e.target.closest('[data-apack]')){saveHome({pack:e.target.checked});setTimeout(drawArrange,30)}
   else if(e.target.closest('[data-awkn]'))saveHome({wkn:+e.target.value});
   else if(t=e.target.closest('[data-atitle]'))saveHome({titles:{...c.titles,[t.dataset.atitle]:t.value.trim()}})});
 
@@ -2082,7 +2114,7 @@ $('weeks').style.display=$('wkhd').style.display=view==='home'?'':'none';
   if(mode==='wait')return;
   $('nudges').innerHTML=view==='home'?'':nudges();
   $('view').innerHTML=subTabs()+(view==='calendar'?vCal():view==='people'?vPeople():view==='hangouts'?vHang():view==='hobbies'?vHob():view==='training'?stravaSection()+vTrain():view==='cooking'?vCook():view==='garage'?vGarage():view==='phd'?vPhd():view==='skills'?vSkills():view==='ach'?vAch():view==='weeks'?vWeeks():view==='lists'?vLists():vHome());
-  if(view==='home'){applyTitles();$('weeks').innerHTML=weeks();$('wkttl').textContent=`Next ${homeCfg().wkn} weeks`;const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
+  if(view==='home'){applyTitles();packHome();$('weeks').innerHTML=weeks();$('wkttl').textContent=`Next ${homeCfg().wkn} weeks`;const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
   setTimeout(checkAch,0);
   countVisit();
   {const wk=homeCfg().weeks&&view==='home';$('weeks').style.display=$('wkhd').style.display=wk?'':'none'}
