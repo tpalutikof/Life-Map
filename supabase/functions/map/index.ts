@@ -83,6 +83,17 @@ export function dueNow(items: Item[], now = londonNow()): Msg[] {
 
 /* ---------- calendar feed (pure) ---------- */
 export const normT = (t = "") => t.toLowerCase().replace(/[^a-z0-9]+/g, "");
+// Holidays your phone's calendar already shows: plans named just this are left out of the feed.
+const HOLIDAYS = new Set([
+  "christmas", "christmasday", "xmas", "xmasday", "christmaseve", "xmaseve", "boxingday", "newyear", "newyearsday", "newyearday", "newyearseve", "newyeareve", "nye",
+  "goodfriday", "easter", "eastersunday", "eastermonday", "easterday", "palmsunday", "ashwednesday", "shrovetuesday", "pancakeday", "maundythursday",
+  "earlymaybankholiday", "maydaybankholiday", "mayday", "springbankholiday", "summerbankholiday", "bankholiday", "augustbankholiday",
+  "valentinesday", "valentines", "mothersday", "motheringsunday", "fathersday", "halloween", "bonfirenight", "guyfawkesnight", "guyfawkes",
+  "remembrancesunday", "remembranceday", "armisticeday", "stpatricksday", "stgeorgesday", "standrewsday", "stdavidsday", "burnsnight",
+  "clocksgoforward", "clocksgoback", "daylightsavingtimestarts", "daylightsavingtimeends", "britishsummertimebegins", "britishsummertimeends",
+  "chinesenewyear", "lunarnewyear", "diwali", "eid", "eidalfitr", "eidaladha", "hanukkah", "chanukah", "yomkippur", "roshhashanah", "passover", "holi",
+]);
+export const isHoliday = (t = "") => HOLIDAYS.has(normT(t));
 export function sameThing(a: string, b: string) { const x = normT(a), y = normT(b); return !!x && !!y && (x === y || (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x)))); }
 const esc = (s: unknown) => String(s ?? "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
@@ -92,7 +103,7 @@ export function buildIcs(items: Item[], nowStamp = stamp(new Date()), already: {
   const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tommy map//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "X-WR-CALNAME:Tommy's map", "X-WR-TIMEZONE:Europe/London", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"];
   const from = addDays(londonNow().date, -60), st = items.find((x) => x.id === "settings");
-  for (const e of items.filter((x) => x.sec === "event" && x.date && x.date >= from && !x.nophone && !already.some((a) => a.date === x.date && sameThing(a.title, x.title || "")))) {
+  for (const e of items.filter((x) => x.sec === "event" && x.date && x.date >= from && !x.nophone && !isHoliday(x.title) && !already.some((a) => a.date === x.date && sameThing(a.title, x.title || "")))) {
     const who = (e.people || []).map((id) => names.get(id)).filter(Boolean).join(", ");
     const desc = [who && `With ${who}`, e.note].filter(Boolean).join("\n");
     L.push("BEGIN:VEVENT", `UID:${e.id}@tommy-map`, `DTSTAMP:${nowStamp}`, `SUMMARY:${esc(e.title || "Plan")}`);
