@@ -1,7 +1,7 @@
 /* Offline support for Tommy's map.
    - App files: network first, cached copy when offline.
    - Photos (_blob/<id>): fetched from the private Supabase bucket with your sign-in, then kept on this device. */
-const V = 'tlm-v1';
+const V = 'tlm-v2';
 const SHELL = ['./', 'index.html', 'backend.js', 'config.js', 'vendor/supabase.js', 'vendor/jszip.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 let auth = null;
 
@@ -55,3 +55,22 @@ async function photo(req, u) {
     return new Response('', { status: r.status });
   } catch (err) { return new Response('', { status: 504 }); }
 }
+
+/* notifications from the map's Supabase function */
+self.addEventListener('push', e => {
+  let m = {};
+  try { m = e.data ? e.data.json() : {}; } catch (err) { m = { title: "Tommy's map", body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(m.title || "Tommy's map", {
+    body: m.body || '', tag: m.tag, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: m.url || './' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const to = new URL(e.notification.data?.url || './', self.registration.scope).href;
+  e.waitUntil((async () => {
+    for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
+      if (c.url.startsWith(self.registration.scope)) { await c.focus(); return c.navigate ? c.navigate(to) : null; }
+    }
+    return self.clients.openWindow(to);
+  })());
+});

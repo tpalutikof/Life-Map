@@ -158,6 +158,48 @@
     uploadAs: (id, blob) => putPhoto(id, blob)
   };
 
+  /* ---------- phone: notifications and calendar feed ---------- */
+  const FN = C.url + '/functions/v1/map';
+  const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  window.mapPhone = {
+    supported: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+    installed: () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+    ios: () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
+    async state() {
+      if (!this.supported()) return 'unsupported';
+      if (Notification.permission === 'denied') return 'denied';
+      const reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription();
+      return s ? 'on' : 'off';
+    },
+    async enable() {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') throw new Error(perm === 'denied' ? 'denied' : 'dismissed');
+      const reg = await navigator.serviceWorker.ready;
+      let s = await reg.pushManager.getSubscription();
+      if (!s) s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(C.vapidPublic) });
+      const j = s.toJSON();
+      const { error } = await sb.from('push_subs').upsert({ endpoint: j.endpoint, owner: uid, p256dh: j.keys.p256dh, auth: j.keys.auth });
+      if (error) throw error;
+    },
+    async disable() {
+      const reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription();
+      if (s) { await sb.from('push_subs').delete().eq('endpoint', s.endpoint); await s.unsubscribe(); }
+    },
+    async test() {
+      const { data } = await sb.auth.getSession();
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + data.session?.access_token }, body: JSON.stringify({ type: 'test' }) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return (await r.json()).sent;
+    },
+    async calLink(fresh) {
+      if (fresh) await sb.from('cal_tokens').delete().eq('owner', uid);
+      let { data, error } = await sb.from('cal_tokens').select('token').maybeSingle();
+      if (error) throw error;
+      if (!data) { const r = await sb.from('cal_tokens').insert({ owner: uid }).select('token').single(); if (r.error) throw r.error; data = r.data; }
+      return FN + '?cal=' + data.token;
+    }
+  };
+
   window.claude = {
     use: async name => {
       await ready;
