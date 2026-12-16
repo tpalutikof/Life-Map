@@ -2047,7 +2047,7 @@ function weeks(){
     const heat=dueHeat(Math.max(0,dd(a))),nm=w===0?'This week':w===1?'Next week':`w/c ${pd(a).getDate()} ${MON[pd(a).getMonth()]}`;
     const dr=`${pd(a).getDate()} ${MON[pd(a).getMonth()]} – ${pd(b).getDate()} ${MON[pd(b).getMonth()]}`;
     const it=L.slice(0,5).map(({e,d,td,ms})=>{const at=e.bd?`data-pe="${esc(e.bd)}"`:td?`data-ed="${esc(e.id)}"`:`data-ev="${esc(e.id)}"`;
-      const day=e.date<from&&!td?'cont.':(d===T()?'Today':WD[pd(d).getDay()]);
+      const day=e.date<from&&!td?'cont.':(d===T()?'Today':WD[pd(d).getDay()]+' '+pd(d).getDate());
       const n=dd(e.date),dn=e.date<from&&!td?'now':n===0?'today':n===1?'tmrw':n+'d',hh=e.date<from&&!td?1:dueHeat(n);
       return `<button class="wi ${td?'td':''} ${ms||e.look?'ms':''}" style="--h2:${hc(hh)}" ${at}><b>${day}<em>${dn}</em></b><span>${esc(e.title)}${e.end&&!td?` <i style="color:var(--mut);font-style:normal">to ${WD[pd(e.end).getDay()]}</i>`:''}</span></button>`}).join('');
     out+=`<div class="wk ${w===0?'now':''}" style="--h:${hc(heat)}"><h3>${nm}</h3><div class="wd">${[w<2?dr:'',L.length?`${L.length} thing${L.length===1?'':'s'}`:''].filter(Boolean).join(' · ')||'&nbsp;'}</div>${it||'<div class="free">Nothing planned</div>'}${L.length>5?`<a class="more" href="#calendar">+${L.length-5} more</a>`:''}</div>`;
