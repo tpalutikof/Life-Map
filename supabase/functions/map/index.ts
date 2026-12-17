@@ -66,7 +66,7 @@ export function dueNow(items: Item[], now = londonNow()): Msg[] {
   const out: Msg[] = [], today = now.date, tmrw = addDays(today, 1), morning = now.mins >= 8 * 60 + 30, evening = now.mins >= 18 * 60;
   const awake = now.mins >= 7 * 60 + 30 && now.mins < 22 * 60;
   if (!awake) return out;
-  for (const e of items.filter((x) => x.sec === "event" && x.date)) {
+  for (const e of items.filter((x) => x.sec === "event" && x.date && !isLog(x))) {
     const t = e.title || "Plan", at = e.time ? ` at ${e.time}` : "";
     if (e.date === tmrw && evening) out.push({ key: `ev-eve:${e.id}:${e.date}`, title: `Tomorrow: ${t}`, body: `${nice(e.date!)}${at}`, url: "./#calendar" });
     if (e.date === today && morning) out.push({ key: `ev-day:${e.id}:${e.date}`, title: `Today: ${t}`, body: e.time ? `At ${e.time}` : "Have a good one", url: "./#calendar" });
