@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217132213'</script>
+<script>window.SITE=true;window.BUILD='20261217132853'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -729,7 +729,10 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .abrd .atile .ab{display:none}.abrd .atile{padding:4px 6px;font-size:11.5px;gap:2px;justify-content:flex-start;overflow:hidden;min-height:0}.abrd .atile b{-webkit-line-clamp:2}.abrd .atile.tiny b{-webkit-line-clamp:1}
 .atile .szb{font-style:normal;font-size:10px;color:var(--mut)}.atray .szb{display:none}.abrd .atile.tiny .szb{display:none}
 .abrd .atile.sel{outline:2px solid var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 14%,var(--card))}
-.asel{margin-top:10px;border:1px solid var(--acc);border-radius:12px;padding:10px 12px;display:grid;gap:8px;background:color-mix(in srgb,var(--acc) 6%,var(--card))}.aselh{display:flex;align-items:center;justify-content:space-between}
+.asel{margin-top:10px;border:1px solid var(--acc);border-radius:12px;padding:10px 12px;display:grid;gap:8px;background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.awrap{position:relative}.asel.pop{position:absolute;z-index:5;margin:0;background:var(--card);box-shadow:0 10px 30px rgb(0 0 0/.35);animation:popin .15s ease-out}
+.asel.pop::before{content:"";position:absolute;left:calc(var(--ax,50%) - 7px);top:-8px;border:7px solid transparent;border-top:0;border-bottom:8px solid var(--acc)}.asel.pop.up::before{top:auto;bottom:-8px;border-bottom:0;border-top:8px solid var(--acc)}
+.awrap.drag .asel{display:none}@keyframes popin{from{opacity:0;transform:translateY(-4px)}}.aselh{display:flex;align-items:center;justify-content:space-between}
 .aseg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}.aseg button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;min-height:36px;cursor:pointer}.aseg button+button{border-left:1px solid var(--line)}.aseg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}
 .aselb{display:flex;flex-wrap:wrap;gap:6px}.aselb [aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.aghost button{display:none}
 .aghost{position:fixed;z-index:300;pointer-events:none;transform:rotate(2deg) scale(1.03);box-shadow:0 10px 24px rgb(0 0 0/.25);opacity:.95;cursor:grabbing;margin:0}
@@ -2414,9 +2417,9 @@ function drawArrange(){const A=AC(),c=A.c;$('dTitle').textContent='Arrange '+(VN
   $('dFields').innerHTML=top+`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b> of <b>${esc(VNAME[view]||'this tab')}</b>. Switch tabs to arrange another one. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own&&A.home?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}
   ${A.home?`<label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span class="aname">Weeks ahead (in the header)</span><select class="chip" data-awkn aria-label="How many weeks">${[2,4,6,8].map(n=>`<option value="${n}" ${n===c.wkn?'selected':''}>${n} weeks</option>`).join('')}</select></label>`:''}
   <label class="arow"><input type="checkbox" data-apack ${c.pack?'checked':''}><span class="aname">Fit cards into gaps <small style="display:block;color:var(--mut);font-weight:400">Cards stack up in columns, so small ones can sit beside a tall one.</small></span></label>
-  <p class="ahelp">This is a small copy of your page, same shapes and order. ${matchMedia('(pointer:coarse)').matches?'Hold a card for a moment, then drag it to move it (a quick swipe just scrolls).':'Drag a card to move it.'} ${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a card to pick it, then change its size or hide it below.</p>
-  <div class="abrd ${ph?'p':'w'} ${c.pack?'pack':''}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
-  ${cur.asel&&vis.includes(cur.asel)?(k=>{const sz=szOf(c,k);return `<div class="asel"><div class="aselh"><b>${lab(k)}</b><button type="button" class="lnk" data-aunsel>Done</button></div><div class="aseg" role="group" aria-label="Size">${['s','m','l','w'].map(z=>`<button type="button" data-aset="${z}" aria-pressed="${sz===z}">${SZN[z]}</button>`).join('')}</div><div class="aselb">${sz!=='l'&&sz!=='w'&&!(ph&&sz==='m')?`<button type="button" class="chip sm" data-tside="${k}">${c.side[k]==='r'?'Sit on the left':'Sit on the right'}</button>`:''}<button type="button" class="chip sm" data-tst="${k}" aria-pressed="${!!c.st[k]}">${c.st[k]?'Stretched to fill below':'Stretch to fill below'}</button><button type="button" class="chip sm" data-ahide="${k}">Hide</button></div></div>`})(cur.asel):''}
+  <p class="ahelp">This is a small copy of your page, same shapes and order. ${matchMedia('(pointer:coarse)').matches?'Hold a card for a moment, then drag it to move it (a quick swipe just scrolls).':'Drag a card to move it.'} ${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a card and its options pop up right there; they get out of the way while you drag.</p>
+  <div class="awrap" id="awrap"><div class="abrd ${ph?'p':'w'} ${c.pack?'pack':''}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
+  ${cur.asel&&vis.includes(cur.asel)?(k=>{const sz=szOf(c,k);return `<div class="asel pop" id="asel"><div class="aselh"><b>${lab(k)}</b><button type="button" class="lnk" data-aunsel>Done</button></div><div class="aseg" role="group" aria-label="Size">${['s','m','l','w'].map(z=>`<button type="button" data-aset="${z}" aria-pressed="${sz===z}">${SZN[z]}</button>`).join('')}</div><div class="aselb">${sz!=='l'&&sz!=='w'&&!(ph&&sz==='m')?`<button type="button" class="chip sm" data-tside="${k}">${c.side[k]==='r'?'Sit on the left':'Sit on the right'}</button>`:''}<button type="button" class="chip sm" data-tst="${k}" aria-pressed="${!!c.st[k]}">${c.st[k]?'Stretched to fill below':'Stretch to fill below'}</button><button type="button" class="chip sm" data-ahide="${k}">Hide</button></div></div>`})(cur.asel):''}</div>
   <p class="ahelp" style="margin-top:14px">${A.home?'Not on your Home. Drag one up, or tap +, to add it.':'Hidden from this tab. Drag one up, or tap +, to bring it back.'} Drag a card down here to hide it.</p>
   <div class="atray" id="atray">${hid.map(k=>tile(k,true)).join('')||''}</div>
   ${A.home?`<details class="grp" ${cur.tOpen?'open':''} data-attl><summary>Card titles</summary><p class="ahelp">Rename a card, or clear the box to hide its title.</p><div class="attl">${vis.map(k=>`<label for="at_${k}">${HSEC[k][0]}</label><input id="at_${k}" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" maxlength="40">`).join('')}</div></details>`:''}
@@ -2428,7 +2431,15 @@ function drawArrange(){const A=AC(),c=A.c;$('dTitle').textContent='Arrange '+(VN
     t._h=Math.max(minH,Math.round(rh*sc));t.style.minHeight='';t.style.height=t.classList.contains('st')?'':t._h+'px';t.style.marginBottom=(c.pack?Math.max(3,Math.round(rgap*sc)):0)+'px'}
   brd.style.rowGap=c.pack?'0':Math.max(3,Math.round(rgap*sc))+'px';
   if(c.pack)packGrid(brd,2,t=>t._h+Math.max(3,Math.round(rgap*sc)));else{[...brd.children].forEach(t=>t.style.gridRowEnd='')}
-  for(const t of brd.children)t.classList.toggle('tiny',t._h<44)}
+  for(const t of brd.children)t.classList.toggle('tiny',t._h<44);
+  placePop()}
+/* the picked card's options pop up right under it (or above, if there's no room below) */
+function placePop(){const p=$('asel'),w=$('awrap');if(!p||!w)return;const t=$('abrd').querySelector(`[data-k="${CSS.escape(cur.asel)}"]`);if(!t){p.remove();return}
+  const W=w.clientWidth,pw=Math.min(W,340);p.style.width=pw+'px';p.style.left=Math.max(0,Math.min(W-pw,t.offsetLeft+t.offsetWidth/2-pw/2))+'px';
+  const below=t.offsetTop+t.offsetHeight+8,ph=p.offsetHeight;let top=below;p.classList.remove('up');
+  if(below+ph>w.offsetHeight+40&&t.offsetTop-ph-8>0){top=t.offsetTop-ph-8;p.classList.add('up')}
+  p.style.top=top+'px';const ar=Math.max(14,Math.min(pw-14,t.offsetLeft+t.offsetWidth/2-parseFloat(p.style.left)));p.style.setProperty('--ax',ar+'px');
+  requestAnimationFrame(()=>p.scrollIntoView({block:'nearest',behavior:'smooth'}))}
 /* show where the picked card is on the real page */
 function showReal(k){const r=document.querySelector(`#view .hgrid>.hs[data-hs="${CSS.escape(k)}"]`);if(!r)return;const b=r.getBoundingClientRect();if(b.top<60||b.bottom>innerHeight-40)scrollTo({top:Math.max(0,b.top+scrollY-80),behavior:'smooth'});r.classList.remove('locate');void r.offsetWidth;r.classList.add('locate');setTimeout(()=>r.classList.remove('locate'),1800)}
 function arrSave(){const brd=[...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k),tr=[...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k);AC().save({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
@@ -2441,7 +2452,7 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC()
   else if(b=e.target.closest('[data-thide]')){$('atray').append(b.closest('.atile'));arrSave()}
   else if(b=e.target.closest('[data-ahide]')){const t=$('abrd').querySelector(`[data-k="${CSS.escape(b.dataset.ahide)}"]`);cur.asel=null;if(t){$('atray').append(t);arrSave()}}
   else if(b=e.target.closest('[data-aset]')){const k=cur.asel;if(k){A.save({size:{...c.size,[k]:b.dataset.aset}});setTimeout(()=>{drawArrange();showReal(k)},30)}}
-  else if(e.target.closest('[data-aunsel]')){cur.asel=null;drawArrange()}
+  else if(e.target.closest('[data-aunsel]')||(e.target.id==='abrd'&&cur.asel)){cur.asel=null;drawArrange()}
   else if(b=e.target.closest('[data-tadd]')){$('abrd').append(b.closest('.atile'));arrSave()}});
 /* drag cards around the mini Home (mouse, pen or finger) */
 {let d=null;
@@ -2452,7 +2463,7 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC()
  document.addEventListener('touchmove',e=>{if(d?.armed&&d.touch)e.preventDefault()},{passive:false});
  document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;
    if(!d.armed){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){clearTimeout(d.ht);d=null}return}
-   if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<(d.touch?2:6))return;d.on=true;d.g=d.t.cloneNode(true);d.g.classList.add('aghost');d.g.style.width=d.w+'px';document.body.append(d.g);d.t.classList.add('dragging')}
+   if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<(d.touch?2:6))return;d.on=true;$('awrap')?.classList.add('drag');d.g=d.t.cloneNode(true);d.g.classList.add('aghost');d.g.style.width=d.w+'px';document.body.append(d.g);d.t.classList.add('dragging')}
    e.preventDefault();d.g.style.left=(e.clientX-d.ox)+'px';d.g.style.top=(e.clientY-d.oy)+'px';
    const sc=scroller(),sr=sc.getBoundingClientRect();if(e.clientY<sr.top+50)sc.scrollTop-=10;else if(e.clientY>sr.bottom-50)sc.scrollTop+=10;
    const el=document.elementFromPoint(e.clientX,e.clientY),o=el?.closest('.atile'),brd=$('abrd'),tray=$('atray');
@@ -2464,7 +2475,7 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC()
    if(d.t.parentElement===brd&&brd.classList.contains('pack')&&!d.t.style.gridRowEnd){d.t.style.gridRowEnd='span 34';d.t.style.minHeight='58px'}else if(d.t.parentElement===tray){d.t.style.gridRowEnd='';d.t.style.minHeight=''}});
  const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;clearTimeout(x.ht);x.t.classList.remove('armed');if(e.type==='pointercancel'&&!x.on)return;
    $('abrd')?.classList.remove('over');$('atray')?.classList.remove('over');
-   if(x.on){x.g.remove();x.t.classList.remove('dragging');if(e.type==='pointerup')arrSave();else setTimeout(drawArrange,30);return}
+   if(x.on){x.g.remove();x.t.classList.remove('dragging');$('awrap')?.classList.remove('drag');if(x.t.closest('#abrd'))cur.asel=x.t.dataset.k;else if(cur.asel===x.t.dataset.k)cur.asel=null;if(e.type==='pointerup')arrSave();else setTimeout(drawArrange,30);return}
    if(e.type==='pointerup'&&x.t.closest('#abrd')){const k=x.t.dataset.k;cur.asel=cur.asel===k?null:k;drawArrange();if(cur.asel)showReal(k)}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
 const HT0={music:'Music',films:'Films',weather:'',papers:'Papers',folks:'People',bikes:'Bikes',chart:'',chart2:'',status:'Status',notes:'Notes',countdown:'Countdown',strava:'Runs & rides',counter:'Visits',jar:'This week’s jar',hot:'What\'s hot',quests:'Current quests',reminders:'Reminders',dice:'',lists:''};
