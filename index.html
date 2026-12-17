@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217003546'</script>
+<script>window.SITE=true;window.BUILD='20261217005030'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -124,7 +124,7 @@ button{cursor:pointer}
 </style>
 <header class="cover"><div class="wrap">
   <div class="top">
-    <div><h1>Tommy's map</h1><p class="jar" id="jarline"></p><div class="lvlrow"><div class="lvl" id="lvl"></div><button class="gear" id="gear" type="button" style="margin:0">Customise</button><button class="gear" id="decor" type="button" style="margin:0">Decorate</button><button class="gear" id="prefs" type="button" style="margin:0">Settings</button></div></div>
+    <div><h1>Tommy's map</h1><p class="jar" id="jarline"></p><div class="lvlrow"><div class="lvl" id="lvl"></div><button class="gear" id="gear" type="button" style="margin:0">Customise</button><button class="gear" id="arrbtn" type="button" style="margin:0">Arrange</button><button class="gear" id="prefs" type="button" style="margin:0">Settings</button></div></div>
     <form id="cap" autocomplete="off"><div class="cap">
       <input id="capText" placeholder="Dump a thought, a plan, a win…" aria-label="Quick add">
       <select id="capSec" aria-label="Where it goes"><option value="inbox">Brain dump</option><option value="todo">To do</option><option value="wins">Good thing</option><option value="event">Plan (calendar)</option><option value="phdlog">Research log</option></select>
@@ -571,9 +571,9 @@ body{background:transparent}
 .hs.s .hd .chip{min-height:30px;padding:0 9px;font-size:13px}
 .hs.s .odo span{font-size:clamp(16px,5vw,26px);padding:5px 4px}
 .hs.s .cdn{font-size:clamp(40px,12vw,56px)}
-.hgrid>.hs>*,.hgrid>.hs>.nudges{margin:0!important}
+.hgrid:not(.vgrid)>.hs>*,.hgrid:not(.vgrid)>.hs>.nudges{margin:0!important}.vgrid>.hs>:first-child{margin-top:0!important}.vgrid>.hs>:last-child{margin-bottom:0!important}.vgrid{margin-top:6px}
 .hgrid.pack{grid-auto-rows:4px;row-gap:0;grid-auto-flow:row dense}.hgrid.pack>.hs{padding-bottom:22px;align-self:start}
-.hgrid>.hs.st{align-self:stretch;display:flex;flex-direction:column}.hgrid>.hs.st>*{flex:1 1 auto;min-height:0}
+.hgrid>.hs.st{align-self:stretch;display:flex;flex-direction:column}.hgrid>.hs.st>*{flex:none}.hgrid>.hs.st>:last-child{flex:1 1 auto;min-height:0}
 .xtra:not(.show){display:none!important}
 .hs.st .pframe,.hs.st .wnotes,.hs.st .wgr{display:flex;flex-direction:column}.hs.st .pfr{flex:1;aspect-ratio:auto;min-height:120px}.hs.st .paper{flex:1}.hs.st .wgr .gbars{flex:1;min-height:110px;height:auto}
 .hs.st .wcd,.hs.st .wctr{display:flex;flex-direction:column}.hs.st .wcd .cdn,.hs.st .wctr .odo{margin-block:auto}
@@ -601,7 +601,7 @@ body{background:transparent}
 .gtip{position:fixed;z-index:400;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:7px;white-space:nowrap}
 @container hs (max-width:330px){.wgr .pw{display:none}.gst b{font-size:22px}.wbk{grid-template-columns:40px minmax(0,1fr);gap:8px}.wbk>img,.wbph{width:40px;height:32px}.wbt .bar{display:none}}
 @media(max-width:700px){.hgrid.pack{row-gap:0}.hgrid.pack>.hs{padding-bottom:14px}}
-.hgrid .two{margin:0!important}
+.hgrid:not(.vgrid) .two{margin:0!important}
 @media(max-width:700px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hs.m,.hs.m.r{grid-column:1/-1}.hs.s{grid-column:span 1}.hs.s.r{grid-column:2/span 1}}
 #nudges,#view{position:relative;z-index:1}
 #stk{position:absolute;inset:0;pointer-events:none}
@@ -618,6 +618,12 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 
 
 .dlg.arrw{width:min(680px,100%)}
+.ov.arrmode{background:transparent;pointer-events:none;place-items:stretch end;padding:12px}.ov.arrmode .dlg{pointer-events:auto;width:min(500px,100%);max-height:none;height:100%;box-shadow:0 12px 40px rgb(0 0 0/.3);transition:opacity .2s}
+.ov.arrmode.fade .dlg{opacity:.28}.ov.arrmode.fade .dlg:hover,.ov.arrmode.fade .dlg:focus-within{opacity:1}
+.ov.arrmode.peek .dlg{display:none}
+.arrtop{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}.arrtop .chip{min-height:34px}
+#arrpill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 28px rgb(0 0 0/.25);white-space:nowrap}
+@media(max-width:700px){.ov.arrmode{place-items:end stretch;padding:0 0 calc(62px + env(safe-area-inset-bottom,0px))}.ov.arrmode .dlg{width:100%;height:auto;max-height:58vh;max-height:58dvh;border-radius:16px 16px 0 0}#arrpill{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .ahelp{color:var(--mut);font-size:14px;margin:10px 0 8px}
 .abrd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);min-height:84px;align-content:start}
 .abrd.p{grid-template-columns:repeat(2,minmax(0,1fr))}.abrd{align-items:start}
@@ -858,7 +864,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles'];
+const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles','vlay','vlayP'];
 const clean=o=>{const r={};for(const k of KEYS){const v=o[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))r[k]=v}return r};
 const AV=['#d9622b','#2f7d3e','#1d74b8','#c2366f','#7a5bc2','#a07a10','#0f8a83'];
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return AV[Math.abs(h)%AV.length]};
@@ -1228,7 +1234,7 @@ $('dFields').addEventListener('input',e=>{const i=e.target.closest('[data-cv]');
 $('dFields').addEventListener('click',e=>{if(e.target.id!=='cvreset'||!cur?.settings)return;cur.cx={};writeCustom(setDoc());drawPickers()});
 function openSettings(mode){const s=setDoc();cur={settings:true,mode,my:(s.mythemes||[]).map(t=>({...t})),ff:[...(s.fontfiles||[])],skin:skinOf(s.skin)?s.skin:'earthen',cover:s.cover,bg:LAY()==='phone'?s.bgP:s.bg,bgdim:s.bgdim??30,cardop:s.cardop??100,frost:!!s.frost,cx:{...((s.custom||{})[s.skin||'earthen']||{})}};const xw=s.xpw||{};
   $('dTitle').textContent=mode==='prefs'?'Settings':'Customise';
-  $('dFields').innerHTML=mode==='prefs'?`<details class="grp"><summary>XP for each thing</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button></details>${window.mapPhone?phoneHtml():''}<details class="grp"><summary>Backup and sign out</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div>${window.SITE?'<label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="bkKeep" checked> Keep this map\'s theme, layouts and backgrounds</label>':''}<p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p></details>`:`<label>Theme</label><div id="skwrap">${themesHtml()}</div><details class="grp"><summary>Fonts</summary><div id="fwrap">${fontsHtml()}</div></details><details class="grp"><summary>Adjust this theme's colours</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div></details><details class="grp" open><summary>Background and cards</summary>${imgField(LAY()==='phone'?'Background photo (phone)':'Background photo (laptop)',cur.bg,'bg')}<p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">The page scrolls over it and the header goes see-through. ${LAY()==='phone'?'Set on your phone, so it\'s cropped to fit a phone screen. Your laptop can have its own.':'Phones use this too unless you set a phone one from your phone.'}</p><label for="bgdim">Darken the background</label><input type="range" id="bgdim" min="0" max="75" step="5" value="${cur.bgdim}" aria-label="Darken the background"><label for="cardop">See-through cards <span class="n" style="color:var(--mut);font-weight:400">(with a background photo)</span></label><div class="rgl"><span>Solid</span><input type="range" id="cardop" min="0" max="100" step="5" value="${100-cur.cardop}" aria-label="How see-through the cards are"><span>None</span></div><label class="ezt" style="margin-top:6px;width:max-content"><input type="checkbox" id="frost" ${cur.frost?'checked':''}> Frosted glass (blurs the photo behind cards)</label></details><details class="grp"><summary>Header photo</summary>${imgField('Header photo',s.cover,'cover')}</details><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p>`;if(mode==='prefs'&&window.mapPhone){setTimeout(phoneState,0);setTimeout(drawFeeds,0)}
+  $('dFields').innerHTML=mode==='prefs'?`<details class="grp"><summary>XP for each thing</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button></details>${window.mapPhone?phoneHtml():''}<details class="grp"><summary>Backup and sign out</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div>${window.SITE?'<label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="bkKeep" checked> Keep this map\'s theme, layouts and backgrounds</label>':''}<p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p></details>`:`<label>Theme</label><div id="skwrap">${themesHtml()}</div><details class="grp"><summary>Fonts</summary><div id="fwrap">${fontsHtml()}</div></details><details class="grp"><summary>Adjust this theme's colours</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div></details><details class="grp" open><summary>Background and cards</summary>${imgField(LAY()==='phone'?'Background photo (phone)':'Background photo (laptop)',cur.bg,'bg')}<p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">The page scrolls over it and the header goes see-through. ${LAY()==='phone'?'Set on your phone, so it\'s cropped to fit a phone screen. Your laptop can have its own.':'Phones use this too unless you set a phone one from your phone.'}</p><label for="bgdim">Darken the background</label><input type="range" id="bgdim" min="0" max="75" step="5" value="${cur.bgdim}" aria-label="Darken the background"><label for="cardop">See-through cards <span class="n" style="color:var(--mut);font-weight:400">(with a background photo)</span></label><div class="rgl"><span>Solid</span><input type="range" id="cardop" min="0" max="100" step="5" value="${100-cur.cardop}" aria-label="How see-through the cards are"><span>None</span></div><label class="ezt" style="margin-top:6px;width:max-content"><input type="checkbox" id="frost" ${cur.frost?'checked':''}> Frosted glass (blurs the photo behind cards)</label></details><details class="grp"><summary>Stickers</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Stick your own pictures anywhere on your Home: drag, resize and rotate them, and they stay pinned to the card they’re on.</p><button type="button" class="ghost" data-godecor>Decorate with stickers</button></details><details class="grp"><summary>Header photo</summary>${imgField('Header photo',s.cover,'cover')}</details><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p>`;if(mode==='prefs'&&window.mapPhone){setTimeout(phoneState,0);setTimeout(drawFeeds,0)}
   $('dDel').style.visibility='hidden';$('ov').classList.add('on');drawPickers()}
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b||!cur?.settings)return;cur.skin=b.dataset.sk;cur.cx={...((setDoc().custom||{})[cur.skin]||{})};previewSkin=cur.skin;for(const x of document.querySelectorAll('[data-sk]'))x.setAttribute('aria-pressed',x.dataset.sk===cur.skin);applySkin();drawPickers();drawFonts()});
 function themesHtml(){return `<div class="sk">${[...Object.entries(SKINS),...cur.my.map(t=>[t.k,skinOf(t.k)])].map(([k,v])=>`<span class="skw"><button type="button" data-sk="${k}" aria-pressed="${cur.skin===k}"><span class="sw">${v.c.map(c=>`<i style="background:${esc(c)}"></i>`).join('')}</span>${esc(v.n)}</button>${v.user?`<button type="button" class="skx" data-skdel="${k}" aria-label="Delete ${esc(v.n)}">×</button>`:''}</span>`).join('')}</div>
@@ -1280,12 +1286,13 @@ async function importTheme(f){const m=$('thmsg');m.textContent='Reading the them
     const t={k:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:String(j.name||'Imported theme').slice(0,30),v,dark:!!j.dark,f:fk};
     cur.my=[...cur.my,t];cur.skin=t.k;cur.cx={};previewSkin=t.k;applySkin();drawThemes();drawPickers();drawFonts();$('thmsg').textContent=`Imported “${t.n}”. Press Save to keep it.`}
   catch(e){m.textContent='That file isn’t a map theme.'}}
+$('dFields').addEventListener('click',e=>{if(!cur?.settings||!e.target.closest('[data-godecor]'))return;close();startDecor()});
 function saveSettings(){const bgk=LAY()==='phone'?'bgP':'bg',bgv=cur.bg,bgd=cur.bgdim,cop=cur.cardop,frs=cur.frost;const xw={},xin=document.querySelectorAll('[data-xpk]');for(const i of xin){const v=i.value.trim();if(v!==''&&+v!==XK[i.dataset.xpk][1])xw[i.dataset.xpk]=Math.max(0,Math.round(+v))}const s0=setDoc(),s={...s0,[bgk]:bgv,bgdim:bgd,cardop:cop,frost:frs||undefined,skin:cur.skin,mythemes:cur.my,fontfiles:cur.ff,cover:cur.cover,xpw:xin.length?xw:(setDoc().xpw||{}),custom:{...(s0.custom||{}),[cur.skin]:cur.cx||{}}};previewSkin=null;cur=null;$('ov').classList.remove('on');put(s)}
 
 $('dFields').addEventListener('input',e=>{if(!cur?.settings)return;const t=e.target;if(t.id==='bgdim')cur.bgdim=+t.value;else if(t.id==='cardop')cur.cardop=100-+t.value;else if(t.id==='frost')cur.frost=t.checked;else return;applySkin()});
 $('dFields').addEventListener('change',e=>{if(e.target.id==='frost'&&cur?.settings){cur.frost=e.target.checked;applySkin()}});
 $('gear').onclick=()=>openSettings('look');$('prefs').onclick=()=>openSettings('prefs');
-$('decor').onclick=()=>decor?null:startDecor();
+$('arrbtn').onclick=()=>{if(decor)return;if(cur?.arr){close();return}openArrange()};
 $('dFields').addEventListener('click',e=>{if(e.target.id!=='xpreset')return;for(const i of document.querySelectorAll('[data-xpk]'))i.value=XK[i.dataset.xpk][1]});
 
 
@@ -1837,7 +1844,7 @@ const SZN={s:'Small',m:'Medium',l:'Large'};
 const LKQ=matchMedia('(max-width:700px)'),LAY=()=>LKQ.matches?'phone':'wide';
 LKQ.addEventListener?.('change',()=>{selStk=null;render()});
 function homeRaw(){const s=setDoc();return LAY()==='phone'&&s.homeP?s.homeP:(s.home||{})}
-const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:HSEC[k][1]};
+const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:(HSEC[k]?.[1]||'l')};
 const HDEF=['reminders','dice','lists','hot','jar','quests'];
 function homeCfg(){const h=homeRaw();const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
   const known=h.order||HDEF;return{order,hidden:h.hidden?[...h.hidden,...Object.keys(HSEC).filter(k=>!known.includes(k)&&!h.hidden.includes(k))]:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false,wkn:[2,4,6,8].includes(+h.wkn)?+h.wkn:8,titles:h.titles||{},pack:!!h.pack,st:h.st||{}}}
@@ -1976,35 +1983,70 @@ let packRO=null,packQ=0,natW=0;
 function reveal(it){const sec=it.firstElementChild;if(!sec||it.children.length>1)return;
   const c=[...it.querySelectorAll('[data-more]')].filter(e=>getComputedStyle(e).display==='none').map((e,i)=>({e,p:+e.dataset.more||1,i})).sort((a,b)=>a.p-b.p||a.i-b.i);
   let skip=null;for(const{e,p}of c){if(p===skip)continue;e.classList.add('show');if(sec.scrollHeight>sec.clientHeight+1){e.classList.remove('show');skip=p}}}
-function packHome(){const g=document.querySelector('.hgrid');packRO?.disconnect();if(!g)return;
+function packHome(){const g=document.querySelector('#view .hgrid');packRO?.disconnect();if(!g)return;
   const run=()=>{packQ=0;if(!g.isConnected)return;const nh=measureHome(g);if(g.classList.contains('pack'))packGrid(g,HU,it=>nh[[...g.children].indexOf(it)]);else for(const it of g.children)it.style.gridRowEnd='';for(const it of g.children)if(it.classList.contains('st'))reveal(it)};
   run();packRO=new ResizeObserver(()=>{if(!packQ)packQ=requestAnimationFrame(run)});
   for(const it of g.children)for(const c of it.children)packRO.observe(c);packRO.observe(g)}
+/* every tab can be arranged: its sections are worked out from the page itself */
+let vB=[];
+const VLBL={cal:'Month calendar',agenda:'Agenda',pg:'People',hist:'Recent catch-ups',strv:'Runs & rides',two:'Training progress',plg:'Plans',lg:'Log',rg:'Recipe book',lc:'Meals cooked',bkg:'Bikes',jbox:'PhD journey',sboard:'Workstreams',skwrap:'Skills',achg:'Achievements',wkl:'Look-backs'};
+const VNAME={home:'Home',calendar:'Calendar',people:'People',hangouts:'Hangouts',hobbies:'Hobbies',training:'Training',cooking:'Cooking',garage:'Garage',phd:'PhD',skills:'Skills',ach:'Achievements',weeks:'Look-back',lists:'Lists'};
+function headText(el){const h=el.matches('h2,h3')?el:el.querySelector('h2,h3');if(!h)return'';const t=[...h.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return(t?t.textContent:h.textContent).trim()}
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+const vlayKey=()=>LAY()==='phone'?'vlayP':'vlay';
+function viewRaw(v){const s=setDoc();return(LAY()==='phone'&&s.vlayP?.[v])||s.vlay?.[v]||null}
+function viewCfg(v){const h=viewRaw(v)||{},keys=vB.map(b=>b.k),order=(h.order||[]).filter(k=>keys.includes(k));for(const k of keys)if(!order.includes(k))order.push(k);
+  return{order,hidden:(h.hidden||[]).filter(k=>keys.includes(k)),size:h.size||{},side:h.side||{},pack:!!h.pack,st:h.st||{},titles:{}}}
+function saveView(v,p){const s=setDoc(),key=vlayKey(),c=viewCfg(v),all={...(s[key]||{})};if(p===null)delete all[v];else all[v]={order:c.order,hidden:c.hidden,size:c.size,side:c.side,pack:c.pack,st:c.st,...p};put({...s,[key]:all})}
+function arrangeView(){const root=$('view'),els=[...root.children];vB=[];let i=0;
+  while(i<els.length&&els[i].matches('nav.subt,.hd,p.sub,.tstats'))i++;
+  const raw=[];let pend=[];for(;i<els.length;i++){const e=els[i];if(e.matches('.hd,p.sub,.tstats,.calhd')){pend.push(e);continue}raw.push([...pend,e]);pend=[]}
+  if(pend.length&&raw.length)raw[raw.length-1].push(...pend);
+  const cls=m=>m.classList[0]||m.tagName.toLowerCase(),cnt={},used=new Set();for(const g of raw){const c=cls(g[g.length-1]);cnt[c]=(cnt[c]||0)+1}
+  for(const g of raw){const m=g.findLast(e=>!e.matches('.hd,p.sub,.tstats,.calhd'))||g[g.length-1],c=cls(m),ht=headText(m);let k=cnt[c]>1?c+'-'+(slug(ht)||'x'):c;while(used.has(k))k+='x';used.add(k);
+    const name=(cnt[c]>1&&ht)||VLBL[c]||ht||g.map(headText).find(Boolean)||'Section',r0=g[0].getBoundingClientRect(),r1=g[g.length-1].getBoundingClientRect();natH[k]=Math.max(40,Math.round(r1.bottom-r0.top));vB.push({k,name,els:g})}
+  natW=root.clientWidth;
+  if(vB.length<2||!viewRaw(view))return;
+  const c=viewCfg(view),grid=document.createElement('div');grid.className='hgrid vgrid'+(c.pack?' pack':'');
+  for(const k of c.order){const b=vB.find(x=>x.k===k);if(!b)continue;if(c.hidden.includes(k)){b.els.forEach(e=>e.remove());continue}
+    const sz=szOf(c,k),w=document.createElement('div');w.className=`hs ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}`;w.dataset.hs=k;w.append(...b.els);grid.append(w)}
+  root.append(grid);packHome()}
+/* what the arranger is working on: Home or the tab you're on */
+function AC(){if(view==='home'){const c=homeCfg();return{home:true,c,name:k=>(k in c.titles&&c.titles[k])||HSEC[k][0],save:p=>saveHome(p),reset:()=>saveHome({order:[...HDEF],hidden:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:{},side:{},weeks:true,wkn:8,titles:{},pack:false,st:{}})}}
+  const c=viewCfg(view);return{home:false,c,name:k=>vB.find(b=>b.k===k)?.name||k,save:p=>saveView(view,p),reset:()=>saveView(view,null)}}
+/* arrange panel: docked to the side (laptop) or bottom (phone) so you can still see the page and switch tabs */
+document.addEventListener('click',e=>{if(!cur?.arr||e.target.closest('#ov,#tabs,.subt,#arrpill,#arrbtn'))return;e.preventDefault();e.stopPropagation()},true);
+function arrPeek(on){$('ov').classList.toggle('peek',on);let p=$('arrpill');if(on&&!p){p=document.createElement('div');p.id='arrpill';p.innerHTML='<span>Checking the layout</span><button type="button" class="chip pri" data-unpeek>Keep arranging</button><button type="button" class="chip" data-arrdone>Done</button>';document.body.append(p)}if(!on)p?.remove()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-unpeek]'))arrPeek(false);else if(e.target.closest('[data-arrdone]')){arrPeek(false);close()}});
 /* arrange panel */
-function openArrange(){cur={jar:true,arr:true};$('dTitle').textContent='Arrange Home';$('dDel').style.visibility='hidden';$('ov').classList.add('on');if(view==='home')packHome();drawArrange();requestAnimationFrame(()=>{if(cur?.arr)drawArrange()});document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
-function drawArrange(){const c=homeCfg();
-  const ph=LAY()==='phone',own=!!setDoc().homeP;$('dlg').classList.add('arrw');
-  const lab=k=>{const t=k in c.titles?c.titles[k]:'';return esc(t||HSEC[k][0])};
-  const tile=(k,inTray)=>{const sz=szOf(c,k);return `<div class="atile ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}" data-k="${k}" title="${inTray?'Drag up, or tap +, to add':'Drag to move · tap to resize'}"><b>${lab(k)}</b><span class="ab"><span class="sz">${SZN[sz]}</span><button type="button" data-tside="${k}" ${sz==='l'||(ph&&sz==='m')?'hidden':''} aria-label="Move to the other side">${c.side[k]==='r'?'▸':'◂'}</button><button type="button" data-tst="${k}" aria-pressed="${!!c.st[k]}" aria-label="Stretch to fill the space below" title="Stretch to fill the space below">↕</button><button type="button" data-thide="${k}" aria-label="Hide ${HSEC[k][0]}">×</button><button type="button" data-tadd="${k}" aria-label="Add ${HSEC[k][0]}">+</button></span></div>`};
+function openArrange(){cur={jar:true,arr:true};$('dDel').style.visibility='hidden';$('ov').classList.add('on','arrmode');packHome();drawArrange();requestAnimationFrame(()=>{if(cur?.arr)drawArrange()});document.querySelector('#dlg button[type=submit]').textContent='Done';$('dCancel').style.display='none'}
+function drawArrange(){const A=AC(),c=A.c;$('dTitle').textContent='Arrange '+(VNAME[view]||'this tab');
+  const ph=LAY()==='phone',own=A.home?!!setDoc().homeP:!!setDoc().vlayP?.[view];$('dlg').classList.add('arrw');
+  const lab=k=>esc(A.name(k));
+  const top=`<div class="arrtop"><button type="button" class="chip" data-afade aria-pressed="${$('ov').classList.contains('fade')}">See-through</button><button type="button" class="chip" data-apeek>Hide to check</button></div>`;
+  if(!A.home&&vB.length<2){$('dFields').innerHTML=top+`<p class="lnote">There’s only one section on the ${esc(VNAME[view]||'')} tab, so there’s nothing to move here. Pick another tab above and the arranger switches to it.</p>`;return}
+  const tile=(k,inTray)=>{const sz=szOf(c,k);return `<div class="atile ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}" data-k="${k}" title="${inTray?'Drag up, or tap +, to add':'Drag to move · tap to resize'}"><b>${lab(k)}</b><span class="ab"><span class="sz">${SZN[sz]}</span><button type="button" data-tside="${k}" ${sz==='l'||(ph&&sz==='m')?'hidden':''} aria-label="Move to the other side">${c.side[k]==='r'?'▸':'◂'}</button><button type="button" data-tst="${k}" aria-pressed="${!!c.st[k]}" aria-label="Stretch to fill the space below" title="Stretch to fill the space below">↕</button><button type="button" data-thide="${k}" aria-label="Hide ${lab(k)}">×</button><button type="button" data-tadd="${k}" aria-label="Add ${lab(k)}">+</button></span></div>`};
   const vis=c.order.filter(k=>!c.hidden.includes(k)),hid=c.order.filter(k=>c.hidden.includes(k));
-  $('dFields').innerHTML=`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b>. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}
-  <label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span class="aname">Weeks ahead (in the header)</span><select class="chip" data-awkn aria-label="How many weeks">${[2,4,6,8].map(n=>`<option value="${n}" ${n===c.wkn?'selected':''}>${n} weeks</option>`).join('')}</select></label>
+  $('dFields').innerHTML=top+`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b> of <b>${esc(VNAME[view]||'this tab')}</b>. Switch tabs to arrange another one. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own&&A.home?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}
+  ${A.home?`<label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span class="aname">Weeks ahead (in the header)</span><select class="chip" data-awkn aria-label="How many weeks">${[2,4,6,8].map(n=>`<option value="${n}" ${n===c.wkn?'selected':''}>${n} weeks</option>`).join('')}</select></label>`:''}
   <label class="arow"><input type="checkbox" data-apack ${c.pack?'checked':''}><span class="aname">Fit cards into gaps <small style="display:block;color:var(--mut);font-weight:400">Cards stack up in columns, so small ones can sit beside a tall one.</small></span></label>
   <p class="ahelp">Drag cards to move them. Tap a card to change its size: Small, Medium, Large. ◂ ▸ swaps which side a smaller card sits on. ↕ stretches a card to fill the empty space below it.</p>
   <div class="abrd ${ph?'p':'w'} ${c.pack?'pack':''}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
-  <p class="ahelp" style="margin-top:14px">Not on your Home. Drag one up, or tap +, to add it. Drag a card down here to hide it.</p>
+  <p class="ahelp" style="margin-top:14px">${A.home?'Not on your Home. Drag one up, or tap +, to add it.':'Hidden from this tab. Drag one up, or tap +, to bring it back.'} Drag a card down here to hide it.</p>
   <div class="atray" id="atray">${hid.map(k=>tile(k,true)).join('')||''}</div>
-  <details class="grp" ${cur.tOpen?'open':''} data-attl><summary>Card titles</summary><p class="ahelp">Rename a card, or clear the box to hide its title.</p><div class="attl">${vis.map(k=>`<label for="at_${k}">${HSEC[k][0]}</label><input id="at_${k}" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" maxlength="40">`).join('')}</div></details>
+  ${A.home?`<details class="grp" ${cur.tOpen?'open':''} data-attl><summary>Card titles</summary><p class="ahelp">Rename a card, or clear the box to hide its title.</p><div class="attl">${vis.map(k=>`<label for="at_${k}">${HSEC[k][0]}</label><input id="at_${k}" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" maxlength="40">`).join('')}</div></details>`:''}
   <button type="button" class="ghost" data-areset style="margin-top:6px">Reset to default layout</button>`;
   /* give each mini card roughly its real height, scaled down */
-  const brd=$('abrd'),gw=document.querySelector('.hgrid')?.clientWidth||natW||1000,sc=Math.min(.6,(brd.clientWidth-20)/gw);
+  const brd=$('abrd'),gw=document.querySelector('#view .hgrid')?.clientWidth||natW||1000,sc=Math.min(.6,(brd.clientWidth-20)/gw);
   for(const t of brd.children){const k=t.dataset.k,h=natH[k]?Math.round(natH[k]*sc):({s:90,m:90,l:70})[szOf(c,k)];t._h=Math.max(58,h);t.style.minHeight=t._h+'px'}
   if(c.pack)packGrid(brd,2,t=>Math.max(t._h,t.offsetHeight)+8);else{const g=brd;[...g.children].forEach(t=>t.style.gridRowEnd='')}}
-function arrSave(){const brd=[...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k),tr=[...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k);saveHome({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
+function arrSave(){const brd=[...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k),tr=[...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k);AC().save({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
 $('dFields').addEventListener('toggle',e=>{if(cur?.arr&&e.target.matches('[data-attl]'))cur.tOpen=e.target.open},true);
-$('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=homeCfg();
-  if(b=e.target.closest('[data-tside]')){const k=b.dataset.tside;saveHome({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
-  else if(b=e.target.closest('[data-tst]')){const k=b.dataset.tst;saveHome({st:{...c.st,[k]:!c.st[k]}});setTimeout(drawArrange,30)}
+$('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC(),c=A.c;
+  if(b=e.target.closest('[data-tside]')){const k=b.dataset.tside;A.save({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
+  else if(b=e.target.closest('[data-tst]')){const k=b.dataset.tst;A.save({st:{...c.st,[k]:!c.st[k]}});setTimeout(drawArrange,30)}
+  else if(e.target.closest('[data-afade]')){const on=$('ov').classList.toggle('fade');e.target.closest('[data-afade]').setAttribute('aria-pressed',on)}
+  else if(e.target.closest('[data-apeek]'))arrPeek(true)
   else if(b=e.target.closest('[data-thide]')){$('atray').append(b.closest('.atile'));arrSave()}
   else if(b=e.target.closest('[data-tadd]')){$('abrd').append(b.closest('.atile'));arrSave()}});
 /* drag cards around the mini Home (mouse, pen or finger) */
@@ -2026,7 +2068,7 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=home
  const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;
    $('abrd')?.classList.remove('over');$('atray')?.classList.remove('over');
    if(x.on){x.g.remove();x.t.classList.remove('dragging');if(e.type==='pointerup')arrSave();else setTimeout(drawArrange,30);return}
-   if(e.type==='pointerup'&&x.t.closest('#abrd')){const c=homeCfg(),k=x.t.dataset.k;saveHome({size:{...c.size,[k]:{s:'m',m:'l',l:'s'}[szOf(c,k)]}});setTimeout(drawArrange,30)}};
+   if(e.type==='pointerup'&&x.t.closest('#abrd')){const A=AC(),c=A.c,k=x.t.dataset.k;A.save({size:{...c.size,[k]:{s:'m',m:'l',l:'s'}[szOf(c,k)]}});setTimeout(drawArrange,30)}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
 const HT0={bikes:'Bikes',chart:'',chart2:'',status:'Status',notes:'Notes',countdown:'Countdown',strava:'Runs & rides',counter:'Visits',jar:'This week’s jar',hot:'What\'s hot',quests:'Current quests',reminders:'Reminders',dice:'',lists:''};
 function htitle(k){const s=document.querySelector(`[data-hs="${k}"]`);if(!s)return k in HT0?HT0[k]:HSEC[k][0];const el=s.querySelector('h2');const tn=el&&[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return tn?tn.textContent.trim():''}
@@ -2035,8 +2077,8 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=home
   if(b=e.target.closest('[data-amv]')){const[k,d]=b.dataset.amv.split(':'),o=[...c.order],i=o.indexOf(k),j=i+ +d;[o[i],o[j]]=[o[j],o[i]];saveHome({order:o});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-asize]')){const k=b.dataset.asize,sz=szOf(c,k),nx={s:'m',m:'l',l:'s'}[sz];saveHome({size:{...c.size,[k]:nx}});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-aside]')){const k=b.dataset.aside;saveHome({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
-  else if(e.target.closest('[data-areset]')){saveHome({order:[...HDEF],hidden:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:{},side:{},weeks:true,wkn:8,titles:{},pack:false,st:{}});setTimeout(drawArrange,30)}});
-$('dFields').addEventListener('change',e=>{if(!cur?.arr)return;let t;const c=homeCfg();
+  else if(e.target.closest('[data-areset]')){AC().reset();setTimeout(drawArrange,30)}});
+$('dFields').addEventListener('change',e=>{if(!cur?.arr)return;let t;const c=AC().c,saveHome=AC().save;
   if(t=e.target.closest('[data-ashow]')){const k=t.dataset.ashow;let hd=c.hidden.filter(x=>x!==k);if(!t.checked)hd.push(k);let o=c.order;if(t.checked&&c.hidden.includes(k)){const r=c.order.filter(x=>x!==k);let at=0;r.forEach((x,i)=>{if(!c.hidden.includes(x))at=i+1});o=[...r.slice(0,at),k,...r.slice(at)]}saveHome({hidden:hd,order:o});setTimeout(drawArrange,30)}
   else if(e.target.closest('[data-aweeks]'))saveHome({weeks:e.target.checked});
   else if(e.target.closest('[data-apack]')){saveHome({pack:e.target.checked});setTimeout(drawArrange,30)}
@@ -2055,7 +2097,7 @@ function drawStickers(){const L=$('stk');if(!L)return;
   drawDecorBar()}
 function drawDecorBar(){const b=$('decorbar');if(!b)return;b.hidden=!decor||view!=='home';if(!decor)return;const s=selStk&&get(selStk);
   b.innerHTML=s?`<span>Sticker</span><button class="chip" data-sa="layer">${s.front?'Send behind cards':'Bring in front'}</button><button class="chip" data-sa="dup">Duplicate</button><button class="chip" data-sa="del">Delete</button><button class="chip" data-sa="desel">Done with it</button>`
-  :`<span>Decorating</span><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer">+ Sticker<input type="file" accept="image/*" multiple hidden id="stkadd"></label><button class="chip" data-sa="arrange">Arrange sections</button>${LAY()==='phone'&&by('sticker').some(s=>(s.lay||'wide')==='wide')?'<button class="chip" data-sa="copystk">Copy laptop stickers</button>':''}<button class="chip pri" data-sa="done">Done</button>`}
+  :`<span>Decorating</span><label class="chip" style="display:inline-grid;place-items:center;cursor:pointer">+ Sticker<input type="file" accept="image/*" multiple hidden id="stkadd"></label>${LAY()==='phone'&&by('sticker').some(s=>(s.lay||'wide')==='wide')?'<button class="chip" data-sa="copystk">Copy laptop stickers</button>':''}<button class="chip pri" data-sa="done">Done</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(!b)return;const a=b.dataset.sa,s=selStk&&get(selStk);
   if(a==='done'){decor=false;selStk=null;document.body.classList.remove('decor');render()}
   else if(a==='arrange')openArrange();
@@ -2270,7 +2312,7 @@ $('weeks').style.display=$('wkhd').style.display=view==='home'?'':'none';
   if(mode==='wait')return;
   $('nudges').innerHTML=view==='home'?'':nudges();
   $('view').innerHTML=subTabs()+(view==='calendar'?vCal():view==='people'?vPeople():view==='hangouts'?vHang():view==='hobbies'?vHob():view==='training'?stravaSection()+vTrain():view==='cooking'?vCook():view==='garage'?vGarage():view==='phd'?vPhd():view==='skills'?vSkills():view==='ach'?vAch():view==='weeks'?vWeeks():view==='lists'?vLists():vHome());
-  if(view==='home'){applyTitles();packHome();$('weeks').innerHTML=weeks();$('wkttl').textContent=`Next ${homeCfg().wkn} weeks`;const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
+  if(view!=='home')arrangeView();if(view==='home'){applyTitles();packHome();$('weeks').innerHTML=weeks();$('wkttl').textContent=`Next ${homeCfg().wkn} weeks`;const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
   setTimeout(checkAch,0);
   countVisit();
   {const wk=homeCfg().weeks&&view==='home';$('weeks').style.display=$('wkhd').style.display=wk?'':'none'}
@@ -2348,7 +2390,7 @@ function open(it,isNew){
 }
 function drawPP(){$('pp').innerHTML=[...people(),...cur.newP].map(p=>`<button type="button" class="chip" data-pp="${esc(p.id)}" aria-pressed="${cur.ppl.has(p.id)}">${avatar(p,28)}${esc(p.title)}</button>`).join('')}
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const id=b.dataset.pp;cur.ppl.has(id)?cur.ppl.delete(id):cur.ppl.add(id);drawPP()});
-function close(){$('ov').classList.remove('on');$('dlg').classList.remove('arrw');cur=null;document.querySelector('#dlg button[type=submit]').textContent='Save';$('dCancel').style.display='';previewSkin=null;applySkin()}
+function close(){$('ov').classList.remove('on','arrmode','fade','peek');$('arrpill')?.remove();$('dlg').classList.remove('arrw');cur=null;document.querySelector('#dlg button[type=submit]').textContent='Save';$('dCancel').style.display='';previewSkin=null;applySkin()}
 $('dlg').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;if(cur.wset){saveWset();return}if(cur.jar){close();return}if(cur.wk){saveWk();return}if(cur.uploading){$('imgMsg').textContent='Still uploading the picture…';return}if(cur.settings){saveSettings();return}const it={...cur.it};
   for(const[k,,ty]of F[it.sec].f){if(ty==='img'){it.img=cur.img;continue}const el=$('f_'+k);
     if(ty==='people'){it.people=[...cur.ppl];continue}
@@ -2408,7 +2450,7 @@ $('cap').addEventListener('submit',e=>{e.preventDefault();const v=$('capText').v
 
 /* routing */
 const VIEWS=['home','calendar','people','hangouts','hobbies','training','cooking','garage','phd','skills','ach','weeks','lists'];
-function route(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';render();if(view!=='home')window.scrollTo({top:0})}
+function route(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';render();if(cur?.arr)requestAnimationFrame(()=>{if(cur?.arr){packHome();drawArrange()}});if(view!=='home')window.scrollTo({top:0})}
 addEventListener('hashchange',route);
 
 /* start */
