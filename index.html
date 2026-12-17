@@ -30,7 +30,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261216235158'</script>
+<script>window.SITE=true;window.BUILD='20261217002102'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -130,6 +130,7 @@ button{cursor:pointer}
 <style>
 main{padding:20px max(5vw,16px) 56px}
 .nudges{display:grid;gap:10px;margin-bottom:24px}
+.nstk{display:grid}.nstk>.nst{grid-area:1/1;min-width:0}.nstk>.nst:not(.on){visibility:hidden}
 .nbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
 .nbh{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .nbh h2{font-size:22px;flex:1 0 auto}
@@ -579,15 +580,15 @@ body{background:transparent}
 .gb{flex:1;height:100%;display:flex;align-items:flex-end;min-width:0}.gb i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0}.gb.now i{opacity:.55}.gb:hover i{filter:brightness(1.18)}
 .gax{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
 .wsh{margin:6px 0 0;font-size:13px;color:var(--mut)}.wstr .gbars{height:70px;margin-top:6px}.wsr{font-size:13px}
-.bsl{display:grid;grid-auto-flow:column;grid-auto-columns:100%;column-gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:4px;border-radius:10px}.bsl::-webkit-scrollbar{display:none}
-.bsd{scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
+.bsl{display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-rows:repeat(5,auto);gap:4px 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-top:4px;border-radius:10px}.bsl::-webkit-scrollbar{display:none}
+.bsd{scroll-snap-align:start;display:grid;grid-row:span 5;grid-template-rows:subgrid;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-width:0}
 .bsi{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--c)}
 .bsi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bsi svg{width:55%;height:auto}
 .bsi .bst{position:absolute;left:8px;top:8px;background:color-mix(in srgb,var(--card) 85%,transparent)!important}
-.bsd>b{font-size:17px;margin-top:4px}.bsd .n{font-size:13px;color:var(--mut)}.bsd .bar{height:5px}
+.bsd>b{font-size:17px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bsd .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bsd .n{font-size:13px;color:var(--mut)}.bsd .bar{height:5px}
 .bdots{display:flex;justify-content:center;gap:6px;margin-top:8px}.bdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}.bdots button[aria-current=true]{background:var(--acc);width:18px;border-radius:4px}
 .bnav{display:flex;gap:4px;margin-left:auto}.bnav .chip{min-height:30px;padding:0 10px}.wbks .hd{gap:6px}
-.hs.st .wbks.slides{display:flex;flex-direction:column}.hs.st .bsl{flex:1 0 auto;grid-auto-rows:1fr}.hs.st .bsi{flex:1 0 auto}
+.hs.st .wbks.slides{display:flex;flex-direction:column}.hs.st .bsl{flex:1 0 auto;grid-template-rows:minmax(110px,1fr) repeat(4,auto)}.hs.st .bsi{aspect-ratio:auto}
 @container hs (max-width:330px){.bnav{display:none}.bsd>b{font-size:15px}}
 .gtip{position:fixed;z-index:400;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:7px;white-space:nowrap}
 @container hs (max-width:330px){.wgr .pw{display:none}.gst b{font-size:22px}.wbk{grid-template-columns:40px minmax(0,1fr);gap:8px}.wbk>img,.wbph{width:40px;height:32px}.wbt .bar{display:none}}
@@ -947,7 +948,7 @@ function nudges(){
     nIdx=Math.max(0,Math.min(nIdx,all.length-1));const[tp,body]=all[nIdx];
     const TOP={hang:['Hangouts','#d9a441'],week:['Look-back','#c77dab'],train:['Training','#e8743b'],people:['People','var(--pnk)'],hobby:['Hobbies','var(--grn)']};
     const tabs=Object.entries(TOP).filter(([k])=>all.some(a=>a[0]===k)).map(([k,[l,c]])=>`<button type="button" class="ntab" data-ntab="${k}" aria-pressed="${k===tp}" style="--c:${c}"><i></i>${l}<span>${all.filter(a=>a[0]===k).length}</span></button>`).join('');
-    return `<section class="nbox ${Date.now()<nPause?'held':''}" style="--c:${TOP[tp][1]}"><div class="nbh"><h2>Reminders</h2><div class="ntabs">${tabs}</div></div><div class="nbb">${body}</div><div class="nbf"><button type="button" class="chip" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>‹</button><span class="ndots" aria-label="Reminder ${nIdx+1} of ${all.length}">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><button type="button" class="chip" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>›</button></div></section>`;
+    return `<section class="nbox ${Date.now()<nPause?'held':''}" style="--c:${TOP[tp][1]}"><div class="nbh"><h2>Reminders</h2><div class="ntabs">${tabs}</div></div><div class="nbb nstk">${all.map(([,x],i)=>`<div class="nst ${i===nIdx?'on':''}" ${i===nIdx?'':'aria-hidden="true" inert'}>${x}</div>`).join('')}</div><div class="nbf"><button type="button" class="chip" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>‹</button><span class="ndots" aria-label="Reminder ${nIdx+1} of ${all.length}">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><button type="button" class="chip" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>›</button></div></section>`;
   }
   const pick={people:P,hobbies:H,training:Tr}[view]||[];
   return pick.join('');
@@ -1788,7 +1789,7 @@ function wBikes(){const order=Object.keys(BST),bs=by('bike').filter(b=>b.status!
   if(!bs.length)return `<section class="wbks">${head}<p class="empty">Add bikes in the Garage and they’ll show here.</p></section>`;
   const info=b=>{const js=bikeJobs(b.id),jd=js.filter(j=>j.done).length,nx=js.find(j=>!j.done),pn=bikeParts(b.id).filter(p=>p.status==='need').length,mk=bikeKm(b);return{js,jd,nx,line:[js.length?`${jd} of ${js.length} jobs`:'',pn?`${pn} part${pn>1?'s':''} needed`:'',mk.km?`${Math.round(mk.km).toLocaleString()} km`:''].filter(Boolean).join(' · ')||esc([b.frame,b.colour].filter(Boolean).join(' · '))}};
   if(sl)return `<section class="wbks slides">${head}<div class="bsl" data-bsl>${bs.map(b=>{const[sn,sc]=BST[b.status]||BST.project,f=info(b);
-    return `<button type="button" class="bsd" data-bike="${esc(b.id)}" style="--c:${sc}"><span class="bsi">${b.img?`<img src="${blob(b.img)}" alt="">`:bikeSvg}<span class="bst">${sn}</span></span><b>${esc(b.title)}</b>${f.js.length?`<span class="bar"><i style="width:${f.jd/f.js.length*100}%"></i></span>`:''}<span class="n">${f.line}</span>${f.nx?`<span class="n xtra" data-more="1">Next: ${esc(f.nx.title)}</span>`:''}</button>`}).join('')}</div>${bs.length>1?`<div class="bdots">${bs.map((b,i)=>`<button type="button" data-bsd="${i}" aria-label="Show ${esc(b.title)}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</section>`;
+    return `<button type="button" class="bsd" data-bike="${esc(b.id)}" style="--c:${sc}"><span class="bsi">${b.img?`<img src="${blob(b.img)}" alt="">`:bikeSvg}<span class="bst">${sn}</span></span><b>${esc(b.title)}</b><span class="bar" ${f.js.length?'':'style="visibility:hidden"'}><i style="width:${f.js.length?f.jd/f.js.length*100:0}%"></i></span><span class="n">${f.line||'&nbsp;'}</span><span class="n xtra" data-more="1">${f.nx?`Next: ${esc(f.nx.title)}`:'&nbsp;'}</span></button>`}).join('')}</div>${bs.length>1?`<div class="bdots">${bs.map((b,i)=>`<button type="button" data-bsd="${i}" aria-label="Show ${esc(b.title)}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</section>`;
   return `<section class="wbks">${head}${bs.map((b,i)=>{const[sn,sc]=BST[b.status]||BST.project,f=info(b);
     return `<button type="button" class="wbk ${i>=3?'xtra':''}" ${i>=3?'data-more="1"':''} data-bike="${esc(b.id)}" style="--c:${sc}">${b.img?`<img src="${blob(b.img)}" alt="">`:`<span class="wbph">${bikeSvg}</span>`}<span class="wbt"><b>${esc(b.title)}</b> <span class="bst">${sn}</span>
     ${f.js.length?`<span class="bar"><i style="width:${f.jd/f.js.length*100}%"></i></span>`:''}<span class="n">${f.line}</span>${f.nx?`<span class="n wbn xtra" data-more="2">Next: ${esc(f.nx.title)}</span>`:''}</span></button>`}).join('')}</section>`}
