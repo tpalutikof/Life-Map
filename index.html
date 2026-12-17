@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217124116'</script>
+<script>window.SITE=true;window.BUILD='20261217131840'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -140,8 +140,8 @@ main{padding:20px max(5vw,16px) 56px}
 .nudges{display:grid;gap:10px;margin-bottom:24px}
 .nbh .nx{min-width:34px;padding:0 8px}.nbf .ncl{margin-right:auto}
 .nstk{display:grid}
-.nslim{display:grid;gap:10px;padding:12px 14px 10px}.nslim .nudge .acts{flex-basis:100%;padding-left:40px}.nsl{display:flex;align-items:center;gap:10px}.nsl .nbb{flex:1;min-width:0}
-.nslim .nudge{background:none;border:0;padding:0;gap:8px 10px;flex-wrap:wrap;align-items:flex-start}.nslim .nudge p{flex:1 1 calc(100% - 44px);margin:4px 0 0;font-size:15px;line-height:1.35;min-width:0}.nslim .nudge .av{width:30px!important;height:30px!important;font-size:13px}
+.nslim{display:grid;gap:6px;padding:10px 12px 8px}.nslim .nudge .acts{margin-left:auto;align-self:center}.nsl{display:flex;align-items:center;gap:10px}.nsl .nbb{flex:1;min-width:0}
+.nslim .nudge{background:none;border:0;padding:0;gap:6px 10px;flex-wrap:wrap;align-items:flex-start}.nslim .nudge p{flex:1 1 170px;margin:4px 0 0;font-size:15px;line-height:1.35;min-width:0}.nslim .nudge .av{width:30px!important;height:30px!important;font-size:13px}
 .nslim .nudge .acts{display:flex;gap:6px;flex:none}.nslim .nudge .acts .chip{min-height:32px;padding:0 10px;font-size:14px}.nslim .nudge .acts>:nth-child(n+2){display:none!important}
 .nsnav{display:flex;gap:6px;flex:none;margin-left:auto}
 .nsm{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}.nsm>i{width:8px;height:8px;border-radius:50%;background:var(--c)}.nsm .ndots{display:flex;gap:4px;margin-left:6px}.nsml{white-space:nowrap}.nsm .ndots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:var(--line)}.nsm .ndots button.on{background:var(--c)}
@@ -650,11 +650,16 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 @media(max-width:700px){body.cmp .wk{min-height:96px}body.cmp main{padding-top:10px}}
 #fab{position:fixed;right:16px;bottom:18px;z-index:30;display:grid;justify-items:end;gap:8px}#fab[hidden]{display:none}body:has(.ov.on) #fab{display:none}
 .fabb{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgb(0 0 0/.25);display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}.fabb i{width:5px;height:5px;border-radius:50%;background:currentColor}
-.fabm{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-height:calc(100dvh - 150px);overflow-y:auto;overflow-x:visible;padding:6px 4px 4px 60px;margin-right:-4px;scrollbar-width:none}.fabm::-webkit-scrollbar{display:none}.fabm[hidden]{display:none}
-.fp{display:flex;align-items:center;flex-direction:row-reverse;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;transform:translateX(var(--x,0));animation:fpin .22s var(--d,0ms) both cubic-bezier(.3,1.4,.5,1)}
+.fabm{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.fabm[hidden]{display:none}
+.fpw{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-height:calc(100dvh - 240px);overflow-y:auto;overflow-x:hidden;padding:4px 4px 4px 70px;margin-right:-4px;scrollbar-width:none;overscroll-behavior:contain}.fpw::-webkit-scrollbar{display:none}
+.fpw.wheel{max-height:min(400px,calc(100dvh - 240px));padding:calc(min(400px,100dvh - 240px)/2 - 27px) 4px calc(min(400px,100dvh - 240px)/2 - 27px) 70px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);scroll-snap-type:y proximity}.fpw.wheel>.fp{scroll-snap-align:center}
+.fp.pin{margin-top:2px}
+.nclear{padding:10px 14px!important}.ncl1{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;color:var(--mut);flex-wrap:wrap}.ncl1 b{color:var(--ink);font:700 17px var(--fh)}.ncl1 .chip{margin-left:auto;min-height:30px;padding:0 12px;font-size:13px}
+.chip.sm{min-height:28px;padding:0 10px;font-size:13px}
+.fp{display:flex;align-items:center;flex-direction:row-reverse;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;transform:translateX(var(--x,0)) scale(var(--s,1));opacity:var(--o,1);transform-origin:right center;transition:transform .12s,opacity .12s;animation:fpin .22s var(--d,0ms) both cubic-bezier(.3,1.4,.5,1)}
 .fpi{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgb(0 0 0/.22)}.fpi svg{display:block}
 .fpl{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgb(0 0 0/.2);max-width:62vw;overflow:hidden}
-.fp:hover .fpi,.fp:focus-visible .fpi{background:var(--acc);color:#fff;border-color:transparent}.fp.hl .fpi{background:var(--acc);color:#fff;border-color:transparent}.fp.cur .fpi{box-shadow:0 0 0 3px var(--acc),0 4px 14px rgb(0 0 0/.22)}.fp.bk .fpl{background:var(--mut)}.fp.sv .fpi{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.fp:hover .fpi,.fp:focus-visible .fpi{background:var(--acc);color:#fff;border-color:transparent}.fp.hl .fpi{background:var(--acc);color:#fff;border-color:transparent}.fp.cur .fpi{box-shadow:0 0 0 3px var(--acc),0 4px 14px rgb(0 0 0/.22)}.fp.fbk .fpl{background:var(--mut)}.fp.sv .fpi{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
 .fpe{margin:0;background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut)}
 #fab.open::before{content:"";position:fixed;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}#fab.open .fabb{background:var(--acc)}.sjs.grass{border-bottom-color:color-mix(in srgb,var(--grn) 60%,#2f5a2a)}
 @container hs (max-width:330px){.hs .hsl{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:12px 10px}.hs .hslt{justify-items:center;width:100%}.hs .hslt .htag{justify-self:center}.hs .hslt .bar{width:100%}}#fab.open .fabb i:nth-child(2){opacity:.4}
@@ -1088,7 +1093,7 @@ function nudges(){
     const keyOf=(tp,i)=>tp==='week'?'week:'+wa:tp==='train'?'train:'+(ws[ws.length-1]||'none'):tp==='people'?'ppl:'+(P.ids[i]||i):tp==='hobby'?'hob:'+(H.ids[i]||i):'x'+i;
     const raw=[...hangNudges().map(x=>['hang',x.h,x.k]),...W.map((x,i)=>['week',x,keyOf('week',i)]),...Tr.map((x,i)=>['train',x,keyOf('train',i)]),...P.map((x,i)=>['people',x,keyOf('people',i)]),...H.map((x,i)=>['hobby',x,keyOf('hobby',i)])];
     const all=raw.filter(a=>!off(a[2]));nKeys=all.map(a=>a[2]);
-    if(!all.length)return raw.length?`<section class="nbox nclear"><div class="nbh"><h2>Reminders</h2></div><p class="sub" style="margin:4px 0 0">All clear. They’ll come back in a week if they still need doing.</p><div class="acts" style="margin-top:10px"><button type="button" class="chip" data-nback>Show them again</button></div></section>`:'';
+    if(!all.length)return raw.length?`<section class="nbox nclear"><p class="ncl1"><b>Reminders</b> · All clear<button type="button" class="chip" data-nback>Show again</button></p></section>`:'';
     nIdx=Math.max(0,Math.min(nIdx,all.length-1));const[tp,body]=all[nIdx];
     const TOP={hang:['Hangouts','#d9a441'],week:['Look-back','#c77dab'],train:['Training','#e8743b'],people:['People','var(--pnk)'],hobby:['Hobbies','var(--grn)']};
     const tabs=Object.entries(TOP).filter(([k])=>all.some(a=>a[0]===k)).map(([k,[l,c]])=>`<button type="button" class="ntab" data-ntab="${k}" aria-pressed="${k===tp}" style="--c:${c}"><i></i>${l}<span>${all.filter(a=>a[0]===k).length}</span></button>`).join('');
@@ -1119,7 +1124,7 @@ function vHome(){
   ${ez||ezw?`<p class="ezline">${ez?`${ez} easy win${ez===1?'':'s'} waiting. Pick one and knock it off.`:''}${ezw?` You've done ${ezw} this week.`:''}</p>`:''}<div class="tgrid">${(todoMore?shown:open_.slice(0,TMAX+12)).map((x,i)=>{const n=x.date?dd(x.date):null;return `<div class="titem ${!todoMore&&i>=TMAX?'xtra':''}" data-more="1" style="--h:${n===null?'var(--line)':hc(dueHeat(n))}"><input type="checkbox" class="ck" data-ck="${esc(x.id)}" aria-label="Done"><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}${x.easy?' <span class="ez">Easy win</span>':''}${x.sec==='phdtodo'?' <span class="lk" style="--c:var(--blu)">PhD</span>':''}</span><span class="sd">${n===null?'':n<0?`<b class="late">${-n}d late</b>`:n===0?'<b>Today</b>':n===1?'Tomorrow':nice(x.date)}</span></div>`}).join('')||'<p class="empty">All clear. Nice.</p>'}</div>${open_.length>TMAX?`<button type="button" class="chip tmore" data-tmore>${todoMore?'Show less':`Show ${open_.length-TMAX} more`}</button>`:''}`;
   const inb=by('inbox'),gl=by('goals'),mvOpts=`<option value="">Move to…</option><option value="todo">To do</option><option value="phdtodo">PhD action</option><option value="goals">Life goal</option><option value="wins">Good thing</option><option value="quests">Quest</option><option value="hobbies">Hobby</option><option value="event">Calendar</option>`;
   const quick=(sec,ph)=>`<form class="hqa" data-hqa="${sec}" autocomplete="off"><input placeholder="${ph}" aria-label="${ph}" name="t"><button class="btn" type="submit">Add</button></form>`;
-  const inbBody=quick('inbox','Dump a thought…')+(inb.length?`<div class="ibar"><span>${inb.length} thought${inb.length>1?'s':''}</span><button type="button" class="lnk" data-inbclear>Clear all</button></div><div class="tgrid ${clCls('inbox')}">${inb.map(x=>`<div class="titem" style="--h:var(--mut)"><span class="bul" style="--c:var(--mut)"></span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span><select class="chip mvs" data-mv="${esc(x.id)}" aria-label="Move ${esc(x.title)}">${mvOpts}</select></div>`).join('')}</div>${clMore('inbox',inb.length)}`:'<p class="empty">Empty head. Anything you dump here can be moved somewhere proper later.</p>');
+  const inbBody=quick('inbox','Dump a thought…')+(inb.length?`<div class="ibar"><span>${inb.length} thought${inb.length>1?'s':''}</span><button type="button" class="chip sm" data-inbclear>Clear all</button></div><div class="tgrid ${clCls('inbox')}">${inb.map(x=>`<div class="titem" style="--h:var(--mut)"><span class="bul" style="--c:var(--mut)"></span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span><select class="chip mvs" data-mv="${esc(x.id)}" aria-label="Move ${esc(x.title)}">${mvOpts}</select></div>`).join('')}</div>${clMore('inbox',inb.length)}`:'<p class="empty">Empty head. Anything you dump here can be moved somewhere proper later.</p>');
   const glBody=quick('goals','Add a life goal…')+(gl.length?`<div class="tgrid ${clCls('goals')}">${gl.map(x=>`<div class="titem" style="--h:var(--grn)"><span class="bul" style="--c:var(--grn)"></span><span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span>${x.note?`<span class="n" style="display:block">${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}</div>${clMore('goals',gl.length)}`:'<p class="empty">The bigger picture goes here.</p>');
   const HL=[['todo','To do',tds.filter(x=>!x.done).length],['inbox','Brain dump',inb.length],['goals','Goals',gl.length]];
   const todo=`<section class="htodo"><nav class="hls" aria-label="Lists">${HL.map(([k,l,n])=>`<button type="button" data-hl="${k}" aria-pressed="${homeList===k}">${l}<span>${n}</span></button>`).join('')}</nav>${homeList==='inbox'?inbBody:homeList==='goals'?glBody:todoBody}</section>`;
@@ -1178,7 +1183,7 @@ function vLists(){
   return `<div class="lg">
   <section class="lc" style="--c0:var(--grn)"><h2>Life goals <button class="chip" data-new="goals">+ Add</button></h2>${by('goals').map(g=>li(g,'<span class="bul"></span>','')+'</div>').join('')||'<p class="empty">The bigger picture goes here.</p>'}</section>
   <section class="lc" style="--c0:var(--ink)"><h2>To do <button class="chip" data-new="todo">+ Add</button></h2>${td.map(x=>li(x,`<input type="checkbox" class="ck" data-ck="${esc(x.id)}" ${x.done?'checked':''} aria-label="Done">`,x.date?nice(x.date)+(x.done?'':'<br>'+heatTag(dueHeat(dd(x.date)))):'',x.done?'done':'')+'</div>').join('')||'<p class="empty">Nothing to do. Nice.</p>'}${td.some(x=>x.done)?'<button class="chip" data-clear>Clear finished</button>':''}</section>
-  <section class="lc" style="--c0:var(--mut)"><h2>Brain dump <button class="chip" data-new="inbox">+ Add</button></h2>${by('inbox').map(x=>li(x,'<span class="bul"></span>','')+`<select class="chip" data-mv="${esc(x.id)}" aria-label="Move to">${opts}</select></div>`).join('')||'<p class="empty">Empty head. Use the box at the top any time.</p>'}</section>
+  <section class="lc" style="--c0:var(--mut)"><h2>Brain dump <button class="chip" data-new="inbox">+ Add</button>${by('inbox').length?'<button class="chip" data-inbclear>Clear all</button>':''}</h2>${by('inbox').map(x=>li(x,'<span class="bul"></span>','')+`<select class="chip" data-mv="${esc(x.id)}" aria-label="Move to">${opts}</select></div>`).join('')||'<p class="empty">Empty head. Use the box at the top any time.</p>'}</section>
   <section class="lc" style="--c0:var(--pnk)"><h2>Good things jar <button class="chip" data-new="wins">+ Add</button></h2>${w.map(x=>li(x,'<span class="bul"></span>',x.date?nice(x.date):'')+'</div>').join('')}</section>
   </div>`;
 }
@@ -2121,11 +2126,18 @@ function wigBar(){if($('wigbar'))return;const b=document.createElement('div');b.
  const item=(k,lab,ic,cls='')=>`<button type="button" role="menuitem" class="fp ${cls}" data-fp="${esc(k)}"><span class="fpi">${ic}</span><span class="fpl">${esc(lab)}</span></button>`;
  const draw=()=>{let h='';
    if(lvl==='root')h=[['go','Go to…','go'],['add','Quick add','add'],['saw','I saw someone…','saw'],['arr','Arrange','arr'],['look','Customise','look'],['prefs','Settings','prefs'],['top','Back to top','top']].map(([k,l,i])=>item(k,l,FI[i],k==='go'?'hl':'')).join('');
-   else if(lvl==='tabs')h=item('back','Back',FI.back,'bk')+NAV.map(([k,l,vs,ic])=>item('tab:'+k,l,`<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${ic}</svg>`,vs.includes(view)?'cur':'')).join('');
+   else if(lvl==='tabs')h=item('back','Back',FI.back,'fbk')+NAV.map(([k,l,vs,ic])=>item('tab:'+k,l,`<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${ic}</svg>`,vs.includes(view)?'cur':'')).join('');
    else{const g=NAV.find(n=>n[2].includes(view));targets=secs();
-     h=item('tabsback','All tabs',FI.back,'bk')+(g&&g[2].length>1?g[2].filter(v=>v!==view).map(v=>item('view:'+v,SUBN[v]||v,FI.sub,'sv')).join(''):'')+(targets.length?targets.map(([t],i)=>item('sec:'+i,t,FI.box)).join(''):'<p class="fpe">Nothing to jump to here.</p>')}
-   m.innerHTML=h;m.dataset.lvl=lvl;m.scrollTop=0;const n=m.children.length;[...m.children].forEach((c,i)=>{const t=n>1?i/(n-1):1,x=Math.round(Math.sin(t*Math.PI)*-(Math.min(40,n*5)));c.style.setProperty('--x',x+'px');c.style.setProperty('--d',(n-1-i)*22+'ms')})};
- const tog=o=>{open=o;if(o){lvl='root';draw()}m.hidden=!o;f.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+     h=item('tabsback','All tabs',FI.back,'fbk')+(g&&g[2].length>1?g[2].filter(v=>v!==view).map(v=>item('view:'+v,SUBN[v]||v,FI.sub,'sv')).join(''):'')+(targets.length?targets.map(([t],i)=>item('sec:'+i,t,FI.box)).join(''):'<p class="fpe">Nothing to jump to here.</p>')}
+   const tmp=document.createElement('div');tmp.innerHTML=h;const kids=[...tmp.children],pin=kids[0]?.classList.contains('fbk')?kids.shift():null;
+   m.innerHTML='';m.dataset.lvl=lvl;const wh=document.createElement('div');wh.className='fpw';wh.append(...kids);m.append(wh);if(pin){pin.classList.add('pin');m.append(pin)}
+   const n=kids.length;kids.forEach((c,i)=>c.style.setProperty('--d',Math.min(8,n-1-i)*22+'ms'));
+   wh.classList.toggle('wheel',n>7);wh.scrollTop=0;if(!m.hidden)spin(wh);m.querySelectorAll('.fp').forEach(c=>c.addEventListener('animationend',()=>c.style.animation='none',{once:true}));wh.onscroll=()=>requestAnimationFrame(()=>spin(wh))};
+ /* items curve out round the middle of the wheel and fade towards its ends */
+ const spin=wh=>{const r=wh.getBoundingClientRect(),mid=r.top+r.height/2,half=r.height/2||1,wheel=wh.classList.contains('wheel');
+   for(const c of wh.children){const b=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(b.top+b.height/2-mid)/half));
+     c.style.setProperty('--x',Math.round(-(1-d*d)*(wheel?44:Math.min(40,wh.children.length*5)))+'px');c.style.setProperty('--o',wheel?(1-Math.pow(Math.abs(d),3)*.85).toFixed(2):1);c.style.setProperty('--s',wheel?(1-Math.abs(d)*.12).toFixed(3):1)}};
+ const tog=o=>{open=o;if(o){lvl='root';draw()}m.hidden=!o;if(o){const w=m.querySelector('.fpw');if(w)spin(w)}f.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
  new IntersectionObserver(([en])=>{f.hidden=en.isIntersecting&&!open;}).observe(document.querySelector('header.cover'));
  b.onclick=()=>tog(!open);document.addEventListener('click',e=>{if(open&&!e.target.closest('#fab'))tog(false)});
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape')tog(false)});
