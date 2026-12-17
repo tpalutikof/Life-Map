@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217012050'</script>
+<script>window.SITE=true;window.BUILD='20261217012747'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -127,7 +127,7 @@ button{cursor:pointer}
     <div><h1>Tommy's map</h1><p class="jar" id="jarline"></p><div class="lvlrow"><div class="lvl" id="lvl"></div><button class="gear" id="gear" type="button" style="margin:0">Customise</button><button class="gear" id="arrbtn" type="button" style="margin:0">Arrange</button><button class="gear" id="prefs" type="button" style="margin:0">Settings</button></div></div>
     <form id="cap" autocomplete="off"><div class="cap">
       <input id="capText" placeholder="Dump a thought, a plan, a win…" aria-label="Quick add">
-      <select id="capSec" aria-label="Where it goes"><option value="inbox">Brain dump</option><option value="todo">To do</option><option value="wins">Good thing</option><option value="event">Plan (calendar)</option><option value="phdlog">Research log</option></select>
+      <select id="capSec" aria-label="Where it goes"><option value="inbox">Brain dump</option><option value="todo">To do</option><option value="wins">Good thing</option><option value="event">Plan (calendar)</option><option value="phdlog">Research log</option><option value="saw">I saw someone…</option></select>
       <button class="btn" type="submit">Add</button>
     </div></form>
   </div>
@@ -242,6 +242,8 @@ main{padding:20px max(5vw,16px) 56px}
 <style>
 /* people + hobbies */
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pc>.pact{justify-self:stretch;width:100%;max-width:100%;margin:0;min-height:40px;padding:0 12px;font-weight:600;cursor:pointer}
+.sawg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:6px}.sawp{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px;min-height:52px}.sawp span{display:grid;min-width:0}.sawp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sawp small{color:var(--mut);font-size:12px}.sawp[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;align-content:start}
 .pc.due{border-color:var(--pnk);box-shadow:0 0 0 1px var(--pnk)}
 .ph{display:flex;gap:12px;align-items:center}
@@ -873,7 +875,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles','vlay','vlayP'];
+const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles','vlay','vlayP','logged'];
 const clean=o=>{const r={};for(const k of KEYS){const v=o[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))r[k]=v}return r};
 const AV=['#d9622b','#2f7d3e','#1d74b8','#c2366f','#7a5bc2','#a07a10','#0f8a83'];
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return AV[Math.abs(h)%AV.length]};
@@ -899,7 +901,7 @@ function evRange(a,b,home){
 }
 const evCol=e=>e.ext?(e.col||'var(--mut)'):e.bd?'var(--pnk)':e.look?'var(--cov)':e.people?.length?'var(--pnk)':e.hobby?'var(--grn)':'var(--blu)';
 function seen(p){let d=p.last||'';for(const e of by('event'))if(e.date<=T()&&e.people?.includes(p.id)&&e.date>d)d=e.date;return d||null}
-function nextWith(p){return evRange(T(),add(T(),365)).find(e=>!e.bd&&e.people?.includes(p.id))}
+function nextWith(p){return evRange(T(),add(T(),365)).find(e=>!e.bd&&!e.logged&&e.people?.includes(p.id))}
 function hobLast(h){let d=h.last||'';for(const e of by('event'))if(e.hobby===h.id&&e.date<=T()&&e.date>d)d=e.date;return d||null}
 function hobDays(h){const s=new Set();if(h.last)s.add(h.last);for(const e of by('event'))if(e.hobby===h.id)s.add(e.date);const t=(h.title||'').toLowerCase();for(const a of by('sact')){if((a.stype==='run'&&/run|jog/.test(t))||(a.stype==='ride'&&/cycl|riding|road bike|ride/.test(t)))s.add(a.date)}return s}
 function pplDates(p){const s=[];if(p.last)s.push(p.last);for(const e of by('event'))if(e.people?.includes(p.id)&&e.date<=T())s.push(e.date);return s}
@@ -1025,7 +1027,7 @@ function vPeople(){
     <div class="meter"><div class="ln"><span>Last seen</span><b>${d===null?'Not logged yet':ago(d)}</b></div>${heatBar(h)}<div class="ln"><span>Aim: every ${ev} days</span><span>${n90} catch-up${n90===1?'':'s'} in 90 days</span></div></div>
     <div class="ln"><span>Next plan</span><b>${nx?esc(nx.title)+', '+nice(nx.date):'None yet'}</b></div>
     ${p.bday?`<div class="ln"><span>Birthday</span><b>${pd(p.bday).getDate()} ${MON[pd(p.bday).getMonth()]}</b></div>`:''}
-    <div class="acts">${window.SB?`<button class="chip pri" data-hfor="${esc(p.id)}">Plan a hangout</button>`:''}<button class="chip ${window.SB?'':'pri'}" data-n="plan" data-id="${esc(p.id)}">Add a date</button><button class="chip" data-n="saw" data-id="${esc(p.id)}">I saw them today</button></div></div>`}).join('');
+    <select class="chip pact" data-pact="${esc(p.id)}" aria-label="Plan or log something with ${esc(p.title)}"><option value="">Plan or log…</option>${window.SB?'<option value="hang">Plan a hangout</option>':''}<option value="date">Add a date</option><option value="saw">I saw them today</option><option value="sawon">I saw them on another day…</option></select></div>`}).join('');
   const past=by('event').filter(e=>e.people?.length&&e.date<=T()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
   return `<div class="hd"><h2>People</h2><button class="chip pri" data-new="people">+ Add person</button></div><p class="sub">Tag people on calendar plans and this page keeps track. Anyone past their "aim" pops up as a reminder.</p>
   <div class="pg">${cards||'<p class="empty">Add the people who matter to you.</p>'}</div>
@@ -1302,6 +1304,18 @@ function saveSettings(){const bgk=LAY()==='phone'?'bgP':'bg',bgv=cur.bg,bgd=cur.
 $('dFields').addEventListener('input',e=>{if(!cur?.settings)return;const t=e.target;if(t.id==='bgdim')cur.bgdim=+t.value;else if(t.id==='cardop')cur.cardop=100-+t.value;else if(t.id==='frost')cur.frost=t.checked;else return;applySkin()});
 $('dFields').addEventListener('change',e=>{if(e.target.id==='frost'&&cur?.settings){cur.frost=e.target.checked;applySkin()}});
 $('gear').onclick=()=>openSettings('look');$('prefs').onclick=()=>openSettings('prefs');
+{let prev='inbox';$('capSec').addEventListener('focus',e=>prev=e.target.value);$('capSec').addEventListener('change',e=>{if(e.target.value!=='saw'){prev=e.target.value;return}e.target.value=prev;const t=$('capText').value.trim();openSaw();cur.t=t;drawSaw()})}
+/* "I saw…": log a catch-up with one or more people from anywhere */
+function openSaw(pre){cur={saw:true,sel:new Set(pre||[])};$('dTitle').textContent='Who did you see?';$('dDel').style.visibility='hidden';drawSaw();$('ov').classList.add('on');document.querySelector('#dlg button[type=submit]').textContent='Log it'}
+function drawSaw(){const ps=people().slice().sort((a,b)=>(seen(a)||'')<(seen(b)||'')?-1:1),f=(cur.q||'').toLowerCase();
+  $('dFields').innerHTML=`${ps.length>8?`<input id="sawq" placeholder="Find someone…" value="${esc(cur.q||'')}" aria-label="Find someone" style="margin-bottom:8px">`:''}<div class="sawg">${ps.filter(p=>!f||p.title.toLowerCase().includes(f)).map(p=>{const s=seen(p);return `<button type="button" class="sawp" data-sawp="${esc(p.id)}" aria-pressed="${cur.sel.has(p.id)}">${avatar(p,34)}<span><b>${esc(p.title)}</b><small>${s?ago(-dd(s)):'not logged yet'}</small></span></button>`}).join('')||'<p class="empty">Add people on the Social tab first.</p>'}</div>
+  <label for="sawd">When</label><input type="date" id="sawd" value="${esc(cur.d||T())}" max="${T()}"><label for="sawt">What did you do? <span style="color:var(--mut);font-weight:400">(optional)</span></label><input id="sawt" value="${esc(cur.t||'')}" placeholder="Pub, walk, call…" maxlength="60"><p class="n" id="sawmsg" style="color:var(--mut);font-size:14px;margin:6px 0 0">Pick everyone who was there.</p>`;if(cur.q!=null)$('sawq')?.focus()}
+$('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-sawp]');if(!b||!cur?.saw)return;const id=b.dataset.sawp;cur.sel.has(id)?cur.sel.delete(id):cur.sel.add(id);b.setAttribute('aria-pressed',cur.sel.has(id))});
+$('dFields').addEventListener('input',e=>{if(!cur?.saw)return;if(e.target.id==='sawq'){cur.q=e.target.value;cur.d=$('sawd').value;cur.t=$('sawt').value;drawSaw();const i=$('sawq');i.setSelectionRange(i.value.length,i.value.length)}});
+function saveSaw(){const ids=[...cur.sel];if(!ids.length){$('sawmsg').textContent='Tap at least one person.';return}const d=$('sawd').value||T(),t=$('sawt').value.trim(),names=ids.map(id=>get(id)?.title).filter(Boolean);
+  const who=names.length>2?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names.join(' and ');put({id:uid(),sec:'event',logged:true,title:t?`${t} with ${who}`:'Caught up with '+who,date:d,people:ids});if(t&&$('capText').value.trim()===t)$('capText').value='';close();toast('Logged. Nice one.',false)}
+document.addEventListener('change',e=>{const t=e.target.closest('[data-pact]');if(!t)return;const id=t.dataset.pact,v=t.value,it=get(id);t.value='';if(!it)return;
+  if(v==='hang')hEdit(null,[id]);else if(v==='date')newItem('event',{title:'See '+it.title,date:T(),people:[id]});else if(v==='saw'){put({id:uid(),sec:'event',logged:true,title:'Caught up with '+it.title,date:T(),people:[id]});toast('Logged. Nice one.',false)}else if(v==='sawon')openSaw([id])});
 $('arrbtn').onclick=()=>{if(decor)return;if(cur?.arr){close();return}openArrange()};
 $('dFields').addEventListener('click',e=>{if(e.target.id!=='xpreset')return;for(const i of document.querySelectorAll('[data-xpk]'))i.value=XK[i.dataset.xpk][1]});
 
@@ -2415,7 +2429,7 @@ function open(it,isNew){
 function drawPP(){$('pp').innerHTML=[...people(),...cur.newP].map(p=>`<button type="button" class="chip" data-pp="${esc(p.id)}" aria-pressed="${cur.ppl.has(p.id)}">${avatar(p,28)}${esc(p.title)}</button>`).join('')}
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-pp]');if(!b)return;const id=b.dataset.pp;cur.ppl.has(id)?cur.ppl.delete(id):cur.ppl.add(id);drawPP()});
 function close(){$('ov').classList.remove('on','arrmode','fade','peek');$('arrpill')?.remove();$('dlg').classList.remove('arrw');cur=null;document.querySelector('#dlg button[type=submit]').textContent='Save';$('dCancel').style.display='';previewSkin=null;applySkin()}
-$('dlg').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;if(cur.wset){saveWset();return}if(cur.jar){close();return}if(cur.wk){saveWk();return}if(cur.uploading){$('imgMsg').textContent='Still uploading the picture…';return}if(cur.settings){saveSettings();return}const it={...cur.it};
+$('dlg').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;if(cur.saw){saveSaw();return}if(cur.wset){saveWset();return}if(cur.jar){close();return}if(cur.wk){saveWk();return}if(cur.uploading){$('imgMsg').textContent='Still uploading the picture…';return}if(cur.settings){saveSettings();return}const it={...cur.it};
   for(const[k,,ty]of F[it.sec].f){if(ty==='img'){it.img=cur.img;continue}const el=$('f_'+k);
     if(ty==='people'){it.people=[...cur.ppl];continue}
     if(!el)continue;it[k]=ty==='check'?el.checked:ty==='range'||ty==='num'?+el.value:el.value.trim()}
@@ -2453,7 +2467,7 @@ document.addEventListener('click',e=>{
     else put({...it,prog:Math.max(0,Math.min(100,(+it.prog||0)+(a==='+'?10:-10)))});return}
   if(b=q('[data-n]')){const it=get(b.dataset.id);if(!it)return;const a=b.dataset.n;
     if(a==='plan')newItem('event',{title:'See '+it.title,date:T(),people:[it.id]});
-    else if(a==='saw'){put({id:uid(),sec:'event',title:'Caught up with '+it.title,date:T(),people:[it.id]});toast('Logged. Nice one.',false)}
+    else if(a==='saw'){put({id:uid(),sec:'event',logged:true,title:'Caught up with '+it.title,date:T(),people:[it.id]});toast('Logged. Nice one.',false)}
     else if(a==='setlast')open(it);
     else if(a==='snooze'){put({...it,snooze:add(T(),7)});toast('Okay, I’ll ask again next week.',false)}
     else if(a==='did'){put({id:uid(),sec:'event',title:it.title,date:T(),hobby:it.id});toast(it.title+' logged for today.',false)}
