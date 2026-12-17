@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217192004'</script>
+<script>window.SITE=true;window.BUILD='20261217192846'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -667,9 +667,13 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 .ptg{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}@media(max-width:640px){.ptg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pt{padding:10px 4px 8px}.pt .ptn{display:none}}
 .pt{display:grid;justify-items:center;gap:3px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}.pt:hover{border-color:var(--h)}
 .pt .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--h);margin-bottom:4px}.pt b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden}.pt small{font-size:12px;color:var(--mut)}.pt .heat{width:80%;height:6px;margin-top:2px}.pt.due{border-color:color-mix(in srgb,var(--h) 70%,var(--line))}.pt .ptn{color:var(--ink);font-size:11px}
-.pt.clh0{display:none}
+.pt.clh0{display:none}.wkh2{display:flex;flex-wrap:wrap;gap:5px}.wkhc{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,var(--line));background:color-mix(in srgb,var(--c) 16%,transparent)}.wkhc b{font-weight:700}.cfull{grid-column:1/-1}
+/* the view switch */
+.vt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;background:color-mix(in srgb,var(--card) 70%,transparent)}.vt button{border:0;background:none;color:var(--mut);width:34px;height:32px;display:grid;place-items:center;cursor:pointer;padding:0}.vt button svg{display:block;width:16px;height:16px}.vt button+button{border-left:1px solid var(--line)}.vt button[aria-pressed=true]{background:var(--acc);color:#fff}
+/* achievements as small tiles when compact */
+body.cmp .achg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}body.cmp .ach{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:10px 8px}body.cmp .ach small{font-size:11px}
 .hg.hgs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.hct{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:8px 10px;display:grid;gap:6px;min-width:0}
-.hct .ln{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.hct b{font-size:14px;white-space:nowrap;overflow:hidden;cursor:pointer;min-width:0}.hctn{font-weight:700;font-size:15px;flex:none}.hctn small{font-weight:400;color:var(--mut);font-size:11px}.hct small{color:var(--mut);font-size:12px}.hct .heat{height:5px}
+.hct .ln{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.hct .ln>b{margin:0;text-align:left;flex:1 1 auto}.hct .ln>.hctn,.hct .ln>.chip{margin-left:auto}.hct b{font-size:14px;white-space:nowrap;overflow:hidden;cursor:pointer;min-width:0}.hctn{font-weight:700;font-size:15px;flex:none}.hctn small{font-weight:400;color:var(--mut);font-size:11px}.hct small{color:var(--mut);font-size:12px}.hct .heat{height:5px}
 @media(max-width:640px){.hg.hgs{grid-template-columns:repeat(2,minmax(0,1fr))}}.pall{display:block!important}
 #fab.open::before{content:"";position:fixed;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}#fab.open .fabb{background:var(--acc)}.sjs.grass{border-bottom-color:color-mix(in srgb,var(--grn) 60%,#2f5a2a)}
 @container hs (max-width:330px){.hs .hsl{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:12px 10px}.hs .hslt{justify-items:center;width:100%}.hs .hslt .htag{justify-self:center}.hs .hslt .bar{width:100%}}#fab.open .fabb i:nth-child(2){opacity:.4}
@@ -1055,7 +1059,12 @@ const IC={list:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="tru
   grid:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="11" y="3" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="3" y="11" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="11" y="11" width="6" height="6" rx="1.5" fill="currentColor"/></svg>',
   prev:'<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   next:'<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  card:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8h8M6 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   x:'<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
+/* one view switch for every box that can show things more than one way: both choices shown, the current one lit */
+const VTI={list:['List',()=>IC.list],grid:['Tiles',()=>IC.grid],slides:['Slideshow',()=>IC.slides],cards:['Big cards',()=>IC.card]};
+const vtog=(key,cur,modes)=>`<span class="vt" role="group" aria-label="View">${modes.map(m=>`<button type="button" data-vt="${key}:${m}" aria-pressed="${cur===m}" aria-label="${VTI[m][0]}" title="${VTI[m][0]}">${VTI[m][1]()}</button>`).join('')}</span>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!b)return;const[k,m]=b.dataset.vt.split(':');const w=W();if(w[k]?.mode!==m)saveW({[k]:{...(w[k]||{}),mode:m}})});
 /* compact lists: show 4, then "Show N more" */
 const clOpen=new Set(),CLN=4;
 const clCls=k=>`clist ${clOpen.has(k)?'open':''}`;
@@ -1138,8 +1147,8 @@ function vHome(){
   const w=by('wins').sort((a,b)=>(b.date||'')>(a.date||'')?1:-1);
   const strong=[...by('hobbies').map(x=>({x,h:hobHeat(x),k:'Hobby',...(l=>({n:l?'last done '+ago(-dd(l)):'not done yet',d:l?-dd(l):null}))([...hobDays(x)].filter(d=>d<=T()).sort().pop())})),...by('people').map(x=>({x,h:pplHeat(x),k:'Person',p:1,...(s=>({n:s?'seen '+ago(-dd(s)):'not logged yet',d:s?-dd(s):null}))(seen(x))})),...(by('workout').length||by('plan').length?[{x:{id:'',title:'Training'},h:trainHeat(),k:'Exercise',...(l=>({n:l?'last workout '+ago(-dd(l)):'no workouts yet',d:l?-dd(l):null}))(wkDates().filter(d=>d<=T()).pop())}]:[]),...(by('phdlog').length?[{x:{id:'',title:'PhD momentum'},h:phdHeat(),k:'Research log',...(l=>({n:l?'last entry '+ago(-dd(l)):'no entries yet',d:l?-dd(l):null}))(by('phdlog').map(x=>x.date).filter(d=>d&&d<=T()).sort().pop())}]:[])].sort((a,b)=>b.h-a.h).slice(0,14);
   const near=[...evRange(T(),add(T(),30)).map(e=>({e,n:Math.max(0,dd(e.date))})),...[...by('todo'),...by('phdtodo')].filter(x=>!x.done&&x.date&&dd(x.date)>=0&&dd(x.date)<=30).map(e=>({e,n:dd(e.date),todo:1}))].sort((a,b)=>a.n-b.n).slice(0,7);
-  const hotCards=W().hot?.mode==='cards';
-  const hot=hotCards?`<section class="cardbox hotsl"><div class="hd"><h2>What's hot</h2>${strong.length>1?`<span class="bnav"><button type="button" class="chip ico" data-bsn="-1" aria-label="Previous">${IC.prev}</button><button type="button" class="chip ico" data-bsn="1" aria-label="Next">${IC.next}</button></span>`:''}<button type="button" class="chip ico" data-hotmode aria-label="Show as a list" title="List">${IC.list}</button></div><div class="bsl one" data-bsl data-sec="6">${strong.map(({x,h,k,n,p})=>`<button type="button" class="hsl" ${p?`data-pe`:`data-ed`}="${esc(x.id)}" style="--h:${hc(h)}">${p?avatar(x,64):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="hslt"><b class="fit">${esc(x.title)}</b><small>${k} · ${esc(n)}</small>${heatBar(h)}${heatTag(h)}</span></button>`).join('')}</div>${strong.length>1?`<div class="bdots">${strong.map((o,i)=>`<button type="button" data-bsd="${i}" aria-label="Show ${esc(o.x.title)}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</section>`:`<section class="cardbox"><div class="hd"><h2>What's hot</h2><button type="button" class="chip ico" data-hotmode aria-label="Show as a slideshow" title="Slideshow">${IC.slides}</button></div><div class="${clCls('hot')}">${strong.map(({x,h,k,n,p,d},i)=>`<div class="hr ${i>=7?'xtra':''}" data-more="1">${p?avatar(x,28):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="tt" ${p?`data-pe`:`data-ed`}="${esc(x.id)}">${esc(x.title)}<span class="n">${k} · ${esc(n)}</span></span>${heatBar(h)}${heatTag(h)}<span class="ago" style="--h:${hc(h)}" title="${esc(n)}">${d==null?'–':d===0?'today':d+'d'}</span></div>`).join('')}</div>${clMore('hot',strong.length)}<p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`;
+  const hotCards=['cards','slides'].includes(W().hot?.mode);
+  const hot=hotCards?`<section class="cardbox hotsl"><div class="hd"><h2>What's hot</h2>${strong.length>1?`<span class="bnav"><button type="button" class="chip ico" data-bsn="-1" aria-label="Previous">${IC.prev}</button><button type="button" class="chip ico" data-bsn="1" aria-label="Next">${IC.next}</button></span>`:''}${vtog('hot','slides',['list','slides'])}</div><div class="bsl one" data-bsl data-sec="6">${strong.map(({x,h,k,n,p})=>`<button type="button" class="hsl" ${p?`data-pe`:`data-ed`}="${esc(x.id)}" style="--h:${hc(h)}">${p?avatar(x,64):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="hslt"><b class="fit">${esc(x.title)}</b><small>${k} · ${esc(n)}</small>${heatBar(h)}${heatTag(h)}</span></button>`).join('')}</div>${strong.length>1?`<div class="bdots">${strong.map((o,i)=>`<button type="button" data-bsd="${i}" aria-label="Show ${esc(o.x.title)}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</section>`:`<section class="cardbox"><div class="hd"><h2>What's hot</h2>${vtog('hot','list',['list','slides'])}</div><div class="${clCls('hot')}">${strong.map(({x,h,k,n,p,d},i)=>`<div class="hr ${i>=7?'xtra':''}" data-more="1">${p?avatar(x,28):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="tt" ${p?`data-pe`:`data-ed`}="${esc(x.id)}">${esc(x.title)}<span class="n">${k} · ${esc(n)}</span></span>${heatBar(h)}${heatTag(h)}<span class="ago" style="--h:${hc(h)}" title="${esc(n)}">${d==null?'–':d===0?'today':d+'d'}</span></div>`).join('')}</div>${clMore('hot',strong.length)}<p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`;
   const tds=[...by('todo'),...by('phdtodo')],ez=tds.filter(x=>!x.done&&x.easy).length,ezw=tds.filter(x=>x.done&&x.easy&&x.doneAt>=add(T(),-6)).length,tf=x=>todoF==='easy'?x.easy:todoF==='life'?x.sec==='todo':todoF==='phd'?x.sec==='phdtodo':true,open_=tds.filter(x=>!x.done&&tf(x)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(!!b.easy-!!a.easy)),dn=tds.filter(x=>x.done).length,TMAX=document.body.classList.contains('cmp')?4:6,shown=todoMore?open_:open_.slice(0,TMAX),nLife=tds.filter(x=>!x.done&&x.sec==='todo').length,nPhd=tds.filter(x=>!x.done&&x.sec==='phdtodo').length;
   const todoBody=`<div class="hd hlf"><button class="chip" data-tf="all" aria-pressed="${todoF==='all'}">All</button><button class="chip" data-tf="life" aria-pressed="${todoF==='life'}">Life ${nLife}</button><button class="chip" data-tf="phd" aria-pressed="${todoF==='phd'}">PhD ${nPhd}</button><button class="chip ezc" data-tf="easy" aria-pressed="${todoF==='easy'}">Easy ${ez}</button>${dn?`<button class="chip" data-clearall>Clear ${dn} finished</button>`:''}</div>
   <form class="tadd" id="tadd" autocomplete="off"><input id="taddT" placeholder="Add something to do…" aria-label="New to-do"><input type="date" id="taddD" aria-label="Due date (optional)"><select id="taddS" aria-label="List"><option value="todo">Life</option><option value="phdtodo">PhD</option></select><label class="ezt"><input type="checkbox" id="taddE"> Easy win</label><button class="btn" type="submit">Add</button></form>
@@ -1181,14 +1190,14 @@ function vPeople(){
     ${p.bday?`<div class="ln"><span>Birthday</span><b>${pd(p.bday).getDate()} ${MON[pd(p.bday).getMonth()]}</b></div>`:''}
     <select class="chip pact" data-pact="${esc(p.id)}" aria-label="Plan or log something with ${esc(p.title)}"><option value="">Plan or log…</option>${window.SB?'<option value="hang">Plan a hangout</option>':''}<option value="date">Add a date</option><option value="saw">I saw them today</option><option value="sawon">I saw them on another day…</option></select></div>`}).join('');
   const past=by('event').filter(e=>e.people?.length&&e.date<=T()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
-  return `<div class="hd"><h2>People</h2><button type="button" class="chip ico" data-pplmode aria-label="${full?'Show as a compact grid':'Show full cards'}" title="${full?'Compact grid':'Full cards'}">${full?IC.grid:IC.list}</button><button class="chip pri" data-new="people">+ Add person</button></div><p class="sub">Tag people on calendar plans and this page keeps track. Anyone past their "aim" pops up as a reminder.</p>
+  return `<div class="hd"><h2>People</h2>${vtog('ppl',full?'cards':'grid',['grid','cards'])}<button class="chip pri" data-new="people">+ Add person</button></div><p class="sub">Tag people on calendar plans and this page keeps track. Anyone past their "aim" pops up as a reminder.</p>
   ${!pl.length?'<p class="empty">Add the people who matter to you.</p>':full?`<div class="pg">${cards}</div>`:`<div class="pg ptg">${tiles}</div>${pl.length>PMAX?`<button type="button" class="lnk cmore pall" data-clmore="people-all">${showAll?'Show fewer':`Show all ${pl.length}`}</button>`:''}`}
   ${window.SB?`<section class="hgw">${vHang()}</section>`:''}
   <section class="hist"><div class="hd"><h2>Recent catch-ups</h2></div>${past.length?past.map(e=>`<div class="ag" style="--c:var(--pnk)"><span class="tm">${-dd(e.date)===0?'Today':pd(e.date).getDate()+' '+MON[pd(e.date).getMonth()]}</span><div class="tt" data-ev="${esc(e.id)}">${esc(e.title)}</div>${pav(e)}</div>`).join(''):'<p class="empty">Nothing logged yet. "Saw them today" or a past calendar plan with them shows up here.</p>'}</section>`;
 }
 
 function vHob(){
-  const t=today(),big=W().hob?.mode==='big';
+  const t=today(),big=['big','cards'].includes(W().hob?.mode);
   const hs=by('hobbies').map(h=>({h,l:hobLast(h)})).sort((a,b)=>hobHeat(b.h)-hobHeat(a.h)||((b.l||'')>(a.l||'')?1:-1));
   const card=({h,l})=>{
     const d=l?-dd(l):null,days=hobDays(h),ht=hobHeat(h),c=hc(ht);
@@ -1199,7 +1208,7 @@ function vHob(){
     return `<div class="hct" style="--c:${hc(ht)}"><div class="ln"><b class="fit" data-ed="${esc(h.id)}">${esc(h.title)}</b><span class="hctn">${n30}<small>/30d</small></span></div>${heatBar(ht)}<div class="ln"><small>${d===null?'Not yet':d===0?'Today':ago(d)}</small><button class="chip sm pri" data-n="did" data-id="${esc(h.id)}">Did it</button></div></div>`};
   const S=skillsOf(withBonus(xpLog()));
   const groups=SKO.filter(k=>hs.some(x=>hobbySkill(x.h)===k)).map(k=>{const g=hs.filter(x=>hobbySkill(x.h)===k);return `<section class="hgrp" style="--sc:${SK[k].c}"><div class="hgh"><span class="ski2">${skIcon(k,20)}</span><h3>${SK[k].n}</h3><span class="hglv" data-sk2="${k}">Level ${S[k].lvl}</span><span class="hgn">${g.length} hobb${g.length===1?'y':'ies'}</span></div><div class="hg ${big?'':'hgs'}">${g.map(big?card:tile).join('')}</div></section>`}).join('')||'<p class="empty">Add a hobby to get started.</p>';
-  return `<div class="hd"><h2>Hobbies</h2><button type="button" class="chip ico" data-hobmode aria-label="${big?'Show small tiles':'Show big cards'}" title="${big?'Small tiles':'Big cards'}">${big?IC.grid:IC.list}</button><button class="chip pri" data-new="hobbies">+ Add hobby</button></div><p class="sub">${big?'Each square is one of the last 30 days. ':'The number is how many times in the last 30 days. '}The more you do something, the hotter it gets; leave it and it cools off.</p>${groups}`;
+  return `<div class="hd"><h2>Hobbies</h2>${vtog('hob',big?'cards':'grid',['grid','cards'])}<button class="chip pri" data-new="hobbies">+ Add hobby</button></div><p class="sub">${big?'Each square is one of the last 30 days. ':'The number is how many times in the last 30 days. '}The more you do something, the hotter it gets; leave it and it cools off.</p>${groups}`;
 }
 
 function vLists(){
@@ -2037,15 +2046,17 @@ function vWeeks(){
   for(let i=0;i<26;i++){const a=add(cur0,-7*i);if(a<first&&i>0)break;const b=add(a,6),wk=L.filter(x=>x.d>=a&&x.d<=b),base=wk.filter(x=>x.k!=='jar'),xp=base.reduce((s,x)=>s+x.xp,0),full=xp>=goal;
     const ev=by('event').filter(e=>e.date>=a&&e.date<=b&&e.date<=T());
     const ppl=[...new Set(ev.flatMap(e=>e.people||[]))].map(get).filter(Boolean);
-    const hob=[...new Set(ev.filter(e=>e.hobby&&get(e.hobby)).map(e=>get(e.hobby).title))];
+    /* every hobby you did this week and how many times, including sessions picked up from Strava and logs */
+    const hob=by('hobbies').map(h=>({h,n:[...hobDays(h)].filter(d=>d>=a&&d<=b&&d<=T()).length})).filter(x=>x.n).sort((x,y)=>y.n-x.n);
     const meals=by('meal').filter(m=>m.date>=a&&m.date<=b),wins=by('wins').filter(w=>w.date>=a&&w.date<=b),wo=by('workout').filter(w=>w.date>=a&&w.date<=b).length;
     const pics=[...meals,...by('side')].filter(x=>x.img&&x.date>=a&&x.date<=b).slice(0,4);
     const doc=get('wk-'+a),label=i===0?'This week':i===1?'Last week':`Week of ${pd(a).getDate()} ${MON[pd(a).getMonth()]}`;
-    const facts=[base.length?`${base.length} marbles · ${xp} XP${full?' · <b class="fulltag">full jar</b>':''}`:'',wo?`${wo} workout${wo>1?'s':''}`:'',meals.length?`${meals.length} meal${meals.length>1?'s':''} cooked`:''].filter(Boolean).join(' · ');
+    const hs=hob.reduce((t,x)=>t+x.n,0),gd=jarStyle()==='garden';
+    const facts=[base.length?`${base.length} ${gd?'fruit':'marbles'} · ${xp} XP${full?` · <b class="fulltag">${gd?'tree grown':'full jar'}</b>`:''}`:'',hs?`${hs} hobby session${hs>1?'s':''}`:'',wo?`${wo} workout${wo>1?'s':''}`:'',meals.length?`${meals.length} meal${meals.length>1?'s':''} cooked`:''].filter(Boolean).join(' · ');
     out+=`<article class="wkc ${full?'full':''}"><div class="wkh"><h3>${label}</h3><span>${pd(a).getDate()} ${MON[pd(a).getMonth()]} – ${pd(b).getDate()} ${MON[pd(b).getMonth()]}</span></div>
     ${facts?`<p class="wkf">${facts}</p>`:'<p class="wkf">A quiet week.</p>'}
     ${ppl.length?`<div class="wkr"><span>Saw</span><div class="avs">${ppl.map(p=>avatar(p,30)).join('')}</div><em>${ppl.map(p=>esc(p.title)).join(', ')}</em></div>`:''}
-    ${hob.length?`<div class="wkr"><span>Did</span><em>${hob.map(esc).join(', ')}</em></div>`:''}
+    ${hob.length?`<div class="wkr"><span>Did</span><div class="wkh2">${hob.map(({h,n})=>`<span class="wkhc" style="--c:${hc(hobHeat(h))}">${esc(h.title)}${n>1?` <b>×${n}</b>`:''}</span>`).join('')}</div></div>`:''}
     ${LX.sp?.weekTop?.[a]?`<div class="wkr"><span>Played</span><em>Mostly ${esc(LX.sp.weekTop[a])}</em></div>`:''}
     ${(LX.lb||[]).some(f=>f.date>=a&&f.date<=b)?`<div class="wkr"><span>Watched</span><em>${LX.lb.filter(f=>f.date>=a&&f.date<=b).map(f=>esc(f.title)+(f.rating?' '+stars(f.rating):'')).join(', ')}</em></div>`:''}
     ${wins.length?`<div class="wkr"><span>Good things</span><em>${wins.map(w=>esc(w.title)).join(' · ')}</em></div>`:''}
@@ -2243,7 +2254,7 @@ function wFilms(){const H=wHead('Films','films');
   if(!conn().lb)return `<section class="wfl">${H}<p class="empty">Add your Letterboxd username in Settings → Connections.</p></section>`;
   if(!LX.lb)return `<section class="wfl">${H}<p class="empty">${LXerr.lb?esc(LXerr.lb):canCall()?'Loading your films…':'Letterboxd works on the website version of your map.'}</p></section>`;
   const fs=LX.lb,m=fs.filter(f=>f.date&&f.date>=add(T(),-30)).length;
-  const slide=W().films?.mode==='slides',fv=fs.slice(0,15),tg=`<button type="button" class="chip ico" data-flmode aria-label="${slide?'Show as a grid':'Show as a slideshow'}" title="${slide?'Grid':'Slideshow'}">${slide?IC.grid:IC.slides}</button>`;
+  const slide=W().films?.mode==='slides',fv=fs.slice(0,15),tg=vtog('films',slide?'slides':'grid',['grid','slides']);
   const FH=nav=>`<div class="hd"><h2>Films</h2>${nav&&fv.length>1?`<span class="bnav"><button type="button" class="chip ico" data-bsn="-1" aria-label="Previous film">${IC.prev}</button><button type="button" class="chip ico" data-bsn="1" aria-label="Next film">${IC.next}</button></span>`:''}${tg}<button class="chip" data-wedit="films">Edit</button></div>`;
   if(slide)return `<section class="wfl">${FH(1)}<p class="msh">${m} film${m===1?'':'s'} in the last 30 days</p><div class="bsl one" data-bsl data-sec="7">${fv.map(f=>`<a class="fls" href="${esc(f.link)}" target="_blank" rel="noopener">${f.img?`<img src="${esc(f.img)}" alt="" loading="lazy">`:`<i>${esc(f.title)}</i>`}<span><b class="fit">${esc(f.title)}</b><small>${esc(f.year)}${f.date?' · watched '+nice(f.date):''}${f.rewatch?' · rewatch':''}</small><em>${stars(f.rating)}${f.liked?' <b class="lk">♥</b>':''}</em>${f.review?`<q>${esc(f.review)}</q>`:''}</span></a>`).join('')}</div>${fv.length>1?`<div class="bdots">${fv.map((f,i)=>`<button type="button" data-bsd="${i}" aria-label="Show ${esc(f.title)}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</section>`;
   return `<section class="wfl">${FH(0)}<p class="msh">${m} film${m===1?'':'s'} in the last 30 days</p><div class="flg">${fs.slice(0,18).map((f,i)=>`<a class="fl" data-more="1" href="${esc(f.link)}" target="_blank" rel="noopener" title="${esc(f.title)} (${esc(f.year)})${f.date?' · '+nice(f.date):''}">${f.img?`<img src="${esc(f.img)}" alt="" loading="lazy">`:`<i>${esc(f.title)}</i>`}<span>${stars(f.rating)}${f.liked?' <b class="lk">♥</b>':''}</span></a>`).join('')}</div></section>`}
@@ -2752,17 +2763,22 @@ function render(){document.body.classList.toggle('cmp',isCompact());if(!lxStarte
   render0();if(wig){if(!same)wigOff();else wigDecorate()}
   if(same&&v){if(Math.abs(scrollY-y)>1)scrollTo(0,y);holdT=setTimeout(()=>{v.style.minHeight=''},700)}else if(v)v.style.minHeight=''}
 /* compact: any list section with more than 4 rows shows 4 and a Show more */
+/* compact: every list or set of tiles on every tab shows a few, then "Show N more" (rows show 4; tiles show a screenful) */
+const CL_ROWS='li,titem,jrow,q,hcard,wkc,wo',CL_TILES='hct,ach,pc,hc,plan';
 function clAuto(root){if(!document.body.classList.contains('cmp')||!root)return;
-  for(const sec of root.querySelectorAll('section.lc,section.cardbox')){const rows=[...sec.children].filter(c=>c.classList.contains('li')||c.classList.contains('q')||c.classList.contains('hng'));if(rows.length<=CLN)continue;
-    const k=view+':'+(sec.querySelector('h2')?.textContent||'').trim().slice(0,30);if(clOpen.has(k)){rows.at(-1).insertAdjacentHTML('afterend',clMore(k,rows.length));continue}
-    rows.slice(CLN).forEach(r=>r.classList.add('clh'));rows.at(-1).insertAdjacentHTML('afterend',clMore(k,rows.length))}}
+  const isRow=new Set(CL_ROWS.split(',')),isTile=new Set(CL_TILES.split(',')),wide=LAY()!=='phone',done=new Set();
+  const sel=[...isRow,...isTile].map(c=>'.'+c).join(',');
+  for(const it of root.querySelectorAll(sel)){const par=it.parentElement;if(!par||done.has(par)||par.classList.contains('clist')||par.closest('.dlg'))continue;done.add(par);
+    const cls=[...it.classList].find(c=>isRow.has(c)||isTile.has(c)),kids=[...par.children].filter(c=>c.classList.contains(cls)),n=isRow.has(cls)?CLN:(wide?12:6);if(kids.length<=n+1)continue;
+    const head=(par.closest('section,article')?.querySelector('h2,h3')?.textContent||'').trim().slice(0,24),k=view+':'+cls+':'+head;
+    if(!clOpen.has(k))kids.slice(n).forEach(r=>r.classList.add('clh'));kids.at(-1).insertAdjacentHTML('afterend',clMore(k,kids.length).replace('class="lnk cmore"','class="lnk cmore cfull"'))}}
 /* long names shrink to fit their space instead of being cut off with dots */
 const FIT='.fit,.ev,.sawp b,.skn,.hd h2,.wbt .n,.bsd>b,.bsd .n,.fk b,.mnow b,.mnow em,.ma b,.mtr b,.mtr em,.hcd b,[data-hs=hot] .hr .tt,.hml b,.tic .tt';
 function fitText(root){if(!root)return;for(const el of root.querySelectorAll(FIT)){el.style.fontSize='';el.style.whiteSpace='';el.style.overflowWrap='';const w=el.clientWidth;if(!w||el.scrollWidth<=w+1)continue;
   const cs=getComputedStyle(el);if(cs.whiteSpace!=='nowrap')continue;const one=!/\s/.test(el.textContent.trim()),base=parseFloat(cs.fontSize),min=one?9:Math.max(10,Math.min(12,base*.7)),f=Math.max(min,Math.floor(base*w/el.scrollWidth*10)/10);el.style.fontSize=f+'px';
   if(!one&&el.scrollWidth>el.clientWidth+1){el.style.whiteSpace='normal';el.style.overflowWrap='anywhere'}}}
 const clampOpen=new Set();
-function clampText(root){if(!root)return;for(const el of root.querySelectorAll('.titem .tt,.li .tt,.li>.n,.titem .n,.wp .n,.pc .n')){if(el.querySelector(':scope>.rdmore'))continue;const k=el.textContent.trim().slice(0,60);
+function clampText(root){if(!root)return;for(const el of root.querySelectorAll('.titem .tt,.li .tt,.li>.n,.titem .n,.wp .n,.pc .n,.hc .n,.sc .n,.q .n,.wkn,.hcard>.n,.plan .n')){if(el.querySelector(':scope>.rdmore'))continue;const k=el.textContent.trim().slice(0,60);
   const w=document.createElement('span');w.className='clpi';w.append(...el.childNodes);el.append(w);
   if(clampOpen.has(k)){el.insertAdjacentHTML('beforeend','<button type="button" class="lnk rdmore open">Show less</button>');continue}
   w.classList.add('clp');if(w.scrollHeight>w.clientHeight+2)el.insertAdjacentHTML('beforeend','<button type="button" class="lnk rdmore">Read more</button>');else w.classList.remove('clp')}}
