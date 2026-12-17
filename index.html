@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217200149'</script>
+<script>window.SITE=true;window.BUILD='20261217200814'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -673,6 +673,8 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 @media(max-width:640px){.plg.plgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sboard.wsl2{display:block}.wsr{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important}.wsd{width:10px;height:10px;border-radius:50%;background:var(--c)}.wsr select{grid-column:auto!important;max-width:9.5em;font-size:12px;padding:0 6px}.wsr .n{grid-column:2/4}.wsb{grid-column:2/4;height:5px}.wkh2{display:flex;flex-wrap:wrap;gap:5px}.wkhc{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,var(--line));background:color-mix(in srgb,var(--c) 16%,transparent)}.wkhc b{font-weight:700}.cfull{grid-column:1/-1}
 /* the view switch */
+.vt1{flex:none;width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--mut);display:inline-grid;place-items:center;padding:0;cursor:pointer;margin-left:auto}.vt1 svg{display:block;width:17px;height:17px}.vt1:hover,.vt1:focus-visible{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}.hd .vt1+.chip,.hd .vt1+.bnav{margin-left:0}
+.hs.s .bnav{display:none}.hd h2{flex:1 1 auto;min-width:0}
 .vt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none;background:color-mix(in srgb,var(--card) 70%,transparent)}.vt button{border:0;background:none;color:var(--mut);width:34px;height:32px;display:grid;place-items:center;cursor:pointer;padding:0}.vt button svg{display:block;width:16px;height:16px}.vt button+button{border-left:1px solid var(--line)}.vt button[aria-pressed=true]{background:var(--acc);color:#fff}
 /* achievements as small tiles when compact */
 body.cmp .achg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}body.cmp .ach{grid-template-columns:1fr;justify-items:center;text-align:center;gap:6px;padding:10px 8px}body.cmp .ach small{font-size:11px}
@@ -1068,7 +1070,8 @@ const IC={list:'<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="tru
   x:'<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'};
 /* one view switch for every box that can show things more than one way: both choices shown, the current one lit */
 const VTI={board:['Board',()=>IC.board],list:['List',()=>IC.list],grid:['Tiles',()=>IC.grid],slides:['Slideshow',()=>IC.slides],cards:['Big cards',()=>IC.card]};
-const vtog=(key,cur,modes)=>`<span class="vt" role="group" aria-label="View">${modes.map(m=>`<button type="button" data-vt="${key}:${m}" aria-pressed="${cur===m}" aria-label="${VTI[m][0]}" title="${VTI[m][0]}">${VTI[m][1]()}</button>`).join('')}</span>`;
+/* one small button showing how the box looks now; tap it and it flips to the next way */
+const vtog=(key,cur,modes)=>{const i=Math.max(0,modes.indexOf(cur)),nx=modes[(i+1)%modes.length];return `<button type="button" class="vt1" data-vt="${key}:${nx}" aria-label="Showing as ${VTI[modes[i]][0].toLowerCase()}. Switch to ${VTI[nx][0].toLowerCase()}" title="${VTI[modes[i]][0]} · tap for ${VTI[nx][0].toLowerCase()}">${VTI[modes[i]][1]()}</button>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!b)return;const[k,m]=b.dataset.vt.split(':');const w=W();if(w[k]?.mode!==m)saveW({[k]:{...(w[k]||{}),mode:m}})});
 /* compact lists: show 4, then "Show N more" */
 const clOpen=new Set(),CLN=4;
