@@ -89,6 +89,9 @@ export function weekSummary(items: Item[], today: string) {
   const mon = addDays(today, -6), next = addDays(today, 7), bits: string[] = [];
   const wins = items.filter((x) => x.sec === "wins" && x.date && x.date >= mon && x.date <= today).length;
   bits.push(wins ? `${wins} good thing${wins === 1 ? "" : "s"} in the jar` : "Add a good thing from this week");
+  // deno-lint-ignore no-explicit-any
+  const hob = items.filter((x: any) => x.sec === "event" && x.hobby && x.date && x.date >= mon && x.date <= today).length;
+  if (hob) bits.push(`${hob} hobby session${hob === 1 ? "" : "s"}`);
   const plans = items.filter((x) => x.sec === "event" && x.date && x.date > today && x.date <= next).length;
   if (plans) bits.push(`${plans} plan${plans === 1 ? "" : "s"} next week`);
   const evs = items.filter((x) => x.sec === "event" && x.date);
