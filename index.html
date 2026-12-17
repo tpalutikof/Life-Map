@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217194028'</script>
+<script>window.SITE=true;window.BUILD='20261217195107'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -668,6 +668,7 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 .pt{display:grid;justify-items:center;gap:3px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}.pt:hover{border-color:var(--h)}
 .pt .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--h);margin-bottom:4px}.pt b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden}.pt small{font-size:12px;color:var(--mut)}.pt .heat{width:80%;height:6px;margin-top:2px}.pt.due{border-color:color-mix(in srgb,var(--h) 70%,var(--line))}.pt .ptn{color:var(--ink);font-size:11px}
 .pt.clh0{display:none}
+.nwrap{position:relative}.nwrap>.nudge{padding-right:46px}.nclose{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}.nclose svg{display:block}.nclose:hover{color:var(--ink)}
 .plg.plgs{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.plt{display:grid;gap:6px;padding:10px 12px!important;align-content:start}.plt b{font:700 16px/1.2 var(--fh);white-space:nowrap;overflow:hidden;cursor:pointer}.plt small{color:var(--mut);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.plt .acts{display:flex;gap:6px;margin:0}
 @media(max-width:640px){.plg.plgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sboard.wsl2{display:block}.wsr{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important}.wsd{width:10px;height:10px;border-radius:50%;background:var(--c)}.wsr select{grid-column:auto!important;max-width:9.5em;font-size:12px;padding:0 6px}.wsr .n{grid-column:2/4}.wsb{grid-column:2/4;height:5px}.wkh2{display:flex;flex-wrap:wrap;gap:5px}.wkhc{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,var(--line));background:color-mix(in srgb,var(--c) 16%,transparent)}.wkhc b{font-weight:700}.cfull{grid-column:1/-1}
@@ -1111,7 +1112,8 @@ let nKeys=[];
 document.addEventListener('click',e=>{let b;const s=setDoc(),until=add(T(),7),keep=Object.fromEntries(Object.entries(s.ndis||{}).filter(([,d])=>d>T()));
   if(e.target.closest('[data-ndis]')){const k=nKeys[nIdx];if(!k)return;put({...s,ndis:{...keep,[k]:until}});toast('Hidden for a week.',false)}
   else if(e.target.closest('[data-nclear]')){put({...s,ndis:{...keep,...Object.fromEntries(nKeys.map(k=>[k,until]))}});nIdx=0;toast('All cleared for a week.',false)}
-  else if(e.target.closest('[data-nback]')){put({...s,ndis:{}})}});
+  else if(e.target.closest('[data-nback]')){put({...s,ndis:{}})}
+  else if(b=e.target.closest('[data-ndk]')){put({...s,ndis:{...keep,[b.dataset.ndk]:until}});toast('Hidden for a week.',false)}});
 function nudges(){
   const P=[],H=[],Tr=[],t=T(),many=view==='people'||view==='home';
   const ps=by('people').filter(p=>!(p.snooze&&p.snooze>t)&&!nextWith(p));
@@ -1136,8 +1138,10 @@ function nudges(){
     <div class="nsm"><i></i><span class="nsml">${TOP[tp][0]} · ${nIdx+1} of ${all.length} · <button type="button" class="lnk" data-nclear title="Dismiss them all for a week">Clear all</button></span><span class="ndots">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><span class="nsnav"><button type="button" class="chip ico" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>${IC.prev}</button><button type="button" class="chip ico" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>${IC.next}</button><button type="button" class="chip ico" data-ndis aria-label="Dismiss this reminder for a week" title="Dismiss for a week">${IC.x}</button></span></div></section>`;
     return `<section class="nbox ${Date.now()<nPause?'held':''}" style="--c:${TOP[tp][1]}"><div class="nbh"><h2>Reminders</h2><div class="ntabs">${tabs}</div><button type="button" class="chip nx" data-ndis aria-label="Dismiss this reminder for a week" title="Dismiss for a week">✕</button></div><div class="nbb nstk">${all.map(([,x],i)=>`<div class="nst ${i===nIdx?'on':''}" ${i===nIdx?'':'aria-hidden="true" inert'}>${x}</div>`).join('')}</div><div class="nbf"><button type="button" class="chip ncl" data-nclear title="Dismiss them all for a week">Clear all</button><button type="button" class="chip" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>‹</button><span class="ndots" aria-label="Reminder ${nIdx+1} of ${all.length}">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><button type="button" class="chip" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>›</button></div></section>`;
   }
-  const pick={people:P,hobbies:H,training:Tr}[view]||[];
-  return pick.join('');
+  /* on other tabs every reminder gets its own ✕ too, and stays hidden for a week once dismissed */
+  {const ws=wkDates(),dis=setDoc().ndis||{},off=k=>dis[k]&&dis[k]>t;
+   const set={people:P.map((x,i)=>[x,'ppl:'+(P.ids[i]||i)]),hobbies:H.map((x,i)=>[x,'hob:'+(H.ids[i]||i)]),training:Tr.map(x=>[x,'train:'+(ws[ws.length-1]||'none')])}[view]||[];
+   return set.filter(([,k])=>!off(k)).map(([x,k])=>`<div class="nwrap">${x}<button type="button" class="nclose" data-ndk="${esc(k)}" aria-label="Dismiss this reminder for a week" title="Dismiss for a week">${IC.x}</button></div>`).join('')}
 }
 
 /* views */
