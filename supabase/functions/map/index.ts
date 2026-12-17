@@ -58,7 +58,7 @@ const D = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], M = ["Jan", "Feb", 
 const nice = (day: string) => { const [y, m, d] = day.split("-").map(Number); return `${D[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${M[m - 1]}`; };
 
 /* ---------- what's due right now (pure, so it can be tested) ---------- */
-type Item = { id: string; sec: string; title?: string; date?: string; time?: string; end?: string; done?: boolean; note?: string; people?: string[]; nophone?: boolean; caldue?: boolean; last?: string; every?: number | string; snooze?: string };
+type Item = { id: string; sec: string; title?: string; date?: string; time?: string; end?: string; done?: boolean; note?: string; people?: string[]; nophone?: boolean; caldue?: boolean; last?: string; every?: number | string; snooze?: string; loc?: string };
 type Msg = { key: string; title: string; body: string; url: string };
 export function dueNow(items: Item[], now = londonNow()): Msg[] {
   const out: Msg[] = [], today = now.date, tmrw = addDays(today, 1), morning = now.mins >= 8 * 60 + 30, evening = now.mins >= 18 * 60;
@@ -129,6 +129,7 @@ export function buildIcs(items: Item[], nowStamp = stamp(new Date()), already: {
     if (e.time) { const s = londonToUTC(e.date!, e.time); L.push(`DTSTART:${stamp(s)}`, `DTEND:${stamp(new Date(+s + 2 * 36e5))}`); }
     else { L.push(`DTSTART;VALUE=DATE:${e.date!.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${addDays(e.end && e.end > e.date! ? e.end : e.date!, 1).replace(/-/g, "")}`); }
     if (desc) L.push(`DESCRIPTION:${esc(desc)}`);
+    if (e.loc) L.push(`LOCATION:${esc(e.loc)}`);
     L.push("END:VEVENT");
   }
   for (const x of items.filter((x) => st?.caldue !== false && (x.sec === "todo" || x.sec === "phdtodo") && x.date && !x.done && !x.nophone && x.date >= from)) {
