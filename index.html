@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217010616'</script>
+<script>window.SITE=true;window.BUILD='20261217012050'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -772,7 +772,11 @@ body.decor #view,body.decor #nudges{pointer-events:none}
 .cdn{font:700 64px/1 var(--fh);color:var(--acc)}.cdn small{font:500 16px var(--fb);color:var(--mut);margin-left:6px}
 .cdt{margin:6px 0 0;color:var(--mut);font-size:15px}
 .wbtn{cursor:pointer;padding:10px 12px}.bkrow{display:flex;gap:8px;flex-wrap:wrap}
-.hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}.hcard.done{opacity:.85}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.hgx{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-items:start;margin-top:12px}.hgx>.hcard{margin:0}.hgx>.hcard:not(.hmini){grid-column:1/-1}
+.hmini{display:grid;gap:6px}.hmh{display:flex;align-items:flex-start;gap:8px}.hmh h3{flex:1;font-size:22px}.hnew{background:var(--acc);color:var(--covink);font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.hml{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px;align-items:baseline;font-size:14px}.hml span{color:var(--mut)}.hml b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hml small{color:var(--mut)}
+.hmini .hmeta{margin:2px 0}.hmini .acts{display:flex;gap:6px;flex-wrap:wrap}.hcard.done{opacity:.85}
 .hcard .hd{flex-wrap:wrap;gap:6px}.hcard h2{flex:1 1 auto}.hmeta{color:var(--mut);font-size:14px;margin:4px 0 8px}
 .hppl{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:6px 0}.hppl small{color:var(--mut);margin-left:6px}
 .hgrp h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
@@ -955,7 +959,7 @@ function nudges(){
   const P=[],H=[],Tr=[],t=T(),many=view==='people'||view==='home';
   const ps=by('people').filter(p=>!(p.snooze&&p.snooze>t)&&!nextWith(p));
   const due=ps.map(p=>{const s=seen(p);return{p,s,d:s?-dd(s):null,ev:+p.every||21}}).filter(x=>x.d!==null&&x.d>=x.ev).sort((a,b)=>b.d/b.ev-a.d/a.ev);
-  for(const x of due.slice(0,many?20:2))P.push(`<div class="nudge" style="--c:var(--pnk)">${avatar(x.p,36)}<p>It's been <b>${x.d} days</b> since you saw <b>${esc(x.p.title)}</b>.</p><div class="acts"><button class="chip pri" data-n="plan" data-id="${esc(x.p.id)}">Plan something</button><button class="chip" data-n="saw" data-id="${esc(x.p.id)}">Saw them today</button><button class="chip" data-n="snooze" data-id="${esc(x.p.id)}">Not now</button></div></div>`);
+  for(const x of due.slice(0,many?20:2))P.push(`<div class="nudge" style="--c:var(--pnk)">${avatar(x.p,36)}<p>It's been <b>${x.d} days</b> since you saw <b>${esc(x.p.title)}</b>.</p><div class="acts"><button class="chip pri" data-n="plan" data-id="${esc(x.p.id)}">Add a date</button><button class="chip" data-n="saw" data-id="${esc(x.p.id)}">Saw them today</button><button class="chip" data-n="snooze" data-id="${esc(x.p.id)}">Not now</button></div></div>`);
   if(P.length<2||many){const u=ps.find(p=>!seen(p));if(u)P.push(`<div class="nudge" style="--c:var(--blu)">${avatar(u,36)}<p>When did you last see <b>${esc(u.title)}</b>? Log it and the map will remind you to keep in touch.</p><div class="acts"><button class="chip pri" data-n="saw" data-id="${esc(u.id)}">Today</button><button class="chip" data-n="setlast" data-id="${esc(u.id)}">Pick a date</button><button class="chip" data-n="snooze" data-id="${esc(u.id)}">Not now</button></div></div>`)}
   const hs=by('hobbies').filter(h=>!(h.snooze&&h.snooze>t)).map(h=>{const l=hobLast(h);return{h,d:l?-dd(l):999}}).filter(x=>x.d>=14).sort((a,b)=>b.d-a.d);
   {const ws=wkDates(),pl=by('plan')[0];const last=ws.length?ws[ws.length-1]:null,d=last?-dd(last):null;if(pl&&(d===null||d>=5))Tr.push(`<div class="nudge" style="--c:#e8743b"><p>${d===null?'Ready to get going? Your':'Training has been quiet for <b>'+d+' days</b>. Your'} <b>${esc(pl.title)}</b> plan is ready when you are.</p><div class="acts"><button class="chip pri" data-startplan="${esc(pl.id)}">Start it now</button><a class="chip" href="#training" style="display:inline-grid;place-items:center;text-decoration:none">See training</a></div></div>`)}
@@ -1021,7 +1025,7 @@ function vPeople(){
     <div class="meter"><div class="ln"><span>Last seen</span><b>${d===null?'Not logged yet':ago(d)}</b></div>${heatBar(h)}<div class="ln"><span>Aim: every ${ev} days</span><span>${n90} catch-up${n90===1?'':'s'} in 90 days</span></div></div>
     <div class="ln"><span>Next plan</span><b>${nx?esc(nx.title)+', '+nice(nx.date):'None yet'}</b></div>
     ${p.bday?`<div class="ln"><span>Birthday</span><b>${pd(p.bday).getDate()} ${MON[pd(p.bday).getMonth()]}</b></div>`:''}
-    <div class="acts"><button class="chip pri" data-n="plan" data-id="${esc(p.id)}">Plan something</button><button class="chip" data-n="saw" data-id="${esc(p.id)}">Saw them today</button></div></div>`}).join('');
+    <div class="acts">${window.SB?`<button class="chip pri" data-hfor="${esc(p.id)}">Plan a hangout</button>`:''}<button class="chip ${window.SB?'':'pri'}" data-n="plan" data-id="${esc(p.id)}">Add a date</button><button class="chip" data-n="saw" data-id="${esc(p.id)}">I saw them today</button></div></div>`}).join('');
   const past=by('event').filter(e=>e.people?.length&&e.date<=T()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
   return `<div class="hd"><h2>People</h2><button class="chip pri" data-new="people">+ Add person</button></div><p class="sub">Tag people on calendar plans and this page keeps track. Anyone past their "aim" pops up as a reminder.</p>
   <div class="pg">${cards||'<p class="empty">Add the people who matter to you.</p>'}</div>
@@ -1324,8 +1328,18 @@ function vHang(){
   return `<div class="hd"><h2>Hangouts</h2><button class="chip pri" data-hnew>+ Plan a hangout</button></div>
   <p class="sub">Send friends a link. They tick the times and places that work, see who else is coming and can suggest their own. No sign-up for them.</p>
   ${hangErr?`<p class="empty">${hangErr}</p>`:''}
-  ${open.length?open.map(hCard).join(''):'<p class="empty">No plans in the works. Start one and send the link round.</p>'}
-  ${past.length?`<h3 class="sh3" style="margin-top:22px">Decided</h3>${past.map(hCard).join('')}`:''}`}
+  ${open.length?`<div class="hgx">${open.map(x=>hOpen.has(x.id)?hCard(x):hMini(x)).join('')}</div>`:'<p class="empty">No plans in the works. Start one and send the link round.</p>'}
+  ${past.length?`<h3 class="sh3" style="margin-top:22px">Decided</h3><div class="hgx">${past.slice(0,6).map(x=>hOpen.has(x.id)?hCard(x):hMini(x)).join('')}</div>`:''}`}
+const hOpen=new Set();
+/* the small card: what's leading, who's in, one tap for everything else */
+function hMini(x){const O=x.hangout_options||[],Rp=x.hangout_replies||[],ppl=(x.people||[]).map(get).filter(Boolean),fin=x.final||{},nw=Rp.filter(r=>!r.seen).length;
+  const lead=k=>{const L=O.filter(o=>o.kind===k);if(!L.length)return '';if(x.status!=='open'){const o=L.find(o=>o.id===fin[k]);return o?`<div class="hml"><span>${k==='when'?'When':'Where'}</span><b>${esc(hLab(o))}</b></div>`:''}
+    const sc=L.map(o=>({o,y:Rp.filter(r=>r.votes?.[o.id]==='yes').length})).sort((a,b)=>b.y-a.y)[0];return `<div class="hml"><span>${k==='when'?'When':'Where'}</span><b>${esc(hLab(sc.o))}</b><small>${sc.y?sc.y+' yes':L.length+' option'+(L.length>1?'s':'')}</small></div>`};
+  return `<section class="hcard hmini ${x.status!=='open'?'done':''}"><div class="hmh"><h3>${esc(x.title)}</h3>${nw?`<span class="hnew">${nw} new</span>`:''}</div>
+  ${ppl.length?`<div class="hppl">${ppl.slice(0,6).map(p=>avatar(p,24)).join('')}${ppl.length>6?`<small>+${ppl.length-6}</small>`:''}</div>`:''}
+  ${lead('when')}${lead('where')}
+  <p class="hmeta">${Rp.length?Rp.length+' repl'+(Rp.length===1?'y':'ies'):'No replies yet'}</p>
+  <div class="acts">${x.status==='open'?`<button class="chip pri" data-hshare="${esc(x.id)}">Share link</button>`:''}<button class="chip" data-hmore="${esc(x.id)}">${x.status==='open'?'Replies & pick':'Details'}</button></div><p class="msg" id="hm_${esc(x.id)}"></p></section>`}
 function hCard(x){const O=x.hangout_options||[],Rp=(x.hangout_replies||[]).slice().sort((a,b)=>(a.updated_at<b.updated_at?-1:1)),pk=hpick[x.id]||{},fin=x.final||{};
   const ppl=(x.people||[]).map(get).filter(Boolean);
   const grp=k=>{const L=O.filter(o=>o.kind===k).sort((a,b)=>k==='when'?((a.day||'')+(a.start_time||'')).localeCompare((b.day||'')+(b.start_time||'')):0);if(!L.length)return '';
@@ -1334,7 +1348,7 @@ function hCard(x){const O=x.hangout_options||[],Rp=(x.hangout_replies||[]).slice
       const chosen=x.status==='open'?pk[k]===o.id:fin[k]===o.id;
       return `<div class="hopt ${chosen?'on':''}"><div class="hol"><b>${esc(hLab(o))}</b>${o.added_by?`<small>suggested by ${esc(o.added_by)}</small>`:''}<div class="hbar"><i style="width:${y.length/best*100}%"></i></div><small>${y.length?'✓ '+esc(y.map(r=>r.name).join(', ')):'No yeses yet'}${m.length?' · maybe '+esc(m.map(r=>r.name).join(', ')):''}${n.length?' · can’t '+esc(n.map(r=>r.name).join(', ')):''}</small></div>${x.status==='open'?`<button class="chip ${chosen?'pri':''}" data-hpick="${esc(x.id)}" data-k="${k}" data-o="${esc(o.id)}">${chosen?'Picked':'Pick'}</button>`:chosen?'<span class="hfin">Chosen</span>':''}</div>`}).join('')}</div>`};
   const needs=['when','where'].filter(k=>O.some(o=>o.kind===k)),ready=needs.length&&needs.every(k=>pk[k]);
-  return `<section class="hcard ${x.status!=='open'?'done':''}"><div class="hd"><h2>${esc(x.title)}</h2>${x.status==='open'?`<button class="chip pri" data-hshare="${esc(x.id)}">Share link</button><button class="chip" data-hedit="${esc(x.id)}">Edit</button>`:`<button class="chip" data-hreopen="${esc(x.id)}">Reopen</button>`}<button class="chip" data-hdel="${esc(x.id)}">Delete</button></div>
+  return `<section class="hcard ${x.status!=='open'?'done':''}"><div class="hd"><h2>${esc(x.title)}</h2>${x.status==='open'?`<button class="chip pri" data-hshare="${esc(x.id)}">Share link</button><button class="chip" data-hedit="${esc(x.id)}">Edit</button>`:`<button class="chip" data-hreopen="${esc(x.id)}">Reopen</button>`}<button class="chip" data-hdel="${esc(x.id)}">Delete</button><button class="chip" data-hfold="${esc(x.id)}" aria-label="Make smaller">Less</button></div>
   ${x.note?`<p class="n">${esc(x.note)}</p>`:''}${ppl.length?`<div class="hppl">${ppl.map(p=>avatar(p,26)).join('')}<small>${esc(ppl.map(p=>p.title).join(', '))}</small></div>`:''}
   <p class="hmeta">${Rp.length?Rp.length+' repl'+(Rp.length===1?'y':'ies'):'No replies yet'}${x.status==='open'?' · pick a time and place, then lock it in':''}</p>
   ${grp('when')}${grp('where')}
@@ -1349,6 +1363,8 @@ async function hLock(x){const pk=hpick[x.id]||{},O=x.hangout_options||[],w=O.fin
   const {error}=await SB.from('hangouts').update({status:'final',final:pk}).eq('id',x.id);if(error){hMsg(x.id,'Could not save. Try again.');return}
   if(w?.day){const ev={id:uid(),sec:'event',title:x.title,date:w.day,people:x.people||[],look:true};if(w.start_time)ev.time=w.start_time.slice(0,5);const note=[p?.label,x.note].filter(Boolean).join(' · ');if(note)ev.note=note;put(ev)}
   delete hpick[x.id];await loadHangs()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hfor],[data-hmore],[data-hfold]');if(!b||!window.SB)return;
+  if(b.dataset.hfor)return hEdit(null,[b.dataset.hfor]);if(b.dataset.hmore){hOpen.add(b.dataset.hmore);render()}else{hOpen.delete(b.dataset.hfold);render()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-hnew],[data-hedit],[data-hshare],[data-hdel],[data-hpick],[data-hlock],[data-hreopen]');if(!b||!window.SB)return;
   const H=id=>hangs.find(x=>x.id===id);
   if('hnew' in b.dataset)return hEdit(null);
@@ -1358,7 +1374,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-hnew
   if(b.dataset.hlock)return hLock(H(b.dataset.hlock));
   if(b.dataset.hreopen){await SB.from('hangouts').update({status:'open',final:null}).eq('id',b.dataset.hreopen);return loadHangs()}
   if(b.dataset.hdel){if(!confirm('Delete this hangout and everyone’s replies? Friends’ links will stop working.'))return;await SB.from('hangouts').delete().eq('id',b.dataset.hdel);return loadHangs()}});
-function hEdit(x){document.querySelector('.hmod')?.remove();const O=x?.hangout_options||[],sel=new Set(x?.people||[]);
+function hEdit(x,pre){document.querySelector('.hmod')?.remove();const O=x?.hangout_options||[],sel=new Set(x?.people||pre||[]);
   const wrow=o=>`<div class="hrow" data-oid="${esc(o?.id||'')}"><input type="date" value="${esc(o?.day||'')}" aria-label="Day"><input type="time" value="${esc(o?.start_time?.slice(0,5)||'')}" aria-label="Time (optional)"><button type="button" class="ghost" data-hrm aria-label="Remove">✕</button></div>`;
   const prow=o=>`<div class="hrow" data-oid="${esc(o?.id||'')}"><input type="text" maxlength="120" value="${esc(o?.label||'')}" placeholder="e.g. The Eagle, my place, Grantchester meadows" aria-label="Place"><button type="button" class="ghost" data-hrm aria-label="Remove">✕</button></div>`;
   const W=O.filter(o=>o.kind==='when'),P=O.filter(o=>o.kind==='where');
