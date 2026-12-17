@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217132853'</script>
+<script>window.SITE=true;window.BUILD='20261217145932'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -661,6 +661,13 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 .fpl{background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgb(0 0 0/.2);max-width:62vw;overflow:hidden}
 .fp:hover .fpi,.fp:focus-visible .fpi{background:var(--acc);color:#fff;border-color:transparent}.fp.hl .fpi{background:var(--acc);color:#fff;border-color:transparent}.fp.cur .fpi{box-shadow:0 0 0 3px var(--acc),0 4px 14px rgb(0 0 0/.22)}.fp.fbk .fpl{background:var(--mut)}.fp.sv .fpi{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
 .fpe{margin:0;background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut)}
+.gico{display:inline-grid!important;place-items:center;width:40px;min-width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%!important}.gico span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.gico svg{display:block}
+.clpi.clp{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.clpi{display:block}.tmore{display:block;text-align:left;margin-top:2px;font-size:13px;color:var(--acc);text-decoration:none;font-weight:600;padding:0}.tmore.open{position:static;background:none;padding:0 0 0 6px}
+.ptg{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}@media(max-width:640px){.ptg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pt{padding:10px 4px 8px}.pt .ptn{display:none}}
+.pt{display:grid;justify-items:center;gap:3px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}.pt:hover{border-color:var(--h)}
+.pt .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--h);margin-bottom:4px}.pt b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden}.pt small{font-size:12px;color:var(--mut)}.pt .heat{width:80%;height:6px;margin-top:2px}.pt.due{border-color:color-mix(in srgb,var(--h) 70%,var(--line))}.pt .ptn{color:var(--ink);font-size:11px}
+.pt.clh0{display:none}.pall{display:block!important}
 #fab.open::before{content:"";position:fixed;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}#fab.open .fabb{background:var(--acc)}.sjs.grass{border-bottom-color:color-mix(in srgb,var(--grn) 60%,#2f5a2a)}
 @container hs (max-width:330px){.hs .hsl{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:12px 10px}.hs .hslt{justify-items:center;width:100%}.hs .hslt .htag{justify-self:center}.hs .hslt .bar{width:100%}}#fab.open .fabb i:nth-child(2){opacity:.4}
 @keyframes fpin{from{opacity:0;transform:translate(calc(var(--x,0px) + 20px),16px) scale(.6)}to{opacity:1;transform:translateX(var(--x,0)) scale(1)}}
@@ -704,9 +711,9 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .ov.arrmode{background:transparent;pointer-events:none;place-items:stretch end;padding:12px}.ov.arrmode .dlg{pointer-events:auto;width:min(500px,100%);max-height:none;height:100%;box-shadow:0 12px 40px rgb(0 0 0/.3);transition:opacity .2s}
 .ov.arrmode.fade .dlg{opacity:.28}.ov.arrmode.fade .dlg:hover,.ov.arrmode.fade .dlg:focus-within{opacity:1}
 .ov.arrmode.peek .dlg{display:none}
-.arrtop{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}.arrtop .chip{min-height:34px}
+.arrtop{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px;position:sticky;top:-20px;z-index:6;background:var(--bg);padding:8px 0;box-shadow:0 8px 10px -8px rgb(0 0 0/.35)}.arrtop .chip{min-height:34px}
 #arrpill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 28px rgb(0 0 0/.25);white-space:nowrap}
-@media(max-width:700px){.ov.arrmode{place-items:end stretch;padding:0 0 calc(62px + env(safe-area-inset-bottom,0px))}.ov.arrmode .dlg{width:100%;height:auto;max-height:84vh;max-height:84dvh;border-radius:16px 16px 0 0}#arrpill{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(max-width:700px){.ov.arrmode{place-items:end stretch;padding:0 0 calc(62px + env(safe-area-inset-bottom,0px))}.ov.arrmode .dlg{width:100%;height:auto;max-height:66vh;max-height:66dvh;border-radius:16px 16px 0 0}#arrpill{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .ahelp{color:var(--mut);font-size:14px;margin:10px 0 8px}
 .abrd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);min-height:84px;align-content:start}
 .abrd.p{grid-template-columns:repeat(2,minmax(0,1fr))}.abrd{align-items:start}
@@ -914,6 +921,7 @@ body.cmp .clist:not(.open)>:nth-child(n+5){display:none!important}body.cmp .clh{
 .hs.s .wmu .mar{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.hs.s .wmu .ma b,.hs.s .wmu .ma small{display:none}.hs.s .wmu .ma img,.hs.s .wmu .ma>i{width:100%;height:auto;aspect-ratio:1}
 /* calendar weather sits bottom right */
 .day .wxt{top:auto;bottom:3px;right:4px}.day:has(.wxt){padding-bottom:18px}
+@media(max-width:640px){.day .wxt{top:2px;right:1px;bottom:auto;font-size:0}.day .wxt .wxi{width:15px;height:15px;margin:0}.day:has(.wxt){padding-bottom:4px}}
 </style>
 <style>
 /* garage */
@@ -1156,7 +1164,10 @@ function vCal(){
 }
 
 function vPeople(){
-  const cards=people().map(p=>{const s=seen(p),d=s?-dd(s):null,ev=+p.every||21,nx=nextWith(p),due=d!==null&&d>=ev&&!nx;
+  const full=W().ppl?.mode==='cards',pl=people(),PMAX=12,showAll=clOpen.has('people-all');
+  const tiles=pl.map((p,i)=>{const s=seen(p),d=s?-dd(s):null,ev=+p.every||21,nx=nextWith(p),due=d!==null&&d>=ev&&!nx,h=pplHeat(p);
+    return `<button type="button" class="pt ${due?'due':''} ${!showAll&&i>=PMAX?'clh0':''}" data-pe="${esc(p.id)}" style="--h:${hc(h)}">${avatar(p,44)}<b class="fit">${esc(p.title)}</b><small>${d===null?'Not logged':d===0?'Seen today':'Seen '+ago(d)}</small>${heatBar(h)}${nx?`<small class="ptn">${esc(nx.title)}, ${nice(nx.date)}</small>`:''}</button>`}).join('');
+  const cards=pl.map(p=>{const s=seen(p),d=s?-dd(s):null,ev=+p.every||21,nx=nextWith(p),due=d!==null&&d>=ev&&!nx;
     const h=pplHeat(p);
     const n90=pplDates(p).filter(x=>x>=add(T(),-90)).length;
     return `<div class="pc ${due?'due':''}"><div class="ph">${avatar(p,48)}<div style="flex:1"><h3 data-pe="${esc(p.id)}">${esc(p.title)}</h3>${p.note?`<div class="n">${esc(p.note)}</div>`:''}</div>${heatTag(h)}</div>
@@ -1165,8 +1176,8 @@ function vPeople(){
     ${p.bday?`<div class="ln"><span>Birthday</span><b>${pd(p.bday).getDate()} ${MON[pd(p.bday).getMonth()]}</b></div>`:''}
     <select class="chip pact" data-pact="${esc(p.id)}" aria-label="Plan or log something with ${esc(p.title)}"><option value="">Plan or log…</option>${window.SB?'<option value="hang">Plan a hangout</option>':''}<option value="date">Add a date</option><option value="saw">I saw them today</option><option value="sawon">I saw them on another day…</option></select></div>`}).join('');
   const past=by('event').filter(e=>e.people?.length&&e.date<=T()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
-  return `<div class="hd"><h2>People</h2><button class="chip pri" data-new="people">+ Add person</button></div><p class="sub">Tag people on calendar plans and this page keeps track. Anyone past their "aim" pops up as a reminder.</p>
-  <div class="pg">${cards||'<p class="empty">Add the people who matter to you.</p>'}</div>
+  return `<div class="hd"><h2>People</h2><button type="button" class="chip ico" data-pplmode aria-label="${full?'Show as a compact grid':'Show full cards'}" title="${full?'Compact grid':'Full cards'}">${full?IC.grid:IC.list}</button><button class="chip pri" data-new="people">+ Add person</button></div><p class="sub">Tag people on calendar plans and this page keeps track. Anyone past their "aim" pops up as a reminder.</p>
+  ${!pl.length?'<p class="empty">Add the people who matter to you.</p>':full?`<div class="pg">${cards}</div>`:`<div class="pg ptg">${tiles}</div>${pl.length>PMAX?`<button type="button" class="lnk cmore pall" data-clmore="people-all">${showAll?'Show fewer':`Show all ${pl.length}`}</button>`:''}`}
   ${window.SB?`<section class="hgw">${vHang()}</section>`:''}
   <section class="hist"><div class="hd"><h2>Recent catch-ups</h2></div>${past.length?past.map(e=>`<div class="ag" style="--c:var(--pnk)"><span class="tm">${-dd(e.date)===0?'Today':pd(e.date).getDate()+' '+MON[pd(e.date).getMonth()]}</span><div class="tt" data-ev="${esc(e.id)}">${esc(e.title)}</div>${pav(e)}</div>`).join(''):'<p class="empty">Nothing logged yet. "Saw them today" or a past calendar plan with them shows up here.</p>'}</section>`;
 }
@@ -1517,6 +1528,7 @@ async function hLock(x){const pk=hpick[x.id]||{},O=x.hangout_options||[],w=O.fin
   if(w?.day){const ev={id:uid(),sec:'event',title:x.title,date:w.day,people:x.people||[],look:true};if(w.start_time)ev.time=w.start_time.slice(0,5);if(p?.label)ev.loc=p.label;if(x.note)ev.note=x.note;put(ev)}
   delete hpick[x.id];await loadHangs()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-hotmode]')){const w=W();saveW({hot:{...(w.hot||{}),mode:w.hot?.mode==='cards'?'list':'cards'}})}
+  if(e.target.closest('[data-pplmode]')){const w=W();saveW({ppl:{...(w.ppl||{}),mode:w.ppl?.mode==='cards'?'grid':'cards'}})}
   if(e.target.closest('[data-flmode]')){const w=W();saveW({films:{...(w.films||{}),mode:w.films?.mode==='slides'?'grid':'slides'}})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hfor],[data-hmore],[data-hfold]');if(!b||!window.SB)return;
   if(b.dataset.hfor)return hEdit(null,[b.dataset.hfor]);if(b.dataset.hmore){hOpen.add(b.dataset.hmore);render()}else{hOpen.delete(b.dataset.hfold);render()}});
@@ -2121,12 +2133,18 @@ function wigBar(){if($('wigbar'))return;const b=document.createElement('div');b.
    if(want&&lockY===null){lockY=scrollY;b.style.position='fixed';b.style.top=-lockY+'px';b.style.left='0';b.style.right='0';b.style.width='100%';document.documentElement.style.overflow='hidden'}
    else if(!want&&lockY!==null){const y=lockY;lockY=null;b.style.position=b.style.top=b.style.left=b.style.right=b.style.width='';document.documentElement.style.overflow='';scrollTo(0,y)}};
  new MutationObserver(sync).observe(ov,{attributes:true,attributeFilter:['class']})}
+const SVI=(d,fill)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" ${fill?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+const FI0={arr:SVI('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>'),
+  look:SVI('<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'),
+  prefs:SVI('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
+/* the Customise / Arrange / Settings buttons up top wear the same icons as the floating menu */
+{const ic={gear:FI0.look,arrbtn:FI0.arr,prefs:FI0.prefs};for(const[id,svg]of Object.entries(ic)){const b=$(id);if(!b)continue;const l=b.textContent.trim();b.classList.add('gico');b.innerHTML=svg+`<span>${l}</span>`;b.setAttribute('aria-label',l);b.title=l}}
 /* floating dots: a Sims-style pie of round buttons. It does the usual things, and also jumps to any tab and to any box on that tab. */
 {const f=document.createElement('div');f.id='fab';f.hidden=true;
  f.innerHTML=`<div class="fabm" id="fabm" hidden role="menu" aria-label="Menu"></div><button type="button" class="fabb" aria-label="Menu" aria-expanded="false" aria-controls="fabm"><i></i><i></i><i></i></button>`;document.body.append(f);
  const m=f.querySelector('#fabm'),b=f.querySelector('.fabb');let lvl='root',open=false;
- const SV=(d,fill)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" ${fill?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
- const FI={go:SV('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'),add:SV('<path d="M12 5v14M5 12h14"/>'),saw:SV('<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),arr:SV('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>'),
+ const SV=SVI;const _unused=(d,fill)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" ${fill?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+ const FI={...FI0,go:SV('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'),add:SV('<path d="M12 5v14M5 12h14"/>'),saw:SV('<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),arr:SV('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>'),
    look:SV('<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'),prefs:SV('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
    top:SV('<path d="M12 19V5M5 12l7-7 7 7"/>'),back:SV('<path d="M15 5l-7 7 7 7"/>'),box:SV('<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/>'),sub:SV('<path d="M5 12h14M13 6l6 6-6 6"/>')};
  const secs=()=>{const out=[];const g=document.querySelector('#view .hgrid'),list=g?[...g.children]:[...document.querySelectorAll('#view section')].filter(x=>!x.parentElement.closest('#view section'));for(const it of list){if(it.hidden||getComputedStyle(it).display==='none')continue;const h2=it.querySelector('h2')?.cloneNode(true);h2?.querySelectorAll('button,.chip,.htag,select,label').forEach(x=>x.remove());const t=(h2?.textContent||HSEC[it.dataset.hs]?.[0]||'').replace(/\+ ?Add|Edit/g,'').trim();if(t)out.push([t,it])}
@@ -2147,7 +2165,7 @@ function wigBar(){if($('wigbar'))return;const b=document.createElement('div');b.
    for(const c of wh.children){const b=c.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(b.top+b.height/2-mid)/half));
      c.style.setProperty('--x',Math.round(-(1-d*d)*(wheel?44:Math.min(40,wh.children.length*5)))+'px');c.style.setProperty('--o',wheel?(1-Math.pow(Math.abs(d),3)*.85).toFixed(2):1);c.style.setProperty('--s',wheel?(1-Math.abs(d)*.12).toFixed(3):1)}};
  const tog=o=>{open=o;if(o){lvl='root';draw()}m.hidden=!o;if(o){const w=m.querySelector('.fpw');if(w)spin(w)}f.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
- new IntersectionObserver(([en])=>{f.hidden=en.isIntersecting&&!open;}).observe(document.querySelector('header.cover'));
+ new IntersectionObserver(([en])=>{f.hidden=en.isIntersecting&&!open;}).observe(document.querySelector('.lvlrow')||document.querySelector('header.cover'));
  b.onclick=()=>tog(!open);document.addEventListener('click',e=>{if(open&&!e.target.closest('#fab'))tog(false)});
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape')tog(false)});
  const after=(to,fn)=>{let n=0;const t=setInterval(()=>{if(++n>30||view===to){clearInterval(t);requestAnimationFrame(fn)}},50)};
@@ -2729,6 +2747,12 @@ const FIT='.fit,.ev,.sawp b,.skn,.hd h2,.wbt .n,.bsd>b,.bsd .n,.fk b,.mnow b,.mn
 function fitText(root){if(!root)return;for(const el of root.querySelectorAll(FIT)){el.style.fontSize='';el.style.whiteSpace='';el.style.overflowWrap='';const w=el.clientWidth;if(!w||el.scrollWidth<=w+1)continue;
   const cs=getComputedStyle(el);if(cs.whiteSpace!=='nowrap')continue;const one=!/\s/.test(el.textContent.trim()),base=parseFloat(cs.fontSize),min=one?9:Math.max(10,Math.min(12,base*.7)),f=Math.max(min,Math.floor(base*w/el.scrollWidth*10)/10);el.style.fontSize=f+'px';
   if(!one&&el.scrollWidth>el.clientWidth+1){el.style.whiteSpace='normal';el.style.overflowWrap='anywhere'}}}
+const clampOpen=new Set();
+function clampText(root){if(!root)return;for(const el of root.querySelectorAll('.titem .tt,.li .tt,.li>.n,.titem .n,.wp .n,.pc .n')){if(el.querySelector(':scope>.tmore'))continue;const k=el.textContent.trim().slice(0,60);
+  const w=document.createElement('span');w.className='clpi';w.append(...el.childNodes);el.append(w);
+  if(clampOpen.has(k)){el.insertAdjacentHTML('beforeend','<button type="button" class="lnk tmore open">Show less</button>');continue}
+  w.classList.add('clp');if(w.scrollHeight>w.clientHeight+2)el.insertAdjacentHTML('beforeend','<button type="button" class="lnk tmore">Read more</button>');else w.classList.remove('clp')}}
+document.addEventListener('click',e=>{const b=e.target.closest('.tmore');if(!b)return;e.stopPropagation();e.preventDefault();const el=b.parentElement,w=el.querySelector(':scope>.clpi'),k=el.textContent.replace(b.textContent,'').trim().slice(0,60);b.remove();if(w)el.append(...w.childNodes),w.remove();clampOpen.has(k)?clampOpen.delete(k):clampOpen.add(k);clampText(el.parentElement)},true);
 let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{fitText($('view'));fitText($('nudges'))},150)});
 function render0(){
   applySkin();
@@ -2738,7 +2762,7 @@ $('weeks').style.display=$('wkhd').style.display=view==='home'?'':'none';
   if(mode==='wait')return;
   $('nudges').innerHTML=view==='home'?'':nudges();
   $('view').innerHTML=subTabs()+(view==='calendar'?vCal():view==='people'?vPeople():view==='hangouts'?vHang():view==='hobbies'?vHob():view==='training'?stravaSection()+vTrain():view==='cooking'?vCook():view==='garage'?vGarage():view==='phd'?vPhd():view==='skills'?vSkills():view==='ach'?vAch():view==='weeks'?vWeeks():view==='lists'?vLists():vHome());
-  if(view!=='home'){clAuto($('view'));arrangeView();fitText($('view'));fitText($('nudges'))}if(view==='home'){applyTitles();fitText($('view'));packHome();$('weeks').innerHTML=weeks();$('wkttl').textContent=`Next ${homeCfg().wkn} weeks`;const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
+  if(view!=='home'){clAuto($('view'));clampText($('view'));arrangeView();fitText($('view'));fitText($('nudges'))}if(view==='home'){applyTitles();clampText($('view'));fitText($('view'));packHome();$('weeks').innerHTML=weeks();$('wkttl').textContent=`Next ${homeCfg().wkn} weeks`;const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
   setTimeout(checkAch,0);
   countVisit();
   {const wk=homeCfg().weeks&&view==='home';$('weeks').style.display=$('wkhd').style.display=wk?'':'none'}
