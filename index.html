@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217010333'</script>
+<script>window.SITE=true;window.BUILD='20261217010616'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -232,7 +232,7 @@ main{padding:20px max(5vw,16px) 56px}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
 .more{font-size:12px;color:var(--mut);padding-left:4px}
 @media(max-width:640px){.day{min-height:56px}.day .ev,.day .more{display:none}.dots{display:flex}}
-.agenda{margin-top:20px}
+.agenda{margin-top:20px}.hgw{margin-top:28px}
 .ag{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .ag .tm{font:700 20px var(--fh);white-space:nowrap;min-width:54px;color:var(--c)}
 .ag .tt{font-weight:600;cursor:pointer}
@@ -1025,6 +1025,7 @@ function vPeople(){
   const past=by('event').filter(e=>e.people?.length&&e.date<=T()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
   return `<div class="hd"><h2>People</h2><button class="chip pri" data-new="people">+ Add person</button></div><p class="sub">Tag people on calendar plans and this page keeps track. Anyone past their "aim" pops up as a reminder.</p>
   <div class="pg">${cards||'<p class="empty">Add the people who matter to you.</p>'}</div>
+  ${window.SB?`<section class="hgw">${vHang()}</section>`:''}
   <section class="hist"><div class="hd"><h2>Recent catch-ups</h2></div>${past.length?past.map(e=>`<div class="ag" style="--c:var(--pnk)"><span class="tm">${-dd(e.date)===0?'Today':pd(e.date).getDate()+' '+MON[pd(e.date).getMonth()]}</span><div class="tt" data-ev="${esc(e.id)}">${esc(e.title)}</div>${pav(e)}</div>`).join(''):'<p class="empty">Nothing logged yet. "Saw them today" or a past calendar plan with them shows up here.</p>'}</section>`;
 }
 
@@ -1309,7 +1310,7 @@ const hLab=o=>o.kind==='when'?hWhen(o)+(o.day&&o.label?' · '+o.label:''):o.labe
 async function loadHangs(){if(!window.SB)return;
   const {data,error}=await SB.from('hangouts').select('*,hangout_options(*),hangout_replies(id,name,votes,comment,updated_at,seen)').order('created_at',{ascending:false});
   if(error){hangErr='Could not load hangouts right now.';return}
-  hangs=data||[];hangErr='';if(view==='hangouts'||view==='home')render();
+  hangs=data||[];hangErr='';if(view==='people'||view==='home')render();
   if(!hangSub){hangSub=true;let t=0;const again=()=>{clearTimeout(t);t=setTimeout(loadHangs,400)};
     SB.channel('hangouts').on('postgres_changes',{event:'*',schema:'public',table:'hangout_replies'},again).on('postgres_changes',{event:'*',schema:'public',table:'hangout_options'},again).subscribe()}}
 addEventListener('site-ready',loadHangs);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hangSub)loadHangs()});addEventListener('online',()=>{if(hangSub)loadHangs()});
@@ -1707,7 +1708,7 @@ document.addEventListener('click',e=>{let b;
 const NAV=[
  ['home','Home',['home'],'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'],
  ['calendar','Calendar',['calendar'],'<path d="M4 5h16v16H4zM4 10h16M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2"/>'],
- ['people','People',window.SITE?['people','hangouts']:['people'],'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5z"/><circle cx="17" cy="9" r="2.6"/><path d="M17 13.4c3 0 5 2 5 5.6h-4.5c0-2.4-.6-4.2-2-5.5z"/>'],
+ ['people','Social',['people'],'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5z"/><circle cx="17" cy="9" r="2.6"/><path d="M17 13.4c3 0 5 2 5 5.6h-4.5c0-2.4-.6-4.2-2-5.5z"/>'],
  ['act','Activities',['hobbies','training','cooking','garage'],'<path d="M13 2 5 13h5l-1 9 8-11h-5l1-9z"/>'],
  ['phd','PhD',['phd'],'<path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5zM5.5 12.3V16c1.8 2 4 3 6.5 3s4.7-1 6.5-3v-3.7L12 15.5z"/>'],
  ['me','Progress',['skills','ach','weeks','lists'],'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>']];
@@ -1994,8 +1995,8 @@ function packHome(){const g=document.querySelector('#view .hgrid');packRO?.disco
   for(const it of g.children)for(const c of it.children)packRO.observe(c);packRO.observe(g)}
 /* every tab can be arranged: its sections are worked out from the page itself */
 let vB=[];
-const VLBL={cal:'Month calendar',agenda:'Agenda',pg:'People',hist:'Recent catch-ups',strv:'Runs & rides',two:'Training progress',plg:'Plans',lg:'Log',rg:'Recipe book',lc:'Meals cooked',bkg:'Bikes',jbox:'PhD journey',sboard:'Workstreams',skwrap:'Skills',achg:'Achievements',wkl:'Look-backs'};
-const VNAME={home:'Home',calendar:'Calendar',people:'People',hangouts:'Hangouts',hobbies:'Hobbies',training:'Training',cooking:'Cooking',garage:'Garage',phd:'PhD',skills:'Skills',ach:'Achievements',weeks:'Look-back',lists:'Lists'};
+const VLBL={hgw:'Hangouts',cal:'Month calendar',agenda:'Agenda',pg:'People',hist:'Recent catch-ups',strv:'Runs & rides',two:'Training progress',plg:'Plans',lg:'Log',rg:'Recipe book',lc:'Meals cooked',bkg:'Bikes',jbox:'PhD journey',sboard:'Workstreams',skwrap:'Skills',achg:'Achievements',wkl:'Look-backs'};
+const VNAME={home:'Home',calendar:'Calendar',people:'Social',hangouts:'Social',hobbies:'Hobbies',training:'Training',cooking:'Cooking',garage:'Garage',phd:'PhD',skills:'Skills',ach:'Achievements',weeks:'Look-back',lists:'Lists'};
 function headText(el){const h=el.matches('h2,h3')?el:el.querySelector('h2,h3');if(!h)return'';const c=h.cloneNode(true);c.querySelectorAll('button,a.chip,.chip,.htag,.heat,[class*=tag],small').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()}
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
 const vlayKey=()=>LAY()==='phone'?'vlayP':'vlay';
@@ -2457,7 +2458,7 @@ $('cap').addEventListener('submit',e=>{e.preventDefault();const v=$('capText').v
 
 /* routing */
 const VIEWS=['home','calendar','people','hangouts','hobbies','training','cooking','garage','phd','skills','ach','weeks','lists'];
-function route(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';render();if(cur?.arr)requestAnimationFrame(()=>{if(cur?.arr){packHome();drawArrange()}});if(view!=='home')window.scrollTo({top:0})}
+function route(){let h=location.hash.slice(1);if(h==='hangouts'){history.replaceState(null,'','#people');h='people';setTimeout(()=>document.querySelector('.hgw')?.scrollIntoView({behavior:'smooth',block:'start'}),150)}view=VIEWS.includes(h)?h:'home';render();if(cur?.arr)requestAnimationFrame(()=>{if(cur?.arr){packHome();drawArrange()}});if(view!=='home')window.scrollTo({top:0})}
 addEventListener('hashchange',route);
 
 /* start */
