@@ -60,7 +60,7 @@
     uid = session.user.id;
     document.querySelector('.tlm-login')?.remove();
     readyFn();
-    setTimeout(() => dispatchEvent(new Event('site-ready')), 0);
+    setTimeout(() => { window.siteReady = true; dispatchEvent(new Event('site-ready')); }, 0);
   }
   sb.auth.onAuthStateChange((ev, s) => { if (s) signedIn(s); else if (ev === 'SIGNED_OUT') location.reload(); });
   sb.auth.getSession().then(({ data }) => {

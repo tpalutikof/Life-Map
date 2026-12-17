@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217190827'</script>
+<script>window.SITE=true;window.BUILD='20261217191225'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -1485,7 +1485,9 @@ async function loadHangs(){if(!window.SB)return;
   loadHangs.sure=false;hangs=data||[];hangErr='';if(view==='people'||view==='home')render();
   if(!hangSub){hangSub=true;let t=0;const again=()=>{clearTimeout(t);t=setTimeout(loadHangs,400)};
     SB.channel('hangouts').on('postgres_changes',{event:'*',schema:'public',table:'hangout_replies'},again).on('postgres_changes',{event:'*',schema:'public',table:'hangout_options'},again).subscribe()}}
-addEventListener('site-ready',loadHangs);addEventListener('hashchange',()=>{if(hangSub&&/^#(people|hangouts)/.test(location.hash))loadHangs()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hangSub)loadHangs()});addEventListener('online',()=>{if(hangSub)loadHangs()});
+/* the sign-in can finish before this part of the page has loaded (common when the app opens from the Home Screen), so catch up if it already happened */
+const onReady=fn=>{if(window.siteReady)setTimeout(fn,0);addEventListener('site-ready',fn)};
+onReady(loadHangs);addEventListener('hashchange',()=>{if(window.siteReady&&/^#(people|hangouts|home)/.test(location.hash))loadHangs()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.siteReady)loadHangs()});addEventListener('online',()=>{if(window.siteReady)loadHangs()});
 function hangNudges(){return hangs.filter(x=>x.status==='open').map(x=>{const n=(x.hangout_replies||[]).filter(r=>!r.seen);if(!n.length)return '';
   return {k:`hang:${x.id}:${n.length}`,h:`<div class="nudge" style="--c:#d9a441"><p><b>${esc(n.map(r=>r.name).slice(0,3).join(', '))}${n.length>3?' and '+(n.length-3)+' more':''}</b> replied to <b>${esc(x.title)}</b>.</p><div class="acts"><a class="chip pri" href="#hangouts" style="display:inline-grid;place-items:center">See replies</a></div></div>`}}).filter(Boolean)}
 function vHang(){
@@ -1627,7 +1629,7 @@ async function loadExt(force){if(!window.mapPhone||!window.SB)return;if(!force&&
     if(!extFeeds.length){extEv=[]}else{const r=await mapPhone.ext();extEv=r.events||[];extErr=Object.fromEntries((r.feeds||[]).filter(x=>!x.ok).map(x=>[x.id,x.err]))}
     extAt=Date.now();try{localStorage.setItem('tlm-ext',JSON.stringify({ev:extEv,feeds:extFeeds.map(({url,...x})=>x),at:extAt}))}catch(e){}
     if(['home','calendar'].includes(view))render();drawFeeds()}catch(e){}}
-addEventListener('site-ready',()=>loadExt(true));
+onReady(()=>loadExt(true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadExt()});
 const FCOL=['#6db3ec','#b58fd8','#6cc27b','#e6ae4a','#f07aa8'];
 function feedsHtml(){return `<details class="grp"><summary>Your calendars on the map</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Show events from your iPhone (iCloud), Outlook or Google calendars on the map. Read-only: change them in your calendar app. Plans that are in both only show once.</p>
