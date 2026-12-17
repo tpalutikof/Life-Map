@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217201614'</script>
+<script>window.SITE=true;window.BUILD='20261217202314'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -667,7 +667,7 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 .ptg{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}@media(max-width:640px){.ptg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pt{padding:10px 4px 8px}.pt .ptn{display:none}}
 .pt{display:grid;justify-items:center;gap:3px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}.pt:hover{border-color:var(--h)}
 .pt .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--h);margin-bottom:4px}.pt b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden}.pt small{font-size:12px;color:var(--mut)}.pt .heat{width:80%;height:6px;margin-top:2px}.pt.due{border-color:color-mix(in srgb,var(--h) 70%,var(--line))}.pt .ptn{color:var(--ink);font-size:11px}
-.pt.clh0{display:none}.trsw{justify-content:center;margin:0 0 14px}.vtt button{width:auto;padding:0 22px;height:38px;font:600 15px var(--fb,inherit);color:var(--ink)}.vtt{min-width:220px}.vtt button{flex:1}
+.pt.clh0{display:none}.hrp{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.hrp .lnk{flex:none;font-size:13px}.trsw{justify-content:center;margin:0 0 14px}.vtt button{width:auto;padding:0 22px;height:38px;font:600 15px var(--fb,inherit);color:var(--ink)}.vtt{min-width:220px}.vtt button{flex:1}
 .nwrap{position:relative}.nwrap>.nudge{padding-right:46px}.nclose{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}.nclose svg{display:block}.nclose:hover{color:var(--ink)}
 .plg.plgs{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.plt{display:grid;gap:6px;padding:10px 12px!important;align-content:start}.plt b{font:700 16px/1.2 var(--fh);white-space:nowrap;overflow:hidden;cursor:pointer}.plt small{color:var(--mut);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.plt .acts{display:flex;gap:6px;margin:0}
 @media(max-width:640px){.plg.plgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1554,7 +1554,7 @@ function hCard(x){const O=x.hangout_options||[],Rp=(x.hangout_replies||[]).slice
   ${x.note?`<p class="n">${esc(x.note)}</p>`:''}${ppl.length?`<div class="hppl">${ppl.map(p=>avatar(p,26)).join('')}<small>${esc(ppl.map(p=>p.title).join(', '))}</small></div>`:''}
   <p class="hmeta">${Rp.length?Rp.length+' repl'+(Rp.length===1?'y':'ies'):'No replies yet'}${x.status==='open'?' · pick a time and place, then lock it in':''}</p>
   ${grp('when')}${grp('where')}
-  ${Rp.some(r=>r.comment)?`<div class="hcom">${Rp.filter(r=>r.comment).map(r=>`<p><b>${esc(r.name)}</b> ${esc(r.comment)}</p>`).join('')}</div>`:''}
+  ${Rp.length?`<div class="hcom">${Rp.map(r=>{const y=O.filter(o=>r.votes?.[o.id]==='yes').length,any=O.some(o=>r.votes?.[o.id]);return `<p class="hrp"><span><b>${esc(r.name)}</b> ${any?`${y} yes`:'<i>no ticks yet</i>'}${r.comment?` · ${esc(r.comment)}`:''}</span>${x.status==='open'&&any?`<button type="button" class="lnk" data-hclr="${esc(r.id)}" data-h="${esc(x.id)}" title="Clear their ticks so they can answer again from the same link">Clear ticks</button>`:''}</p>`}).join('')}</div>`:''}
   ${x.status==='open'&&ready?`<button class="btn hlock" data-hlock="${esc(x.id)}">Lock it in and add to calendar</button>`:''}
   <p class="msg" id="hm_${esc(x.id)}"></p></section>`}
 function hMsg(id,t){const e=$('hm_'+id);if(e)e.textContent=t}
@@ -1572,6 +1572,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-hotmode]')){con
   if(e.target.closest('[data-hobmode]')){const w=W();saveW({hob:{...(w.hob||{}),mode:w.hob?.mode==='big'?'small':'big'}})}
   if(e.target.closest('[data-pplmode]')){const w=W();saveW({ppl:{...(w.ppl||{}),mode:w.ppl?.mode==='cards'?'grid':'cards'}})}
   if(e.target.closest('[data-flmode]')){const w=W();saveW({films:{...(w.films||{}),mode:w.films?.mode==='slides'?'grid':'slides'}})}});
+/* clear one person's ticks (their comment stays) so they can answer again from the same link */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-hclr]');if(!b||!window.SB)return;const r=hangs.flatMap(x=>x.hangout_replies||[]).find(r=>r.id===b.dataset.hclr);if(!r||!confirm(`Clear ${r.name}'s ticks? Their comment stays, and they can answer again from the same link.`))return;
+  const {error}=await SB.from('hangout_replies').update({votes:{}}).eq('id',r.id);if(error){hMsg(b.dataset.h,'Could not clear that. Try again.');return}await loadHangs();setTimeout(()=>hMsg(b.dataset.h,`Cleared. Send ${r.name} the link again and ask them to re-tick.`),50)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hfor],[data-hmore],[data-hfold]');if(!b||!window.SB)return;
   if(b.dataset.hfor)return hEdit(null,[b.dataset.hfor]);if(b.dataset.hmore){hOpen.add(b.dataset.hmore);render()}else{hOpen.delete(b.dataset.hfold);render()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-hnew],[data-hedit],[data-hshare],[data-hdel],[data-hpick],[data-hlock],[data-hreopen]');if(!b||!window.SB)return;
