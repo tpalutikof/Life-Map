@@ -124,7 +124,7 @@ export function buildIcs(items: Item[], nowStamp = stamp(new Date()), already: {
   const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tommy map//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "X-WR-CALNAME:Tommy's map", "X-WR-TIMEZONE:Europe/London", "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"];
   const from = addDays(londonNow().date, -60), st = items.find((x) => x.id === "settings");
-  for (const e of items.filter((x) => x.sec === "event" && x.date && x.date >= from && !x.nophone && !isHoliday(x.title) && !already.some((a) => a.date === x.date && sameThing(a.title, x.title || "")))) {
+  for (const e of items.filter((x) => x.sec === "event" && x.date && x.date >= from && !isLog(x) && !x.nophone && !isHoliday(x.title) && !already.some((a) => a.date === x.date && sameThing(a.title, x.title || "")))) {
     const who = (e.people || []).map((id) => names.get(id)).filter(Boolean).join(", ");
     const desc = [who && `With ${who}`, e.note].filter(Boolean).join("\n");
     L.push("BEGIN:VEVENT", `UID:${e.id}@tommy-map`, `DTSTAMP:${nowStamp}`, `SUMMARY:${esc(e.title || "Plan")}`);
@@ -199,6 +199,9 @@ function durMs(s?: string) {
 const DOW: Record<string, number> = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
 const dUTC = (day: string) => { const [y, m, d] = day.split("-").map(Number); return Date.UTC(y, m - 1, d); };
 const dStr = (t: number) => new Date(t).toISOString().slice(0, 10);
+// A hobby session logged with "Did it" is a record, not a plan, so it stays off the phone calendar.
+// deno-lint-ignore no-explicit-any
+const isLog = (e: any) => !!e.hobby && (e.log || (!e.time && !e.people?.length && !e.note && !e.loc && !e.end && !e.rep));
 // Local start days of a repeating event, from its first day, inside [from, to].
 export function expandDays(start: string, rrule: string, from: string, to: string) {
   const r: Record<string, string> = {};

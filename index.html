@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217191225'</script>
+<script>window.SITE=true;window.BUILD='20261217192004'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -667,7 +667,10 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 .ptg{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}@media(max-width:640px){.ptg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pt{padding:10px 4px 8px}.pt .ptn{display:none}}
 .pt{display:grid;justify-items:center;gap:3px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}.pt:hover{border-color:var(--h)}
 .pt .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--h);margin-bottom:4px}.pt b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden}.pt small{font-size:12px;color:var(--mut)}.pt .heat{width:80%;height:6px;margin-top:2px}.pt.due{border-color:color-mix(in srgb,var(--h) 70%,var(--line))}.pt .ptn{color:var(--ink);font-size:11px}
-.pt.clh0{display:none}.pall{display:block!important}
+.pt.clh0{display:none}
+.hg.hgs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.hct{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:8px 10px;display:grid;gap:6px;min-width:0}
+.hct .ln{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}.hct b{font-size:14px;white-space:nowrap;overflow:hidden;cursor:pointer;min-width:0}.hctn{font-weight:700;font-size:15px;flex:none}.hctn small{font-weight:400;color:var(--mut);font-size:11px}.hct small{color:var(--mut);font-size:12px}.hct .heat{height:5px}
+@media(max-width:640px){.hg.hgs{grid-template-columns:repeat(2,minmax(0,1fr))}}.pall{display:block!important}
 #fab.open::before{content:"";position:fixed;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}#fab.open .fabb{background:var(--acc)}.sjs.grass{border-bottom-color:color-mix(in srgb,var(--grn) 60%,#2f5a2a)}
 @container hs (max-width:330px){.hs .hsl{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:12px 10px}.hs .hslt{justify-items:center;width:100%}.hs .hslt .htag{justify-self:center}.hs .hslt .bar{width:100%}}#fab.open .fabb i:nth-child(2){opacity:.4}
 @keyframes fpin{from{opacity:0;transform:translate(calc(var(--x,0px) + 20px),16px) scale(.6)}to{opacity:1;transform:translateX(var(--x,0)) scale(1)}}
@@ -1009,8 +1012,10 @@ const get=id=>items.find(x=>x.id===id);
 const people=()=>by('people').sort((a,b)=>a.title.localeCompare(b.title));
 
 /* derived */
+/* a hobby session logged with "Did it" is a record, not a plan: it counts for the jar and the hobby, but stays off the calendar */
+const isLog=e=>!!e.hobby&&(e.log||(!e.time&&!e.people?.length&&!e.note&&!e.loc&&!e.end&&!e.rep));
 function evRange(a,b,home){
-  const r=by('event').filter(e=>e.date&&e.date<=b&&(e.end||e.date)>=a);
+  const r=by('event').filter(e=>e.date&&e.date<=b&&(e.end||e.date)>=a&&!isLog(e));
   if(extEv.length){const hid=new Set(extFeeds.filter(f=>f.home===false).map(f=>f.id));
     for(const x of extEv)if(x.date<=b&&(x.end||x.date)>=a&&!(home&&hid.has(x.fid))&&!r.some(m=>m.date===x.date&&sameThing(m.title,x.title)))r.push({...x,ext:true})}
   for(const m of by('phdms'))if(m.date&&!m.done&&m.date>=a&&m.date<=b)r.push({...m,look:true});
@@ -1183,16 +1188,18 @@ function vPeople(){
 }
 
 function vHob(){
-  const t=today();
+  const t=today(),big=W().hob?.mode==='big';
   const hs=by('hobbies').map(h=>({h,l:hobLast(h)})).sort((a,b)=>hobHeat(b.h)-hobHeat(a.h)||((b.l||'')>(a.l||'')?1:-1));
   const card=({h,l})=>{
     const d=l?-dd(l):null,days=hobDays(h),ht=hobHeat(h),c=hc(ht);
     let sq='';for(let i=29;i>=0;i--){const x=new Date(t);x.setDate(t.getDate()-i);sq+=`<i class="${days.has(ymd(x))?'on':''}"></i>`}
     const n30=[...days].filter(x=>x<=T()&&x>=add(T(),-29)).length,st=streak(days),tot=[...days].filter(x=>x<=T()).length;
     return `<div class="hc" style="--c:${c}">${h.img?`<img class="cimg" src="${blob(h.img)}" alt="">`:''}<div class="ln"><h3 data-ed="${esc(h.id)}">${esc(h.title)}</h3>${heatTag(ht)}</div>${h.note?`<div class="n">${esc(h.note)}</div>`:''}<div class="big">${n30}<small>this month</small></div>${heatBar(ht)}<div class="strip" aria-label="${n30} times in the last 30 days">${sq}</div><div class="ln"><span>${d===null?'Not logged yet':'Last: '+ago(d)}</span><span>${st?`<b>${st}-week streak</b>`:`${tot} total`}</span></div><div class="acts"><button class="chip pri" data-n="did" data-id="${esc(h.id)}">Did it today</button><button class="chip" data-n="hplan" data-id="${esc(h.id)}">Plan a session</button></div></div>`};
+  const tile=({h,l})=>{const d=l?-dd(l):null,days=hobDays(h),ht=hobHeat(h),n30=[...days].filter(x=>x<=T()&&x>=add(T(),-29)).length;
+    return `<div class="hct" style="--c:${hc(ht)}"><div class="ln"><b class="fit" data-ed="${esc(h.id)}">${esc(h.title)}</b><span class="hctn">${n30}<small>/30d</small></span></div>${heatBar(ht)}<div class="ln"><small>${d===null?'Not yet':d===0?'Today':ago(d)}</small><button class="chip sm pri" data-n="did" data-id="${esc(h.id)}">Did it</button></div></div>`};
   const S=skillsOf(withBonus(xpLog()));
-  const groups=SKO.filter(k=>hs.some(x=>hobbySkill(x.h)===k)).map(k=>{const g=hs.filter(x=>hobbySkill(x.h)===k);return `<section class="hgrp" style="--sc:${SK[k].c}"><div class="hgh"><span class="ski2">${skIcon(k,20)}</span><h3>${SK[k].n}</h3><span class="hglv" data-sk2="${k}">Level ${S[k].lvl}</span><span class="hgn">${g.length} hobb${g.length===1?'y':'ies'}</span></div><div class="hg">${g.map(card).join('')}</div></section>`}).join('')||'<p class="empty">Add a hobby to get started.</p>';
-  return `<div class="hd"><h2>Hobbies</h2><button class="chip pri" data-new="hobbies">+ Add hobby</button></div><p class="sub">Each square is one of the last 30 days. The more you do something, the hotter it gets; leave it and it cools off.</p>${groups}`;
+  const groups=SKO.filter(k=>hs.some(x=>hobbySkill(x.h)===k)).map(k=>{const g=hs.filter(x=>hobbySkill(x.h)===k);return `<section class="hgrp" style="--sc:${SK[k].c}"><div class="hgh"><span class="ski2">${skIcon(k,20)}</span><h3>${SK[k].n}</h3><span class="hglv" data-sk2="${k}">Level ${S[k].lvl}</span><span class="hgn">${g.length} hobb${g.length===1?'y':'ies'}</span></div><div class="hg ${big?'':'hgs'}">${g.map(big?card:tile).join('')}</div></section>`}).join('')||'<p class="empty">Add a hobby to get started.</p>';
+  return `<div class="hd"><h2>Hobbies</h2><button type="button" class="chip ico" data-hobmode aria-label="${big?'Show small tiles':'Show big cards'}" title="${big?'Small tiles':'Big cards'}">${big?IC.grid:IC.list}</button><button class="chip pri" data-new="hobbies">+ Add hobby</button></div><p class="sub">${big?'Each square is one of the last 30 days. ':'The number is how many times in the last 30 days. '}The more you do something, the hotter it gets; leave it and it cools off.</p>${groups}`;
 }
 
 function vLists(){
@@ -1534,6 +1541,7 @@ async function hLock(x){const pk=hpick[x.id]||{},O=x.hangout_options||[],w=O.fin
   if(w?.day){const ev={id:uid(),sec:'event',title:x.title,date:w.day,people:x.people||[],look:true};if(w.start_time)ev.time=w.start_time.slice(0,5);if(p?.label)ev.loc=p.label;if(x.note)ev.note=x.note;put(ev)}
   delete hpick[x.id];await loadHangs()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-hotmode]')){const w=W();saveW({hot:{...(w.hot||{}),mode:w.hot?.mode==='cards'?'list':'cards'}})}
+  if(e.target.closest('[data-hobmode]')){const w=W();saveW({hob:{...(w.hob||{}),mode:w.hob?.mode==='big'?'small':'big'}})}
   if(e.target.closest('[data-pplmode]')){const w=W();saveW({ppl:{...(w.ppl||{}),mode:w.ppl?.mode==='cards'?'grid':'cards'}})}
   if(e.target.closest('[data-flmode]')){const w=W();saveW({films:{...(w.films||{}),mode:w.films?.mode==='slides'?'grid':'slides'}})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hfor],[data-hmore],[data-hfold]');if(!b||!window.SB)return;
@@ -2015,7 +2023,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dice]');if
   if(a==='roll')return rollDice();if(a==='close'){dice=null;return render()}
   if(a==='done'&&dice){const d=dice;dice=null;
     if(d.kind==='task'){const it=get(d.id);if(it)put({...it,done:true,doneAt:T()})}
-    else if(d.kind==='hobby'){const h=get(d.id);if(h)put({id:uid(),sec:'event',title:h.title,date:T(),hobby:h.id})}
+    else if(d.kind==='hobby'){const h=get(d.id);if(h)put({id:uid(),sec:'event',title:h.title,date:T(),hobby:h.id,log:true})}
     else if(d.kind==='person'){const p=get(d.id);if(p)put({id:uid(),sec:'event',title:'Caught up with '+p.title,date:T(),people:[p.id]})}
     else if(d.kind==='recipe'){const r=get(d.id);if(r)put({id:uid(),sec:'meal',title:r.title,recipe:r.id,date:T()})}
     put({id:uid(),sec:'side',title:d.t,date:T(),skill:d.s});
@@ -2888,7 +2896,7 @@ document.addEventListener('click',e=>{
     else if(a==='saw'){put({id:uid(),sec:'event',logged:true,title:'Caught up with '+it.title,date:T(),people:[it.id]});toast('Logged. Nice one.',false)}
     else if(a==='setlast')open(it);
     else if(a==='snooze'){put({...it,snooze:add(T(),7)});toast('Okay, I’ll ask again next week.',false)}
-    else if(a==='did'){put({id:uid(),sec:'event',title:it.title,date:T(),hobby:it.id});toast(it.title+' logged for today.',false)}
+    else if(a==='did'){put({id:uid(),sec:'event',title:it.title,date:T(),hobby:it.id,log:true});toast(it.title+' logged for today.',false)}
     else if(a==='hplan')newItem('event',{title:it.title,date:T(),hobby:it.id});
     return}
   if(q('[data-clear]')){by('todo').filter(x=>x.done).forEach(x=>drop(x,true));return}
