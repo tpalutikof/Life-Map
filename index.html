@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217111322'</script>
+<script>window.SITE=true;window.BUILD='20261217115603'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -56,7 +56,7 @@ button{cursor:pointer}
 .top h1{font-size:clamp(38px,6vw,58px)}
 .jar{margin:6px 0 0;font-size:16px;min-height:1.5em}
 .cap{display:flex;flex-wrap:wrap;gap:8px;background:light-dark(#fff,#1f1b16);color:var(--ink);padding:8px;border-radius:12px}
-.cap input{flex:1 1 180px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px;background:var(--bg);min-height:44px}
+.cap input,.cap textarea{flex:1 1 180px;line-height:1.4;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:16px;background:var(--bg);min-height:44px}
 .cap select{border:1px solid var(--line);border-radius:8px;padding:0 8px;min-height:44px;background:var(--bg)}
 .btn{border:0;border-radius:8px;padding:0 16px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:600}
 .tabs{display:flex;gap:4px;margin-top:18px}
@@ -126,7 +126,7 @@ button{cursor:pointer}
   <div class="top">
     <div><h1>Tommy's map</h1><p class="jar" id="jarline"></p><div class="lvlrow"><div class="lvl" id="lvl"></div><button class="gear" id="gear" type="button" style="margin:0">Customise</button><button class="gear" id="arrbtn" type="button" style="margin:0">Arrange</button><button class="gear" id="prefs" type="button" style="margin:0">Settings</button></div></div>
     <form id="cap" autocomplete="off"><div class="cap">
-      <input id="capText" placeholder="Dump a thought, a plan, a win…" aria-label="Quick add">
+      <textarea id="capText" class="grow" rows="1" placeholder="Dump a thought, a plan, a win…" aria-label="Quick add"></textarea>
       <select id="capSec" aria-label="Where it goes"><option value="inbox">Brain dump</option><option value="todo">To do</option><option value="wins">Good thing</option><option value="event">Plan (calendar)</option><option value="phdlog">Research log</option><option value="saw">I saw someone…</option></select>
       <button class="btn" type="submit">Add</button>
     </div></form>
@@ -139,7 +139,14 @@ button{cursor:pointer}
 main{padding:20px max(5vw,16px) 56px}
 .nudges{display:grid;gap:10px;margin-bottom:24px}
 .nbh .nx{min-width:34px;padding:0 8px}.nbf .ncl{margin-right:auto}
-.nstk{display:grid}.nstk>.nst{grid-area:1/1;min-width:0}.nstk>.nst:not(.on){visibility:hidden}
+.nstk{display:grid}
+.nslim{gap:6px;padding:10px 12px 8px}.nsl{display:flex;align-items:center;gap:10px}.nsl .nbb{flex:1;min-width:0}
+.nslim .nudge{background:none;border:0;padding:0;gap:6px 10px;flex-wrap:nowrap}.nslim .nudge p{flex:1 1 auto;font-size:15px;line-height:1.35;min-width:0}.nslim .nudge .av{width:30px!important;height:30px!important;font-size:13px}
+.nslim .nudge .acts{display:flex;gap:6px;flex:none}.nslim .nudge .acts .chip{min-height:32px;padding:0 10px;font-size:14px}.nslim .nudge .acts>:nth-child(n+2){display:none!important}
+.nsnav{display:flex;gap:4px;flex:none}.nsnav .chip{min-height:30px;min-width:30px;padding:0 6px}
+.nsm{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}.nsm>i{width:8px;height:8px;border-radius:50%;background:var(--c)}.nsm .ndots{display:flex;gap:4px;margin-left:auto}.nsm .ndots button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:var(--line)}.nsm .ndots button.on{background:var(--c)}
+.lnk{background:none;border:0;padding:0 2px;color:var(--mut);text-decoration:underline;font-size:12px;cursor:pointer}
+@container hs (max-width:560px){.nslim .nudge{flex-wrap:wrap}.nslim .nudge p{flex-basis:100%}}.nstk>.nst{grid-area:1/1;min-width:0}.nstk>.nst:not(.on){visibility:hidden}
 .nbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
 .nbh{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .nbh h2{font-size:22px;flex:1 0 auto}
@@ -299,6 +306,7 @@ main{padding:20px max(5vw,16px) 56px}
 .dlg label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .dlg input:not([type=checkbox]),.dlg textarea,.dlg select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:16px;background:var(--card);min-height:44px}
 .dlg textarea{min-height:70px;resize:vertical}
+textarea.grow,.dlg textarea.grow{min-height:44px;resize:none;overflow:hidden;line-height:1.4;field-sizing:content}
 .dlg input[type=range]{padding:0;accent-color:var(--acc)}
 .dlg .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .dlg .cb{display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px}
@@ -566,6 +574,9 @@ body{background:transparent}
 .hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
 .hs{position:relative;z-index:1;grid-column:1/-1}
 .hs.m{grid-column:span 2}.hs.s{grid-column:span 1}
+.hs.w>:first-child{max-height:var(--striph,200px);overflow:hidden;-webkit-mask:linear-gradient(#000 calc(100% - 46px),transparent);mask:linear-gradient(#000 calc(100% - 46px),transparent)}
+.hs.w.open>:first-child{max-height:none;-webkit-mask:none;mask:none}.hs.w.fits>:first-child{-webkit-mask:none;mask:none}
+.hsmore{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;min-height:32px;font-size:14px}.hs.w.open .hsmore{position:static;transform:none;margin:8px auto 0;display:block}.hgrid.pack .hs.w .hsmore{bottom:26px}
 .hs.m.r{grid-column:3/span 2}.hs.s.r{grid-column:4/span 1}
 
 .dice .ds{display:none}
@@ -630,6 +641,29 @@ body{background:transparent}
 .hs.s .ppr:nth-of-type(n+4):not(.show){display:none}
 .ch3{font-size:17px;margin:14px 0 4px;display:flex;align-items:center;gap:6px}.cn{color:var(--mut);font-size:14px;margin:0 0 6px}.cnl{padding-left:20px}.cnl li{margin:4px 0}
 .crow{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap}.crow input{flex:1 1 140px;min-width:0}.cbx{flex:1;font-size:12px;word-break:break-all;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:8px;border-radius:8px}
+ /* compact layout */
+body.cmp .hgrid{column-gap:12px}body.cmp .hgrid:not(.pack){row-gap:12px}body.cmp .hgrid.pack>.hs{padding-bottom:12px}
+body.cmp :is(.cardbox,.xpbox,.wfk,.wbks,.wgr,.wwx,.wmu,.wfl,.wpp,.htodo,.msn,.lc,.nbox){padding:10px 12px}
+body.cmp #view h2{font-size:20px}body.cmp #view .hd{margin-bottom:4px;min-height:0}
+body.cmp .hr{padding:5px 0}body.cmp .titem{padding:6px 0 6px 8px}body.cmp .wk{padding:7px 8px 6px;min-height:0}body.cmp .weeks{gap:8px}
+body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
+@media(max-width:700px){body.cmp .wk{min-height:96px}body.cmp main{padding-top:10px}}
+#fab{position:fixed;right:16px;bottom:18px;z-index:30;display:grid;justify-items:end;gap:8px}#fab[hidden]{display:none}body:has(.ov.on) #fab{display:none}
+.fabb{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);box-shadow:0 6px 20px rgb(0 0 0/.25);display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer}.fabb i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.fabm{display:grid;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.25);padding:6px;min-width:190px}.fabm[hidden]{display:none}.fabm button{background:none;border:0;text-align:left;padding:10px 12px;border-radius:9px;font-weight:600;color:var(--ink);cursor:pointer}.fabm button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+@media(max-width:700px){#fab{bottom:calc(74px + env(safe-area-inset-bottom,0px));right:12px}.fabb{width:46px;height:46px}}
+body.wiggle #view .hgrid>.hs{animation:wig .28s ease-in-out infinite alternate;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}body.wiggle #view .hgrid>.hs:nth-child(even){animation-direction:alternate-reverse}
+@keyframes wig{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}@media(prefers-reduced-motion:reduce){body.wiggle #view .hgrid>.hs{animation:none;outline:2px dashed var(--line);outline-offset:4px}}
+body.wiggle #view .hgrid>.hs.wgdrag{opacity:.35;animation:none}
+.wgc{position:absolute;top:-10px;right:-6px;z-index:6;display:flex;gap:4px}.wgc button{min-height:30px;min-width:30px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;padding:0 10px;box-shadow:0 2px 8px rgb(0 0 0/.18);cursor:pointer}
+.wgghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-130%);background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 8px 20px rgb(0 0 0/.3);white-space:nowrap}
+#wigbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 28px rgb(0 0 0/.25);white-space:nowrap;font-size:14px}
+body.wiggle #fab{display:none}
+@media(max-width:700px){#wigbar{bottom:calc(76px + env(safe-area-inset-bottom,0px));left:10px;right:10px;transform:none;font-size:13px;border-radius:16px}#wigbar span{white-space:normal;flex:1;line-height:1.25}#wigbar .chip{flex:none}}
+@media(pointer:coarse){#view .hgrid>.hs{-webkit-touch-callout:none}}
+.hotc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,40%);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.hcd{scroll-snap-align:start;display:grid;justify-items:center;gap:4px;text-align:center;background:color-mix(in srgb,var(--h) 10%,var(--card));border:1px solid color-mix(in srgb,var(--h) 35%,var(--line));border-radius:14px;padding:12px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.hcd b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hcd small{color:var(--mut);font-size:12px}.hcd .ic{width:44px;height:44px;font-size:16px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--h) 28%,var(--card));font-weight:700}.hcd .heat{width:100%}
 .gtip{position:fixed;z-index:400;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:7px;white-space:nowrap}
 @container hs (max-width:330px){.wgr .pw{display:none}.gst b{font-size:22px}.wbk{grid-template-columns:40px minmax(0,1fr);gap:8px}.wbk>img,.wbph{width:40px;height:32px}.wbt .bar{display:none}}
 @media(max-width:700px){.hgrid.pack{row-gap:0}.hgrid.pack>.hs{padding-bottom:14px}}
@@ -658,14 +692,15 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .ov.arrmode.peek .dlg{display:none}
 .arrtop{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 10px}.arrtop .chip{min-height:34px}
 #arrpill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 8px 28px rgb(0 0 0/.25);white-space:nowrap}
-@media(max-width:700px){.ov.arrmode{place-items:end stretch;padding:0 0 calc(62px + env(safe-area-inset-bottom,0px))}.ov.arrmode .dlg{width:100%;height:auto;max-height:58vh;max-height:58dvh;border-radius:16px 16px 0 0}#arrpill{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(max-width:700px){.ov.arrmode{place-items:end stretch;padding:0 0 calc(62px + env(safe-area-inset-bottom,0px))}.ov.arrmode .dlg{width:100%;height:auto;max-height:84vh;max-height:84dvh;border-radius:16px 16px 0 0}#arrpill{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .ahelp{color:var(--mut);font-size:14px;margin:10px 0 8px}
 .abrd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);min-height:84px;align-content:start}
 .abrd.p{grid-template-columns:repeat(2,minmax(0,1fr))}.abrd{align-items:start}
-.abrd .atile{grid-column:1/-1}.abrd .atile.m{grid-column:span 2}.abrd .atile.s{grid-column:span 1}
+.abrd .atile{grid-column:1/-1}.abrd .atile.w{min-height:44px!important;border-style:dashed}.abrd .atile.m{grid-column:span 2}.abrd .atile.s{grid-column:span 1}
 .abrd.w .atile.m.r{grid-column:3/span 2}.abrd.w .atile.s.r{grid-column:4/span 1}
 .abrd.p .atile.m,.abrd.p .atile.m.r{grid-column:1/-1}.abrd.p .atile.s.r{grid-column:2/span 1}
-.atile{min-height:64px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font-size:13px;line-height:1.2;box-shadow:0 1px 0 var(--line)}
+.atile.armed{outline:2px solid var(--acc);transform:scale(1.03)}
+.atile{min-height:64px;border-radius:10px;background:var(--card);border:1px solid var(--line);padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;font-size:13px;line-height:1.2;box-shadow:0 1px 0 var(--line)}
 .atile b{font-weight:650;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
 .atile .ab{display:flex;gap:4px;align-items:center}
 .atile .sz{margin-right:auto;color:var(--mut);font-size:12px}
@@ -904,7 +939,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles','vlay','vlayP','logged','loc','jarStyle','harv','ndis','conn'];
+const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles','vlay','vlayP','logged','loc','jarStyle','harv','ndis','conn','compact'];
 const clean=o=>{const r={};for(const k of KEYS){const v=o[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))r[k]=v}return r};
 const AV=['#d9622b','#2f7d3e','#1d74b8','#c2366f','#7a5bc2','#a07a10','#0f8a83'];
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return AV[Math.abs(h)%AV.length]};
@@ -1011,6 +1046,8 @@ function nudges(){
     nIdx=Math.max(0,Math.min(nIdx,all.length-1));const[tp,body]=all[nIdx];
     const TOP={hang:['Hangouts','#d9a441'],week:['Look-back','#c77dab'],train:['Training','#e8743b'],people:['People','var(--pnk)'],hobby:['Hobbies','var(--grn)']};
     const tabs=Object.entries(TOP).filter(([k])=>all.some(a=>a[0]===k)).map(([k,[l,c]])=>`<button type="button" class="ntab" data-ntab="${k}" aria-pressed="${k===tp}" style="--c:${c}"><i></i>${l}<span>${all.filter(a=>a[0]===k).length}</span></button>`).join('');
+    return `<section class="nbox nslim ${Date.now()<nPause?'held':''}" style="--c:${TOP[tp][1]}"><div class="nsl"><div class="nbb nstk">${all.map(([,x],i)=>`<div class="nst ${i===nIdx?'on':''}" ${i===nIdx?'':'aria-hidden="true" inert'}>${x}</div>`).join('')}</div><div class="nsnav"><button type="button" class="chip" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>‹</button><button type="button" class="chip" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>›</button><button type="button" class="chip" data-ndis aria-label="Dismiss this reminder for a week" title="Dismiss for a week">✕</button></div></div>
+    <div class="nsm"><i></i><span>${TOP[tp][0]} · ${nIdx+1} of ${all.length}</span><span class="ndots">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><button type="button" class="lnk" data-nclear title="Dismiss them all for a week">Clear all</button></div></section>`;
     return `<section class="nbox ${Date.now()<nPause?'held':''}" style="--c:${TOP[tp][1]}"><div class="nbh"><h2>Reminders</h2><div class="ntabs">${tabs}</div><button type="button" class="chip nx" data-ndis aria-label="Dismiss this reminder for a week" title="Dismiss for a week">✕</button></div><div class="nbb nstk">${all.map(([,x],i)=>`<div class="nst ${i===nIdx?'on':''}" ${i===nIdx?'':'aria-hidden="true" inert'}>${x}</div>`).join('')}</div><div class="nbf"><button type="button" class="chip ncl" data-nclear title="Dismiss them all for a week">Clear all</button><button type="button" class="chip" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>‹</button><span class="ndots" aria-label="Reminder ${nIdx+1} of ${all.length}">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><button type="button" class="chip" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>›</button></div></section>`;
   }
   const pick={people:P,hobbies:H,training:Tr}[view]||[];
@@ -1028,8 +1065,9 @@ function vHome(){
   const w=by('wins').sort((a,b)=>(b.date||'')>(a.date||'')?1:-1);
   const strong=[...by('hobbies').map(x=>({x,h:hobHeat(x),k:'Hobby',...(l=>({n:l?'last done '+ago(-dd(l)):'not done yet',d:l?-dd(l):null}))([...hobDays(x)].filter(d=>d<=T()).sort().pop())})),...by('people').map(x=>({x,h:pplHeat(x),k:'Person',p:1,...(s=>({n:s?'seen '+ago(-dd(s)):'not logged yet',d:s?-dd(s):null}))(seen(x))})),...(by('workout').length||by('plan').length?[{x:{id:'',title:'Training'},h:trainHeat(),k:'Exercise',...(l=>({n:l?'last workout '+ago(-dd(l)):'no workouts yet',d:l?-dd(l):null}))(wkDates().filter(d=>d<=T()).pop())}]:[]),...(by('phdlog').length?[{x:{id:'',title:'PhD momentum'},h:phdHeat(),k:'Research log',...(l=>({n:l?'last entry '+ago(-dd(l)):'no entries yet',d:l?-dd(l):null}))(by('phdlog').map(x=>x.date).filter(d=>d&&d<=T()).sort().pop())}]:[])].sort((a,b)=>b.h-a.h).slice(0,14);
   const near=[...evRange(T(),add(T(),30)).map(e=>({e,n:Math.max(0,dd(e.date))})),...[...by('todo'),...by('phdtodo')].filter(x=>!x.done&&x.date&&dd(x.date)>=0&&dd(x.date)<=30).map(e=>({e,n:dd(e.date),todo:1}))].sort((a,b)=>a.n-b.n).slice(0,7);
-  const hot=`<section class="cardbox"><div class="hd"><h2>What's hot</h2></div>${strong.map(({x,h,k,n,p,d},i)=>`<div class="hr ${i>=7?'xtra':''}" data-more="1">${p?avatar(x,28):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="tt" ${p?`data-pe`:`data-ed`}="${esc(x.id)}">${esc(x.title)}<span class="n">${k} · ${esc(n)}</span></span>${heatBar(h)}${heatTag(h)}<span class="ago" style="--h:${hc(h)}" title="${esc(n)}">${d==null?'–':d===0?'today':d+'d'}</span></div>`).join('')}<p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`;
-  const tds=[...by('todo'),...by('phdtodo')],ez=tds.filter(x=>!x.done&&x.easy).length,ezw=tds.filter(x=>x.done&&x.easy&&x.doneAt>=add(T(),-6)).length,tf=x=>todoF==='easy'?x.easy:todoF==='life'?x.sec==='todo':todoF==='phd'?x.sec==='phdtodo':true,open_=tds.filter(x=>!x.done&&tf(x)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(!!b.easy-!!a.easy)),dn=tds.filter(x=>x.done).length,TMAX=6,shown=todoMore?open_:open_.slice(0,TMAX),nLife=tds.filter(x=>!x.done&&x.sec==='todo').length,nPhd=tds.filter(x=>!x.done&&x.sec==='phdtodo').length;
+  const hotCards=W().hot?.mode==='cards';
+  const hot=hotCards?`<section class="cardbox"><div class="hd"><h2>What's hot</h2><button type="button" class="chip" data-hotmode>List</button></div><div class="hotc">${strong.map(({x,h,k,n,p,d})=>`<button type="button" class="hcd" ${p?`data-pe`:`data-ed`}="${esc(x.id)}" style="--h:${hc(h)}">${p?avatar(x,44):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<b>${esc(x.title)}</b><small>${k}</small>${heatBar(h)}${heatTag(h)}<small>${esc(n)}</small></button>`).join('')}</div><p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`:`<section class="cardbox"><div class="hd"><h2>What's hot</h2><button type="button" class="chip" data-hotmode>Cards</button></div>${strong.map(({x,h,k,n,p,d},i)=>`<div class="hr ${i>=7?'xtra':''}" data-more="1">${p?avatar(x,28):`<span class="ic" style="--h:${hc(h)}">${esc(ini(x.title))}</span>`}<span class="tt" ${p?`data-pe`:`data-ed`}="${esc(x.id)}">${esc(x.title)}<span class="n">${k} · ${esc(n)}</span></span>${heatBar(h)}${heatTag(h)}<span class="ago" style="--h:${hc(h)}" title="${esc(n)}">${d==null?'–':d===0?'today':d+'d'}</span></div>`).join('')}<p><a href="#hobbies">All hobbies</a> · <a href="#people">All people</a></p></section>`;
+  const tds=[...by('todo'),...by('phdtodo')],ez=tds.filter(x=>!x.done&&x.easy).length,ezw=tds.filter(x=>x.done&&x.easy&&x.doneAt>=add(T(),-6)).length,tf=x=>todoF==='easy'?x.easy:todoF==='life'?x.sec==='todo':todoF==='phd'?x.sec==='phdtodo':true,open_=tds.filter(x=>!x.done&&tf(x)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(!!b.easy-!!a.easy)),dn=tds.filter(x=>x.done).length,TMAX=document.body.classList.contains('cmp')?4:6,shown=todoMore?open_:open_.slice(0,TMAX),nLife=tds.filter(x=>!x.done&&x.sec==='todo').length,nPhd=tds.filter(x=>!x.done&&x.sec==='phdtodo').length;
   const todoBody=`<div class="hd hlf"><button class="chip" data-tf="all" aria-pressed="${todoF==='all'}">All</button><button class="chip" data-tf="life" aria-pressed="${todoF==='life'}">Life ${nLife}</button><button class="chip" data-tf="phd" aria-pressed="${todoF==='phd'}">PhD ${nPhd}</button><button class="chip ezc" data-tf="easy" aria-pressed="${todoF==='easy'}">Easy ${ez}</button>${dn?`<button class="chip" data-clearall>Clear ${dn} finished</button>`:''}</div>
   <form class="tadd" id="tadd" autocomplete="off"><input id="taddT" placeholder="Add something to do…" aria-label="New to-do"><input type="date" id="taddD" aria-label="Due date (optional)"><select id="taddS" aria-label="List"><option value="todo">Life</option><option value="phdtodo">PhD</option></select><label class="ezt"><input type="checkbox" id="taddE"> Easy win</label><button class="btn" type="submit">Add</button></form>
   ${ez||ezw?`<p class="ezline">${ez?`${ez} easy win${ez===1?'':'s'} waiting. Pick one and knock it off.`:''}${ezw?` You've done ${ezw} this week.`:''}</p>`:''}<div class="tgrid">${(todoMore?shown:open_.slice(0,TMAX+12)).map((x,i)=>{const n=x.date?dd(x.date):null;return `<div class="titem ${!todoMore&&i>=TMAX?'xtra':''}" data-more="1" style="--h:${n===null?'var(--line)':hc(dueHeat(n))}"><input type="checkbox" class="ck" data-ck="${esc(x.id)}" aria-label="Done"><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}${x.easy?' <span class="ez">Easy win</span>':''}${x.sec==='phdtodo'?' <span class="lk" style="--c:var(--blu)">PhD</span>':''}</span><span class="sd">${n===null?'':n<0?`<b class="late">${-n}d late</b>`:n===0?'<b>Today</b>':n===1?'Tomorrow':nice(x.date)}</span></div>`}).join('')||'<p class="empty">All clear. Nice.</p>'}</div>${open_.length>TMAX?`<button type="button" class="chip tmore" data-tmore>${todoMore?'Show less':`Show ${open_.length-TMAX} more`}</button>`:''}`;
@@ -1284,7 +1322,7 @@ $('dFields').addEventListener('input',e=>{const i=e.target.closest('[data-cv]');
 $('dFields').addEventListener('click',e=>{if(e.target.id!=='cvreset'||!cur?.settings)return;cur.cx={};writeCustom(setDoc());drawPickers()});
 function openSettings(mode){const s=setDoc();cur={settings:true,mode,my:(s.mythemes||[]).map(t=>({...t})),ff:[...(s.fontfiles||[])],skin:skinOf(s.skin)?s.skin:'earthen',cover:s.cover,bg:LAY()==='phone'?s.bgP:s.bg,bgdim:s.bgdim??30,cardop:s.cardop??100,frost:!!s.frost,cx:{...((s.custom||{})[s.skin||'earthen']||{})}};const xw=s.xpw||{};
   $('dTitle').textContent=mode==='prefs'?'Settings':'Customise';
-  $('dFields').innerHTML=mode==='prefs'?`<details class="grp"><summary>XP for each thing</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button></details>${window.mapPhone?phoneHtml():''}${connHtml()}<details class="grp"><summary>Backup and sign out</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div>${window.SITE?'<label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="bkKeep" checked> Keep this map\'s theme, layouts and backgrounds</label>':''}<p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p></details>`:`<label>Theme</label><div id="skwrap">${themesHtml()}</div><details class="grp"><summary>Fonts</summary><div id="fwrap">${fontsHtml()}</div></details><details class="grp"><summary>Adjust this theme's colours</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div></details><details class="grp" open><summary>Background and cards</summary>${imgField(LAY()==='phone'?'Background photo (phone)':'Background photo (laptop)',cur.bg,'bg')}<p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">The page scrolls over it and the header goes see-through. ${LAY()==='phone'?'Set on your phone, so it\'s cropped to fit a phone screen. Your laptop can have its own.':'Phones use this too unless you set a phone one from your phone.'}</p><label for="bgdim">Darken the background</label><input type="range" id="bgdim" min="0" max="75" step="5" value="${cur.bgdim}" aria-label="Darken the background"><label for="cardop">See-through cards <span class="n" style="color:var(--mut);font-weight:400">(with a background photo)</span></label><div class="rgl"><span>Solid</span><input type="range" id="cardop" min="0" max="100" step="5" value="${100-cur.cardop}" aria-label="How see-through the cards are"><span>None</span></div><label class="ezt" style="margin-top:6px;width:max-content"><input type="checkbox" id="frost" ${cur.frost?'checked':''}> Frosted glass (blurs the photo behind cards)</label></details><details class="grp"><summary>Stickers</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Stick your own pictures anywhere on your Home: drag, resize and rotate them, and they stay pinned to the card they’re on.</p><button type="button" class="ghost" data-godecor>Decorate with stickers</button></details><details class="grp"><summary>Header photo</summary>${imgField('Header photo',s.cover,'cover')}</details><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p>`;if(mode==='prefs'&&window.mapPhone){setTimeout(phoneState,0);setTimeout(drawFeeds,0)}
+  $('dFields').innerHTML=mode==='prefs'?`<details class="grp"><summary>XP for each thing</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Give more XP to whatever feels hard right now. Changes apply to everything, past entries included.</p><div class="xpw">${Object.entries(XK).map(([k,[n,d,c]])=>`<label class="xpr"><i style="background:${c}"></i><span>${n}</span><input type="number" min="0" max="1000" step="5" inputmode="numeric" data-xpk="${k}" value="${esc(xw[k]??d)}" aria-label="XP for ${n}"></label>`).join('')}</div><button type="button" class="ghost" id="xpreset" style="margin-top:8px">Reset XP to defaults</button></details>${window.mapPhone?phoneHtml():''}${connHtml()}<details class="grp"><summary>Backup and sign out</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">One zip with everything on your map and all its photos. Keep it private: it holds your people and notes.</p><div class="bkrow"><button type="button" class="ghost" id="bkOut">Download backup</button>${window.SITE?`<label class="ghost" style="display:inline-grid;place-items:center;margin:0;cursor:pointer;font-weight:600">Restore a backup<input type="file" id="bkIn" hidden></label><button type="button" class="ghost" onclick="if(confirm('Sign out on this device?'))signOut()">Sign out</button>`:''}</div>${window.SITE?'<label class="ezt" style="margin-top:8px;width:max-content;max-width:100%"><input type="checkbox" id="bkKeep" checked> Keep this map\'s theme, layouts and backgrounds</label>':''}<p class="n" id="bkMsg" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p></details>`:`<label>Theme</label><div id="skwrap">${themesHtml()}</div><details class="grp"><summary>Fonts</summary><div id="fwrap">${fontsHtml()}</div></details><details class="grp"><summary>Adjust this theme's colours</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 6px">Changes apply to the selected theme only and preview as you go.</p><div id="cvwrap"></div></details><details class="grp" open><summary>Background and cards</summary>${imgField(LAY()==='phone'?'Background photo (phone)':'Background photo (laptop)',cur.bg,'bg')}<p class="n" style="color:var(--mut);font-size:14px;margin:4px 0 0">The page scrolls over it and the header goes see-through. ${LAY()==='phone'?'Set on your phone, so it\'s cropped to fit a phone screen. Your laptop can have its own.':'Phones use this too unless you set a phone one from your phone.'}</p><label for="bgdim">Darken the background</label><input type="range" id="bgdim" min="0" max="75" step="5" value="${cur.bgdim}" aria-label="Darken the background"><label for="cardop">See-through cards <span class="n" style="color:var(--mut);font-weight:400">(with a background photo)</span></label><div class="rgl"><span>Solid</span><input type="range" id="cardop" min="0" max="100" step="5" value="${100-cur.cardop}" aria-label="How see-through the cards are"><span>None</span></div><label class="ezt" style="margin-top:6px;width:max-content"><input type="checkbox" id="frost" ${cur.frost?'checked':''}> Frosted glass (blurs the photo behind cards)</label></details><details class="grp"><summary>Compact layout</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Tighter spacing and smaller headings so more fits on screen. Lists show fewer items until you tap Show more.</p><label class="cb"><input type="checkbox" data-cmp="phone" ${(setDoc().compact||{}).phone!==false?'checked':''}>Compact on phone</label><label class="cb"><input type="checkbox" data-cmp="wide" ${(setDoc().compact||{}).wide?'checked':''}>Compact on laptop</label></details><details class="grp"><summary>Stickers</summary><p class="n" style="color:var(--mut);font-size:14px;margin:0 0 8px">Stick your own pictures anywhere on your Home: drag, resize and rotate them, and they stay pinned to the card they’re on.</p><button type="button" class="ghost" data-godecor>Decorate with stickers</button></details><details class="grp"><summary>Header photo</summary>${imgField('Header photo',s.cover,'cover')}</details><p class="n" style="color:var(--mut);font-size:14px">Add photos to people, hobbies and quests by opening them and choosing a picture.</p>`;if(mode==='prefs'&&window.mapPhone){setTimeout(phoneState,0);setTimeout(drawFeeds,0)}
   $('dDel').style.visibility='hidden';$('ov').classList.add('on');drawPickers()}
 $('dFields').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(!b||!cur?.settings)return;cur.skin=b.dataset.sk;cur.cx={...((setDoc().custom||{})[cur.skin]||{})};previewSkin=cur.skin;for(const x of document.querySelectorAll('[data-sk]'))x.setAttribute('aria-pressed',x.dataset.sk===cur.skin);applySkin();drawPickers();drawFonts()});
 function themesHtml(){return `<div class="sk">${[...Object.entries(SKINS),...cur.my.map(t=>[t.k,skinOf(t.k)])].map(([k,v])=>`<span class="skw"><button type="button" data-sk="${k}" aria-pressed="${cur.skin===k}"><span class="sw">${v.c.map(c=>`<i style="background:${esc(c)}"></i>`).join('')}</span>${esc(v.n)}</button>${v.user?`<button type="button" class="skx" data-skdel="${k}" aria-label="Delete ${esc(v.n)}">×</button>`:''}</span>`).join('')}</div>
@@ -1337,6 +1375,7 @@ async function importTheme(f){const m=$('thmsg');m.textContent='Reading the them
     cur.my=[...cur.my,t];cur.skin=t.k;cur.cx={};previewSkin=t.k;applySkin();drawThemes();drawPickers();drawFonts();$('thmsg').textContent=`Imported “${t.n}”. Press Save to keep it.`}
   catch(e){m.textContent='That file isn’t a map theme.'}}
 $('dFields').addEventListener('click',e=>{if(!cur?.settings||!e.target.closest('[data-godecor]'))return;close();startDecor()});
+$('dFields').addEventListener('change',e=>{const t=e.target.closest('[data-cmp]');if(!t||!cur?.settings)return;const s=setDoc();put({...s,compact:{...(s.compact||{phone:true}),[t.dataset.cmp]:t.checked}})});
 function saveSettings(){const bgk=LAY()==='phone'?'bgP':'bg',bgv=cur.bg,bgd=cur.bgdim,cop=cur.cardop,frs=cur.frost;const xw={},xin=document.querySelectorAll('[data-xpk]');for(const i of xin){const v=i.value.trim();if(v!==''&&+v!==XK[i.dataset.xpk][1])xw[i.dataset.xpk]=Math.max(0,Math.round(+v))}const s0=setDoc(),s={...s0,[bgk]:bgv,bgdim:bgd,cardop:cop,frost:frs||undefined,skin:cur.skin,mythemes:cur.my,fontfiles:cur.ff,cover:cur.cover,xpw:xin.length?xw:(setDoc().xpw||{}),custom:{...(s0.custom||{}),[cur.skin]:cur.cx||{}}};previewSkin=null;cur=null;$('ov').classList.remove('on');put(s)}
 
 $('dFields').addEventListener('input',e=>{if(!cur?.settings)return;const t=e.target;if(t.id==='bgdim')cur.bgdim=+t.value;else if(t.id==='cardop')cur.cardop=100-+t.value;else if(t.id==='frost')cur.frost=t.checked;else return;applySkin()});
@@ -1417,6 +1456,7 @@ async function hLock(x){const pk=hpick[x.id]||{},O=x.hangout_options||[],w=O.fin
   const {error}=await SB.from('hangouts').update({status:'final',final:pk}).eq('id',x.id);if(error){hMsg(x.id,'Could not save. Try again.');return}
   if(w?.day){const ev={id:uid(),sec:'event',title:x.title,date:w.day,people:x.people||[],look:true};if(w.start_time)ev.time=w.start_time.slice(0,5);if(p?.label)ev.loc=p.label;if(x.note)ev.note=x.note;put(ev)}
   delete hpick[x.id];await loadHangs()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-hotmode]')){const w=W();saveW({hot:{...(w.hot||{}),mode:w.hot?.mode==='cards'?'list':'cards'}})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hfor],[data-hmore],[data-hfold]');if(!b||!window.SB)return;
   if(b.dataset.hfor)return hEdit(null,[b.dataset.hfor]);if(b.dataset.hmore){hOpen.add(b.dataset.hmore);render()}else{hOpen.delete(b.dataset.hfold);render()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-hnew],[data-hedit],[data-hshare],[data-hdel],[data-hpick],[data-hlock],[data-hreopen]');if(!b||!window.SB)return;
@@ -1944,7 +1984,7 @@ document.addEventListener('click',e=>{let b;
 /* ===== personal Home: arrangeable sections, widgets, stickers ===== */
 const HSEC={reminders:['Reminders','l'],dice:['Side-quest dice','l'],lists:['To do / dump / goals','l'],hot:['What’s hot','m'],jar:['This week’s jar','m'],quests:['Current quests','l'],
  status:['Status (MSN style)','m'],frame:['Photo frame','s'],notes:['Notes','m'],countdown:['Countdown','s'],strava:['Runs & rides (Strava)','m'],buttons:['Buttons','l'],counter:['Visits (hit counter)','s'],bikes:['Bikes (garage)','m'],folks:['People','m'],music:['Music (Spotify)','m'],films:['Films (Letterboxd)','m'],weather:['Weather','s'],papers:['Papers (Zotero)','m'],chart:['Graph','m'],chart2:['Graph 2','m']};
-const SZN={s:'Small',m:'Medium',l:'Large'};
+const SZN={s:'Small',m:'Medium',l:'Large',w:'Strip'};
 /* two layouts: phone-sized screens keep their own Home arrangement and stickers */
 const LKQ=matchMedia('(max-width:700px)'),LAY=()=>LKQ.matches?'phone':'wide';
 LKQ.addEventListener?.('change',()=>{selStk=null;render()});
@@ -1976,6 +2016,51 @@ function wCounter(){const n=get('counter')?.n||0;return `<section class="wctr"><
 function homeSections(parts){const c=homeCfg();
   const html={...parts,strava:wStrava(),status:wStatus(),frame:wFrame(),notes:wNotes(),countdown:wCount(),buttons:wButtons(),counter:wCounter(),bikes:wBikes(),folks:wFolks(),music:wMusic(),films:wFilms(),weather:wWeather(),papers:wPapers(),chart:wChart('chart'),chart2:wChart('chart2')};
   return `<div class="hgrid ${c.pack?'pack':''}">${c.order.filter(k=>!c.hidden.includes(k)&&html[k]).map(k=>`<div class="hs ${szOf(c,k)} ${szOf(c,k)!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}" data-hs="${k}">${html[k]}</div>`).join('')}</div>`}
+/* hold a card on the page (like an iPhone home screen) to rearrange right there */
+let wig=false;
+function wigOn(){if(cur||decor)return;if(view!=='home'&&!document.querySelector('#view .vgrid')){if(vB.length<2){toast('There’s only one section on this tab, so nothing to move.',false);return}AC().save({})}
+  wig=true;document.body.classList.add('wiggle');navigator.vibrate?.(12);setTimeout(()=>{wigDecorate();wigBar()},30)}
+function wigOff(){wig=false;document.body.classList.remove('wiggle');document.querySelectorAll('.wgc').forEach(x=>x.remove());$('wigbar')?.remove()}
+function wigDecorate(){if(!wig)return;const A=AC(),c=A.c;for(const it of document.querySelectorAll('#view .hgrid>.hs')){it.querySelector(':scope>.wgc')?.remove();const k=it.dataset.hs,el=document.createElement('div');el.className='wgc';
+  el.innerHTML=`<button type="button" data-wgsz="${esc(k)}" title="Change size">${SZN[szOf(c,k)]}</button><button type="button" data-wghide="${esc(k)}" aria-label="Hide ${esc(A.name(k))}" title="Hide">✕</button>`;it.append(el)}}
+function wigBar(){if($('wigbar'))return;const b=document.createElement('div');b.id='wigbar';b.innerHTML='<span>Drag to move · tap the size to change it</span><button type="button" class="chip" data-wgmore>More</button><button type="button" class="chip pri" data-wgdone>Done</button>';document.body.append(b)}
+{let lp=null,dg=null,eat=0;
+ document.addEventListener('pointerdown',e=>{const h=e.target.closest('#view .hgrid>.hs');if(!h||e.button>0)return;
+   if(!wig){if(e.target.closest('input,textarea,select,[contenteditable]'))return;lp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{lp=null;eat=Date.now()+600;wigOn()},550)};return}
+   if(e.target.closest('.wgc'))return;const r=h.getBoundingClientRect();dg={h,x:e.clientX,y:e.clientY,on:false,id:e.pointerId}});
+ document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10){clearTimeout(lp.t);lp=null}
+   if(!dg||e.pointerId!==dg.id)return;
+   if(!dg.on){if(Math.hypot(e.clientX-dg.x,e.clientY-dg.y)<6)return;dg.on=true;dg.h.classList.add('wgdrag');dg.g=document.createElement('div');dg.g.className='wgghost';dg.g.textContent=AC().name(dg.h.dataset.hs);document.body.append(dg.g)}
+   e.preventDefault();dg.g.style.left=e.clientX+'px';dg.g.style.top=e.clientY+'px';
+   if(e.clientY<70)scrollBy(0,-14);else if(e.clientY>innerHeight-90)scrollBy(0,14);
+   const o=document.elementFromPoint(e.clientX,e.clientY)?.closest('#view .hgrid>.hs');if(!o||o===dg.h)return;const r=o.getBoundingClientRect(),full=o.classList.contains('l')||o.classList.contains('w')||r.width>o.parentElement.clientWidth*.9;
+   const after=full?e.clientY>r.top+r.height/2:e.clientX>r.left+r.width/2;if(after?o.nextElementSibling!==dg.h:o.previousElementSibling!==dg.h){after?o.after(dg.h):o.before(dg.h)}},{passive:false});
+ document.addEventListener('touchmove',e=>{if(dg?.on||(wig&&dg))e.preventDefault()},{passive:false});
+ const up=e=>{if(lp){clearTimeout(lp.t);lp=null}if(!dg||e.pointerId!==dg.id)return;const x=dg;dg=null;if(!x.on)return;x.h.classList.remove('wgdrag');x.g.remove();eat=Date.now()+400;
+   const A=AC(),vis=[...document.querySelectorAll('#view .hgrid>.hs')].map(h=>h.dataset.hs);A.save({order:[...vis,...A.c.order.filter(k=>!vis.includes(k))]})};
+ document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+ document.addEventListener('click',e=>{if(eat){const on=Date.now()<eat;eat=0;if(on&&e.target.closest('#view .hs')){e.preventDefault();e.stopPropagation();return}}
+   if(!wig)return;let b;
+   if(b=e.target.closest('[data-wgsz]')){const A=AC(),c=A.c,k=b.dataset.wgsz;A.save({size:{...c.size,[k]:{s:'m',m:'l',l:'w',w:'s'}[szOf(c,k)]}});e.stopPropagation();return}
+   if(b=e.target.closest('[data-wghide]')){const A=AC(),k=b.dataset.wghide;A.save({hidden:[...A.c.hidden,k]});toast('Hidden. Bring it back from Arrange.',false);e.stopPropagation();return}
+   if(e.target.closest('[data-wgdone]')){wigOff();return}
+   if(e.target.closest('[data-wgmore]')){wigOff();openArrange();return}
+   if(e.target.closest('#view .hgrid>.hs')){e.preventDefault();e.stopPropagation()}},true);
+ document.addEventListener('keydown',e=>{if(wig&&e.key==='Escape')wigOff()});
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('#view .hgrid>.hs')&&(wig||lp))e.preventDefault()})}
+/* floating menu: Arrange, Settings and quick add from anywhere once the header has scrolled away */
+{const f=document.createElement('div');f.id='fab';f.hidden=true;f.innerHTML=`<div class="fabm" id="fabm" hidden role="menu"><button type="button" data-fab="add">Quick add</button><button type="button" data-fab="saw">I saw someone…</button><button type="button" data-fab="arr">Arrange</button><button type="button" data-fab="look">Customise</button><button type="button" data-fab="prefs">Settings</button><button type="button" data-fab="top">Back to top</button></div><button type="button" class="fabb" aria-label="Menu" aria-expanded="false" aria-controls="fabm"><i></i><i></i><i></i></button>`;document.body.append(f);
+ const m=f.querySelector('#fabm'),b=f.querySelector('.fabb'),tog=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+ new IntersectionObserver(([en])=>{f.hidden=en.isIntersecting;if(en.isIntersecting)tog(false)}).observe(document.querySelector('header.cover'));
+ b.onclick=()=>tog(m.hidden);document.addEventListener('click',e=>{if(!e.target.closest('#fab'))tog(false)});
+ m.addEventListener('click',e=>{const a=e.target.closest('[data-fab]')?.dataset.fab;if(!a)return;tog(false);
+   if(a==='top')scrollTo({top:0,behavior:'smooth'});else if(a==='add'){scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('capText').focus(),450)}
+   else if(a==='saw')openSaw();else if(a==='arr')openArrange();else openSettings(a)})}
+/* text boxes grow as you type; Enter still saves (Shift+Enter for a new line) */
+function growTA(t){if(!t||CSS.supports?.('field-sizing','content'))return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,320)+'px'}
+document.addEventListener('input',e=>{if(e.target.matches?.('textarea.grow'))growTA(e.target)});
+document.addEventListener('keydown',e=>{const t=e.target;if(t.matches?.('textarea.grow')&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();t.form?.requestSubmit()}});
+new MutationObserver(()=>{for(const t of document.querySelectorAll('#dFields textarea.grow'))growTA(t)}).observe(document.getElementById('dFields'),{childList:true});
 /* ---------- connections: weather, Spotify, Letterboxd, Zotero ---------- */
 const LX={sp:null,lb:null,zot:null,wx:null},LXerr={};
 const conn=()=>setDoc().conn||{},canCall=()=>!!window.mapPhone?.call;
@@ -2166,18 +2251,22 @@ function packGrid(g,U,nat){const its=[...g.children];if(!its.length)return;
   const R=its.map(i=>i.getBoundingClientRect()),gb=g.getBoundingClientRect().bottom;
   st.forEach(it=>{const r=R[its.indexOf(it)];let t=gb;its.forEach((o,j)=>{const q=R[j];if(o!==it&&q.left<r.right-2&&q.right>r.left+2&&q.top>=r.bottom-2)t=Math.min(t,q.top)});
     const v='span '+Math.max(1,Math.round((t-r.top)/U));if(it.style.gridRowEnd!==v)it.style.gridRowEnd=v})}
-function measureHome(g){const its=[...g.children];for(const e of g.querySelectorAll('[data-more].show'))e.classList.remove('show');
+function measureHome(g){const its=[...g.children];for(const b of g.querySelectorAll(':scope>.hs>.hsmore'))b.remove();for(const e of g.querySelectorAll('[data-more].show'))e.classList.remove('show');
   for(const it of its){it.style.alignSelf='start';for(const c of it.children)c.style.height='auto'}
   const out=its.map(it=>it.offsetHeight);
   for(const it of its){it.style.alignSelf='';for(const c of it.children)c.style.height=''}
   its.forEach((it,i)=>natH[it.dataset.hs]=out[i]);natW=g.clientWidth;return out}
-let packRO=null,packQ=0,natW=0;
+let packRO=null,packQ=0,natW=0;const stripOpen=new Set();
+function stripBtns(g){for(const it of g.children){if(!it.classList.contains('w')){it.querySelector(':scope>.hsmore')?.remove();continue}const k=it.dataset.hs,op=stripOpen.has(k);it.classList.toggle('open',op);
+  const c=it.firstElementChild,over=c&&c.scrollHeight>c.clientHeight+4;it.classList.toggle('fits',!op&&!over);let b=it.querySelector(':scope>.hsmore');
+  if(op||over){if(!b){b=document.createElement('button');b.type='button';b.className='chip hsmore';b.dataset.strip=k;it.append(b)}b.textContent=op?'Show less':'Show more'}else b?.remove()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-strip]');if(!b)return;const k=b.dataset.strip;stripOpen.has(k)?stripOpen.delete(k):stripOpen.add(k);const g=b.closest('.hgrid');stripBtns(g);packHome()});
 /* a stretched card fills its extra room with more detail: hidden bits are shown in order while they still fit */
 function reveal(it){const sec=it.firstElementChild;if(!sec||it.children.length>1)return;
   const c=[...it.querySelectorAll('[data-more]')].filter(e=>getComputedStyle(e).display==='none').map((e,i)=>({e,p:+e.dataset.more||1,i})).sort((a,b)=>a.p-b.p||a.i-b.i);
   let skip=null;for(const{e,p}of c){if(p===skip)continue;e.classList.add('show');if(sec.scrollHeight>sec.clientHeight+1){e.classList.remove('show');skip=p}}}
 function packHome(){const g=document.querySelector('#view .hgrid');packRO?.disconnect();if(!g)return;
-  const run=()=>{packQ=0;if(!g.isConnected)return;const nh=measureHome(g);if(g.classList.contains('pack'))packGrid(g,HU,it=>nh[[...g.children].indexOf(it)]);else for(const it of g.children)it.style.gridRowEnd='';for(const it of g.children)if(it.classList.contains('st'))reveal(it)};
+  const run=()=>{packQ=0;if(!g.isConnected)return;const nh=measureHome(g);if(g.classList.contains('pack'))packGrid(g,HU,it=>nh[[...g.children].indexOf(it)]);else for(const it of g.children)it.style.gridRowEnd='';for(const it of g.children)if(it.classList.contains('st'))reveal(it);stripBtns(g)};
   run();packRO=new ResizeObserver(()=>{if(!packQ)packQ=requestAnimationFrame(run)});
   for(const it of g.children)for(const c of it.children)packRO.observe(c);packRO.observe(g)}
 /* every tab can be arranged: its sections are worked out from the page itself */
@@ -2225,7 +2314,7 @@ function drawArrange(){const A=AC(),c=A.c;$('dTitle').textContent='Arrange '+(VN
   $('dFields').innerHTML=top+`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b> of <b>${esc(VNAME[view]||'this tab')}</b>. Switch tabs to arrange another one. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own&&A.home?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}
   ${A.home?`<label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span class="aname">Weeks ahead (in the header)</span><select class="chip" data-awkn aria-label="How many weeks">${[2,4,6,8].map(n=>`<option value="${n}" ${n===c.wkn?'selected':''}>${n} weeks</option>`).join('')}</select></label>`:''}
   <label class="arow"><input type="checkbox" data-apack ${c.pack?'checked':''}><span class="aname">Fit cards into gaps <small style="display:block;color:var(--mut);font-weight:400">Cards stack up in columns, so small ones can sit beside a tall one.</small></span></label>
-  <p class="ahelp">Drag cards to move them. Tap a card to change its size: Small, Medium, Large. ◂ ▸ swaps which side a smaller card sits on. ↕ stretches a card to fill the empty space below it.</p>
+  <p class="ahelp">${matchMedia('(pointer:coarse)').matches?'Hold a card for a moment, then drag it to move it (a quick swipe just scrolls).':'Drag cards to move them.'} Tap a card to change its size: Small, Medium, Large, Strip (full width but short, with Show more). ◂ ▸ swaps which side a smaller card sits on. ↕ stretches a card to fill the empty space below it.</p>
   <div class="abrd ${ph?'p':'w'} ${c.pack?'pack':''}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
   <p class="ahelp" style="margin-top:14px">${A.home?'Not on your Home. Drag one up, or tap +, to add it.':'Hidden from this tab. Drag one up, or tap +, to bring it back.'} Drag a card down here to hide it.</p>
   <div class="atray" id="atray">${hid.map(k=>tile(k,true)).join('')||''}</div>
@@ -2248,9 +2337,12 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC()
 {let d=null;
  const scroller=()=>$('dlg');
  $('dFields').addEventListener('pointerdown',e=>{const t=e.target.closest('.atile');if(!t||!cur?.arr||e.target.closest('button')||e.button>0)return;
-   const r=t.getBoundingClientRect();d={t,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,w:r.width,on:false,id:e.pointerId};t.setPointerCapture?.(e.pointerId)});
+   const r=t.getBoundingClientRect(),touch=e.pointerType==='touch';d={t,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,w:r.width,on:false,id:e.pointerId,touch,armed:!touch};
+   if(touch){const me=d;d.ht=setTimeout(()=>{if(d!==me)return;me.armed=true;t.classList.add('armed');navigator.vibrate?.(8)},260)}else t.setPointerCapture?.(e.pointerId)});
+ document.addEventListener('touchmove',e=>{if(d?.armed&&d.touch)e.preventDefault()},{passive:false});
  document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;
-   if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;d.on=true;d.g=d.t.cloneNode(true);d.g.classList.add('aghost');d.g.style.width=d.w+'px';document.body.append(d.g);d.t.classList.add('dragging')}
+   if(!d.armed){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){clearTimeout(d.ht);d=null}return}
+   if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<(d.touch?2:6))return;d.on=true;d.g=d.t.cloneNode(true);d.g.classList.add('aghost');d.g.style.width=d.w+'px';document.body.append(d.g);d.t.classList.add('dragging')}
    e.preventDefault();d.g.style.left=(e.clientX-d.ox)+'px';d.g.style.top=(e.clientY-d.oy)+'px';
    const sc=scroller(),sr=sc.getBoundingClientRect();if(e.clientY<sr.top+50)sc.scrollTop-=10;else if(e.clientY>sr.bottom-50)sc.scrollTop+=10;
    const el=document.elementFromPoint(e.clientX,e.clientY),o=el?.closest('.atile'),brd=$('abrd'),tray=$('atray');
@@ -2260,17 +2352,17 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC()
    if(el?.closest('#atray')){if(d.t.parentElement!==tray)tray.append(d.t)}
    else if(el?.closest('#abrd')){const ls=brd.lastElementChild;if(!ls||e.clientY>ls.getBoundingClientRect().bottom)brd.append(d.t)}
    if(d.t.parentElement===brd&&brd.classList.contains('pack')&&!d.t.style.gridRowEnd){d.t.style.gridRowEnd='span 34';d.t.style.minHeight='58px'}else if(d.t.parentElement===tray){d.t.style.gridRowEnd='';d.t.style.minHeight=''}});
- const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;
+ const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;clearTimeout(x.ht);x.t.classList.remove('armed');if(e.type==='pointercancel'&&!x.on)return;
    $('abrd')?.classList.remove('over');$('atray')?.classList.remove('over');
    if(x.on){x.g.remove();x.t.classList.remove('dragging');if(e.type==='pointerup')arrSave();else setTimeout(drawArrange,30);return}
-   if(e.type==='pointerup'&&x.t.closest('#abrd')){const A=AC(),c=A.c,k=x.t.dataset.k;A.save({size:{...c.size,[k]:{s:'m',m:'l',l:'s'}[szOf(c,k)]}});setTimeout(drawArrange,30)}};
+   if(e.type==='pointerup'&&x.t.closest('#abrd')){const A=AC(),c=A.c,k=x.t.dataset.k;A.save({size:{...c.size,[k]:{s:'m',m:'l',l:'w',w:'s'}[szOf(c,k)]}});setTimeout(drawArrange,30)}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
 const HT0={music:'Music',films:'Films',weather:'',papers:'Papers',folks:'People',bikes:'Bikes',chart:'',chart2:'',status:'Status',notes:'Notes',countdown:'Countdown',strava:'Runs & rides',counter:'Visits',jar:'This week’s jar',hot:'What\'s hot',quests:'Current quests',reminders:'Reminders',dice:'',lists:''};
 function htitle(k){const s=document.querySelector(`[data-hs="${k}"]`);if(!s)return k in HT0?HT0[k]:HSEC[k][0];const el=s.querySelector('h2');const tn=el&&[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return tn?tn.textContent.trim():''}
 $('dFields').addEventListener('click',e=>{if(!cur?.arr||!e.target.closest('[data-acopy]'))return;const s={...setDoc()};delete s.homeP;items=items.map(x=>x.id==='settings'?s:x);put(s);setTimeout(drawArrange,30)});
 $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const c=homeCfg();
   if(b=e.target.closest('[data-amv]')){const[k,d]=b.dataset.amv.split(':'),o=[...c.order],i=o.indexOf(k),j=i+ +d;[o[i],o[j]]=[o[j],o[i]];saveHome({order:o});setTimeout(drawArrange,30)}
-  else if(b=e.target.closest('[data-asize]')){const k=b.dataset.asize,sz=szOf(c,k),nx={s:'m',m:'l',l:'s'}[sz];saveHome({size:{...c.size,[k]:nx}});setTimeout(drawArrange,30)}
+  else if(b=e.target.closest('[data-asize]')){const k=b.dataset.asize,sz=szOf(c,k),nx={s:'m',m:'l',l:'w',w:'s'}[sz];saveHome({size:{...c.size,[k]:nx}});setTimeout(drawArrange,30)}
   else if(b=e.target.closest('[data-aside]')){const k=b.dataset.aside;saveHome({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
   else if(e.target.closest('[data-areset]')){AC().reset();setTimeout(drawArrange,30)}});
 $('dFields').addEventListener('change',e=>{if(!cur?.arr)return;let t;const c=AC().c,saveHome=AC().save;
@@ -2501,9 +2593,10 @@ function drawPace(){const s=$('pacech');if(!s)return;const W=s.clientWidth,H=s.c
 const roP=new ResizeObserver(()=>{if(view==='training')drawPace()});roP.observe($('view'));
 /* re-drawing the page keeps you where you were: the page holds its height while it rebuilds, then the scroll is put back */
 let lastView=null,holdT=0;
-function render(){if(!lxStarted&&items.length){lxStarted=true;setTimeout(lxAll,400)}const same=lastView===view,y=scrollY,v=$('view');lastView=view;
+const isCompact=()=>{const c=setDoc().compact||{};return LAY()==='phone'?c.phone!==false:!!c.wide};
+function render(){document.body.classList.toggle('cmp',isCompact());if(!lxStarted&&items.length){lxStarted=true;setTimeout(lxAll,400)}const same=lastView===view,y=scrollY,v=$('view');lastView=view;
   if(same&&v){v.style.minHeight=v.offsetHeight+'px';clearTimeout(holdT)}
-  render0();
+  render0();if(wig){if(!same)wigOff();else wigDecorate()}
   if(same&&v){if(Math.abs(scrollY-y)>1)scrollTo(0,y);holdT=setTimeout(()=>{v.style.minHeight=''},700)}else if(v)v.style.minHeight=''}
 function render0(){
   applySkin();
@@ -2581,7 +2674,7 @@ function open(it,isNew){
     if(ty==='logkind')return `<label for="f_${k}">${lab}</label><select id="f_${k}">${Object.entries(LK).map(([v,[t]])=>`<option value="${v}" ${(it.kind||'lab')===v?'selected':''}>${t}</option>`).join('')}</select>`;
     if(ty==='kind')return `<label for="f_${k}">${lab}</label><select id="f_${k}">${Object.entries(KIND).map(([v,o])=>`<option value="${v}" ${(it.kind||'kg')===v?'selected':''}>${o.l}</option>`).join('')}</select>`;
     if(ty==='hobby')return `<label for="f_${k}">${lab}</label><select id="f_${k}"><option value="">None</option>${by('hobbies').map(h=>`<option value="${esc(h.id)}" ${it.hobby===h.id?'selected':''}>${esc(h.title)}</option>`).join('')}</select>`;
-    return `<label for="f_${k}">${lab}</label><input ${ty?`type="${ty}"`:''} id="f_${k}" value="${v}" ${k==='title'?'required':''}>`;
+    return ty?`<label for="f_${k}">${lab}</label><input type="${ty}" id="f_${k}" value="${v}" ${k==='title'?'required':''}>`:`<label for="f_${k}">${lab}</label><textarea class="grow" rows="1" id="f_${k}" ${k==='title'?'required':''}>${v}</textarea>`;
   }).join('');
   const r=$('f_prog');if(r)r.oninput=()=>$('pv').textContent=r.value+'%';
   if($('pp')){drawPP();const addNP=()=>{const v=$('np').value.trim();if(!v)return;const ex=by('people').find(p=>p.title.toLowerCase()===v.toLowerCase());if(ex)cur.ppl.add(ex.id);else{const id=uid();cur.newP.push({id,sec:'people',title:v,every:21});cur.ppl.add(id)}$('np').value='';drawPP()};
