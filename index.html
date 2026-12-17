@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217195107'</script>
+<script>window.SITE=true;window.BUILD='20261217195249'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -667,7 +667,7 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 .ptg{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}@media(max-width:640px){.ptg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pt{padding:10px 4px 8px}.pt .ptn{display:none}}
 .pt{display:grid;justify-items:center;gap:3px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}.pt:hover{border-color:var(--h)}
 .pt .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--h);margin-bottom:4px}.pt b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden}.pt small{font-size:12px;color:var(--mut)}.pt .heat{width:80%;height:6px;margin-top:2px}.pt.due{border-color:color-mix(in srgb,var(--h) 70%,var(--line))}.pt .ptn{color:var(--ink);font-size:11px}
-.pt.clh0{display:none}
+.pt.clh0{display:none}.trsw{justify-content:center;margin:0 0 14px}.vtt button{width:auto;padding:0 22px;height:38px;font:600 15px var(--fb,inherit);color:var(--ink)}.vtt{min-width:220px}.vtt button{flex:1}
 .nwrap{position:relative}.nwrap>.nudge{padding-right:46px}.nclose{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}.nclose svg{display:block}.nclose:hover{color:var(--ink)}
 .plg.plgs{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.plt{display:grid;gap:6px;padding:10px 12px!important;align-content:start}.plt b{font:700 16px/1.2 var(--fh);white-space:nowrap;overflow:hidden;cursor:pointer}.plt small{color:var(--mut);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.plt .acts{display:flex;gap:6px;margin:0}
 @media(max-width:640px){.plg.plgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1204,6 +1204,9 @@ function vPeople(){
   <section class="hist"><div class="hd"><h2>Recent catch-ups</h2></div>${past.length?past.map(e=>`<div class="ag" style="--c:var(--pnk)"><span class="tm">${-dd(e.date)===0?'Today':pd(e.date).getDate()+' '+MON[pd(e.date).getMonth()]}</span><div class="tt" data-ev="${esc(e.id)}">${esc(e.title)}</div>${pav(e)}</div>`).join(''):'<p class="empty">Nothing logged yet. "Saw them today" or a past calendar plan with them shows up here.</p>'}</section>`;
 }
 
+/* Training shows one side at a time: Gym (weights, plans, exercises) or Cardio (runs and rides) */
+function vTrainTab(){const m=W().train?.mode==='cardio'?'cardio':'gym';
+  return `<div class="hd trsw"><span class="vt vtt" role="group" aria-label="Show">${[['gym','Gym'],['cardio','Cardio']].map(([k,l])=>`<button type="button" data-vt="train:${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</span></div>`+(m==='cardio'?stravaSection():vTrain())}
 function vHob(){
   const t=today(),big=['big','cards'].includes(W().hob?.mode);
   const hs=by('hobbies').map(h=>({h,l:hobLast(h)})).sort((a,b)=>hobHeat(b.h)-hobHeat(a.h)||((b.l||'')>(a.l||'')?1:-1));
@@ -2803,7 +2806,7 @@ $('weeks').style.display=$('wkhd').style.display=view==='home'?'':'none';
   const w=by('wins');$('jarline').innerHTML=w.length?`From the jar: <b>${esc(w[Math.floor(Date.now()/36e5)%w.length].title)}</b>`:'Everything going on, in one place.';
   if(mode==='wait')return;
   $('nudges').innerHTML=view==='home'?'':nudges();
-  $('view').innerHTML=subTabs()+(view==='calendar'?vCal():view==='people'?vPeople():view==='hangouts'?vHang():view==='hobbies'?vHob():view==='training'?stravaSection()+vTrain():view==='cooking'?vCook():view==='garage'?vGarage():view==='phd'?vPhd():view==='skills'?vSkills():view==='ach'?vAch():view==='weeks'?vWeeks():view==='lists'?vLists():vHome());
+  $('view').innerHTML=subTabs()+(view==='calendar'?vCal():view==='people'?vPeople():view==='hangouts'?vHang():view==='hobbies'?vHob():view==='training'?vTrainTab():view==='cooking'?vCook():view==='garage'?vGarage():view==='phd'?vPhd():view==='skills'?vSkills():view==='ach'?vAch():view==='weeks'?vWeeks():view==='lists'?vLists():vHome());
   if(view!=='home'){clAuto($('view'));clampText($('view'));arrangeView();fitText($('view'));fitText($('nudges'))}if(view==='home'){applyTitles();clampText($('view'));fitText($('view'));packHome();$('weeks').innerHTML=weeks();$('wkttl').textContent=`Next ${homeCfg().wkn} weeks`;const w=$('heatw');if(w)requestAnimationFrame(()=>drawHeat(w,'home'))}else xpUpdate();
   setTimeout(checkAch,0);
   countVisit();
