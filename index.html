@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217195249'</script>
+<script>window.SITE=true;window.BUILD='20261217200149'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -2109,7 +2109,7 @@ LKQ.addEventListener?.('change',()=>{selStk=null;render()});
 function homeRaw(){const s=setDoc();return LAY()==='phone'&&s.homeP?s.homeP:(s.home||{})}
 const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:(c.def?.[k]||HSEC[k]?.[1]||'l')};
 const HDEF=['reminders','dice','lists','hot','jar','quests'];
-function homeCfg(){const h=homeRaw();const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
+function homeCfg(){const h0=homeRaw(),uq=a=>a?[...new Set(a)]:a,h={...h0,order:uq(h0.order),hidden:uq(h0.hidden)};const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
   const known=h.order||HDEF;return{order,hidden:h.hidden?[...h.hidden,...Object.keys(HSEC).filter(k=>!known.includes(k)&&!h.hidden.includes(k))]:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false,wkn:[2,4,6,8].includes(+h.wkn)?+h.wkn:8,titles:h.titles||{},pack:!!h.pack,st:h.st||{}}}
 const W=()=>setDoc().w||{};
 function saveW(patch){const s=setDoc();put({...s,w:{...(s.w||{}),...patch}})}
@@ -2312,7 +2312,7 @@ function wFolks(){const ids=W().folks?.ids,all=people(),ps=ids?.length?ids.map(g
 /* bikes from the garage */
 function bikeMode(){const m=W().bikes?.mode||'auto';return m==='auto'?(szOf(homeCfg(),'bikes')==='s'?'slides':'list'):m}
 function wBikes(){const order=Object.keys(BST),bs=by('bike').filter(b=>b.status!=='sold').sort((a,b)=>order.indexOf(a.status||'project')-order.indexOf(b.status||'project')),sl=bikeMode()==='slides'&&bs.length>0;
-  const head=`<div class="hd"><h2><a href="#garage" style="color:inherit;text-decoration:none">Bikes</a></h2>${sl&&bs.length>1?`<span class="bnav"><button type="button" class="chip ico" data-bsn="-1" aria-label="Previous bike">${IC.prev}</button><button type="button" class="chip ico" data-bsn="1" aria-label="Next bike">${IC.next}</button></span>`:''}<button class="chip" data-wedit="bikes">Edit</button></div>`;
+  const head=`<div class="hd"><h2><a href="#garage" style="color:inherit;text-decoration:none">Bikes</a></h2>${bs.length?vtog('bikes',sl?'slides':'list',['list','slides']):''}${sl&&bs.length>1?`<span class="bnav"><button type="button" class="chip ico" data-bsn="-1" aria-label="Previous bike">${IC.prev}</button><button type="button" class="chip ico" data-bsn="1" aria-label="Next bike">${IC.next}</button></span>`:''}<button class="chip" data-wedit="bikes">Edit</button></div>`;
   if(!bs.length)return `<section class="wbks">${head}<p class="empty">Add bikes in the Garage and they’ll show here.</p></section>`;
   const info=b=>{const js=bikeJobs(b.id),jd=js.filter(j=>j.done).length,nx=js.find(j=>!j.done),pn=bikeParts(b.id).filter(p=>p.status==='need').length,mk=bikeKm(b);return{js,jd,nx,line:[js.length?`${jd} of ${js.length} jobs`:'',pn?`${pn} part${pn>1?'s':''} needed`:'',mk.km?`${Math.round(mk.km).toLocaleString()} km`:''].filter(Boolean).join(' · ')||esc([b.frame,b.colour].filter(Boolean).join(' · '))}};
   if(sl)return `<section class="wbks slides">${head}<div class="bsl" data-bsl data-sec="${+W().bikes?.sec||6}">${bs.map(b=>{const[sn,sc]=BST[b.status]||BST.project,f=info(b);
@@ -2438,8 +2438,8 @@ function headText(el){const h=el.matches('h2,h3')?el:el.querySelector('h2,h3');i
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
 const vlayKey=()=>LAY()==='phone'?'vlayP':'vlay';
 function viewRaw(v){const s=setDoc();return(LAY()==='phone'&&s.vlayP?.[v])||s.vlay?.[v]||null}
-function viewCfg(v){const h=viewRaw(v)||{},keys=vB.map(b=>b.k),order=(h.order||[]).filter(k=>keys.includes(k));for(const k of keys)if(!order.includes(k))order.push(k);
-  return{order,hidden:(h.hidden||[]).filter(k=>keys.includes(k)),size:h.size||{},side:h.side||{},pack:!!h.pack,st:h.st||{},titles:{},def:Object.fromEntries(vB.map(b=>[b.k,b.def]))}}
+function viewCfg(v){const h=viewRaw(v)||{},keys=vB.map(b=>b.k),order=[...new Set(h.order||[])].filter(k=>keys.includes(k));for(const k of keys)if(!order.includes(k))order.push(k);
+  return{order,hidden:[...new Set(h.hidden||[])].filter(k=>keys.includes(k)),size:h.size||{},side:h.side||{},pack:!!h.pack,st:h.st||{},titles:{},def:Object.fromEntries(vB.map(b=>[b.k,b.def]))}}
 function saveView(v,p){const s=setDoc(),key=vlayKey(),c=viewCfg(v),all={...(s[key]||{})};if(p===null)delete all[v];else all[v]={order:c.order,hidden:c.hidden,size:c.size,side:c.side,pack:c.pack,st:c.st,...p};put({...s,[key]:all})}
 function arrangeView(){const root=$('view'),els=[...root.children];vB=[];let i=0;
   while(i<els.length&&els[i].matches('nav.subt,.hd,p.sub,.tstats'))i++;
@@ -2500,7 +2500,7 @@ function placePop(){const p=$('asel'),w=$('awrap');if(!p||!w)return;const t=$('a
   requestAnimationFrame(()=>p.scrollIntoView({block:'nearest',behavior:'smooth'}))}
 /* show where the picked card is on the real page */
 function showReal(k){const r=document.querySelector(`#view .hgrid>.hs[data-hs="${CSS.escape(k)}"]`);if(!r)return;const b=r.getBoundingClientRect();if(b.top<60||b.bottom>innerHeight-40)scrollTo({top:Math.max(0,b.top+scrollY-80),behavior:'smooth'});r.classList.remove('locate');void r.offsetWidth;r.classList.add('locate');setTimeout(()=>r.classList.remove('locate'),1800)}
-function arrSave(){const brd=[...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k),tr=[...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k);AC().save({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
+function arrSave(){const brd=[...new Set([...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k))],tr=[...new Set([...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k))].filter(k=>!brd.includes(k));AC().save({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
 $('dFields').addEventListener('toggle',e=>{if(cur?.arr&&e.target.matches('[data-attl]'))cur.tOpen=e.target.open},true);
 $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC(),c=A.c;
   if(b=e.target.closest('[data-tside]')){const k=b.dataset.tside;A.save({side:{...c.side,[k]:c.side[k]==='r'?'l':'r'}});setTimeout(drawArrange,30)}
