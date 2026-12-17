@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217014041'</script>
+<script>window.SITE=true;window.BUILD='20261217090220'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -2386,7 +2386,13 @@ function drawPace(){const s=$('pacech');if(!s)return;const W=s.clientWidth,H=s.c
   for(let i=0;i<6;i++){const d=add(T(),-182+i*31);g+=`<text x="${X(d)}" y="${H-6}" class="ax" text-anchor="middle">${MON[pd(d).getMonth()]}</text>`}
   s.innerHTML=g}
 const roP=new ResizeObserver(()=>{if(view==='training')drawPace()});roP.observe($('view'));
-function render(){
+/* re-drawing the page keeps you where you were: the page holds its height while it rebuilds, then the scroll is put back */
+let lastView=null,holdT=0;
+function render(){const same=lastView===view,y=scrollY,v=$('view');lastView=view;
+  if(same&&v){v.style.minHeight=v.offsetHeight+'px';clearTimeout(holdT)}
+  render0();
+  if(same&&v){if(Math.abs(scrollY-y)>1)scrollTo(0,y);holdT=setTimeout(()=>{v.style.minHeight=''},700)}else if(v)v.style.minHeight=''}
+function render0(){
   applySkin();
   $('tabs').innerHTML=navHtml();
 $('weeks').style.display=$('wkhd').style.display=view==='home'?'':'none';
