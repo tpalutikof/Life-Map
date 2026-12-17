@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217131840'</script>
+<script>window.SITE=true;window.BUILD='20261217132048'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -710,7 +710,7 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .ahelp{color:var(--mut);font-size:14px;margin:10px 0 8px}
 .abrd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border:1.5px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);min-height:84px;align-content:start}
 .abrd.p{grid-template-columns:repeat(2,minmax(0,1fr))}.abrd{align-items:start}
-.abrd .atile{grid-column:1/-1}.abrd .atile.w{min-height:44px!important;border-style:dashed}.abrd .atile.m{grid-column:span 2}.abrd .atile.s{grid-column:span 1}
+.abrd .atile{grid-column:1/-1}.abrd .atile.w{border-style:dashed}.abrd .atile.m{grid-column:span 2}.abrd .atile.s{grid-column:span 1}
 .abrd.w .atile.m.r{grid-column:3/span 2}.abrd.w .atile.s.r{grid-column:4/span 1}
 .abrd.p .atile.m,.abrd.p .atile.m.r{grid-column:1/-1}.abrd.p .atile.s.r{grid-column:2/span 1}
 .atile.armed{outline:2px solid var(--acc);transform:scale(1.03)}
@@ -725,7 +725,13 @@ body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.has
 .abrd.over,.atray.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .abrd.pack{grid-auto-rows:2px;row-gap:0;grid-auto-flow:row dense}.abrd.pack .atile{margin-bottom:8px;align-self:start}.abrd .atile.st{align-self:stretch}
 .atile [data-tst][aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.atile.dragging{opacity:.3}.aghost button{display:none}
+.atile.dragging{opacity:.3}
+.abrd .atile .ab{display:none}.abrd .atile{padding:4px 6px;font-size:11.5px;gap:2px;justify-content:flex-start;overflow:hidden;min-height:0}.abrd .atile b{-webkit-line-clamp:2}.abrd .atile.tiny b{-webkit-line-clamp:1}
+.atile .szb{font-style:normal;font-size:10px;color:var(--mut)}.atray .szb{display:none}.abrd .atile.tiny .szb{display:none}
+.abrd .atile.sel{outline:2px solid var(--acc);outline-offset:1px;background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.asel{margin-top:10px;border:1px solid var(--acc);border-radius:12px;padding:10px 12px;display:grid;gap:8px;background:color-mix(in srgb,var(--acc) 6%,var(--card))}.aselh{display:flex;align-items:center;justify-content:space-between}
+.aseg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}.aseg button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;min-height:36px;cursor:pointer}.aseg button+button{border-left:1px solid var(--line)}.aseg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}
+.aselb{display:flex;flex-wrap:wrap;gap:6px}.aselb [aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.aghost button{display:none}
 .aghost{position:fixed;z-index:300;pointer-events:none;transform:rotate(2deg) scale(1.03);box-shadow:0 10px 24px rgb(0 0 0/.25);opacity:.95;cursor:grabbing;margin:0}
 .attl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 10px;align-items:center;padding-bottom:12px}
 .attl label{font-size:14px;margin:0!important}.attl input{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);min-width:0}
@@ -2403,21 +2409,28 @@ function drawArrange(){const A=AC(),c=A.c;$('dTitle').textContent='Arrange '+(VN
   const lab=k=>esc(A.name(k));
   const top=`<div class="arrtop"><button type="button" class="chip" data-afade aria-pressed="${$('ov').classList.contains('fade')}">See-through</button><button type="button" class="chip" data-apeek>Hide to check</button></div>`;
   if(!A.home&&vB.length<2){$('dFields').innerHTML=top+`<p class="lnote">There’s only one section on the ${esc(VNAME[view]||'')} tab, so there’s nothing to move here. Pick another tab above and the arranger switches to it.</p>`;return}
-  const tile=(k,inTray)=>{const sz=szOf(c,k);return `<div class="atile ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}" data-k="${k}" title="${inTray?'Drag up, or tap +, to add':'Drag to move · tap to resize'}"><b>${lab(k)}</b><span class="ab"><span class="sz">${SZN[sz]}</span><button type="button" data-tside="${k}" ${sz==='l'||(ph&&sz==='m')?'hidden':''} aria-label="Move to the other side">${c.side[k]==='r'?'▸':'◂'}</button><button type="button" data-tst="${k}" aria-pressed="${!!c.st[k]}" aria-label="Stretch to fill the space below" title="Stretch to fill the space below">↕</button><button type="button" data-thide="${k}" aria-label="Hide ${lab(k)}">×</button><button type="button" data-tadd="${k}" aria-label="Add ${lab(k)}">+</button></span></div>`};
+  const tile=(k,inTray)=>{const sz=szOf(c,k);return `<div class="atile ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''} ${!inTray&&cur.asel===k?'sel':''}" data-k="${k}" title="${inTray?'Drag up, or tap +, to add':'Drag to move · click to pick'}"><b>${lab(k)}</b><i class="szb">${SZN[sz]}</i><span class="ab"><span class="sz">${SZN[sz]}</span><button type="button" data-tside="${k}" ${sz==='l'||(ph&&sz==='m')?'hidden':''} aria-label="Move to the other side">${c.side[k]==='r'?'▸':'◂'}</button><button type="button" data-tst="${k}" aria-pressed="${!!c.st[k]}" aria-label="Stretch to fill the space below" title="Stretch to fill the space below">↕</button><button type="button" data-thide="${k}" aria-label="Hide ${lab(k)}">×</button><button type="button" data-tadd="${k}" aria-label="Add ${lab(k)}">+</button></span></div>`};
   const vis=c.order.filter(k=>!c.hidden.includes(k)),hid=c.order.filter(k=>c.hidden.includes(k));
   $('dFields').innerHTML=top+`<p class="lnote">You're arranging the <b>${ph?'phone':'laptop'} layout</b> of <b>${esc(VNAME[view]||'this tab')}</b>. Switch tabs to arrange another one. ${ph?(own?'Your laptop layout is separate.':'It starts as a copy of your laptop layout; changes here only affect phone-sized screens.'):'Phone-sized screens can have their own layout: arrange them from your phone.'}</p>${ph&&own&&A.home?'<button type="button" class="ghost" data-acopy style="margin:0 0 10px">Start again from the laptop layout</button>':''}
   ${A.home?`<label class="arow"><input type="checkbox" data-aweeks ${c.weeks?'checked':''}><span class="aname">Weeks ahead (in the header)</span><select class="chip" data-awkn aria-label="How many weeks">${[2,4,6,8].map(n=>`<option value="${n}" ${n===c.wkn?'selected':''}>${n} weeks</option>`).join('')}</select></label>`:''}
   <label class="arow"><input type="checkbox" data-apack ${c.pack?'checked':''}><span class="aname">Fit cards into gaps <small style="display:block;color:var(--mut);font-weight:400">Cards stack up in columns, so small ones can sit beside a tall one.</small></span></label>
-  <p class="ahelp">${matchMedia('(pointer:coarse)').matches?'Hold a card for a moment, then drag it to move it (a quick swipe just scrolls).':'Drag cards to move them.'} Tap a card to change its size: Small, Medium, Large, Strip (full width but short, with Show more). ◂ ▸ swaps which side a smaller card sits on. ↕ stretches a card to fill the empty space below it.</p>
+  <p class="ahelp">This is a small copy of your page, same shapes and order. ${matchMedia('(pointer:coarse)').matches?'Hold a card for a moment, then drag it to move it (a quick swipe just scrolls).':'Drag a card to move it.'} ${matchMedia('(pointer:coarse)').matches?'Tap':'Click'} a card to pick it, then change its size or hide it below.</p>
   <div class="abrd ${ph?'p':'w'} ${c.pack?'pack':''}" id="abrd">${vis.map(k=>tile(k,false)).join('')}</div>
+  ${cur.asel&&vis.includes(cur.asel)?(k=>{const sz=szOf(c,k);return `<div class="asel"><div class="aselh"><b>${lab(k)}</b><button type="button" class="lnk" data-aunsel>Done</button></div><div class="aseg" role="group" aria-label="Size">${['s','m','l','w'].map(z=>`<button type="button" data-aset="${z}" aria-pressed="${sz===z}">${SZN[z]}</button>`).join('')}</div><div class="aselb">${sz!=='l'&&sz!=='w'&&!(ph&&sz==='m')?`<button type="button" class="chip sm" data-tside="${k}">${c.side[k]==='r'?'Sit on the left':'Sit on the right'}</button>`:''}<button type="button" class="chip sm" data-tst="${k}" aria-pressed="${!!c.st[k]}">${c.st[k]?'Stretched to fill below':'Stretch to fill below'}</button><button type="button" class="chip sm" data-ahide="${k}">Hide</button></div></div>`})(cur.asel):''}
   <p class="ahelp" style="margin-top:14px">${A.home?'Not on your Home. Drag one up, or tap +, to add it.':'Hidden from this tab. Drag one up, or tap +, to bring it back.'} Drag a card down here to hide it.</p>
   <div class="atray" id="atray">${hid.map(k=>tile(k,true)).join('')||''}</div>
   ${A.home?`<details class="grp" ${cur.tOpen?'open':''} data-attl><summary>Card titles</summary><p class="ahelp">Rename a card, or clear the box to hide its title.</p><div class="attl">${vis.map(k=>`<label for="at_${k}">${HSEC[k][0]}</label><input id="at_${k}" data-atitle="${k}" value="${esc(k in c.titles?c.titles[k]:(NOTITLE.includes(k)?'':htitle(k)))}" placeholder="No title" maxlength="40">`).join('')}</div></details>`:''}
   <button type="button" class="ghost" data-areset style="margin-top:6px">Reset to default layout</button>`;
   /* give each mini card roughly its real height, scaled down */
-  const brd=$('abrd'),gw=document.querySelector('#view .hgrid')?.clientWidth||natW||1000,sc=Math.min(.6,(brd.clientWidth-20)/gw);
-  for(const t of brd.children){const k=t.dataset.k,h=natH[k]?Math.round(natH[k]*sc):({s:90,m:90,l:70})[szOf(c,k)];t._h=Math.max(58,h);t.style.minHeight=t._h+'px'}
-  if(c.pack)packGrid(brd,2,t=>Math.max(t._h,t.offsetHeight)+8);else{const g=brd;[...g.children].forEach(t=>t.style.gridRowEnd='')}}
+  const brd=$('abrd'),rg=document.querySelector('#view .hgrid'),gw=rg?.clientWidth||natW||1000,cs=rg&&getComputedStyle(rg),cg=cs?parseFloat(cs.columnGap)||16:16,rgap=cs?(c.pack?(parseFloat(getComputedStyle(rg.firstElementChild||rg).paddingBottom)||cg):parseFloat(cs.rowGap)||cg):16;
+  const pad=10,sc=Math.min(.6,(brd.clientWidth-2*pad)/gw),mg=Math.max(3,Math.round(cg*sc)),minH=ph?40:22;brd.style.columnGap=mg+'px';brd.style.padding=pad+'px';
+  for(const t of brd.children){const k=t.dataset.k,real=rg?.querySelector(`:scope>.hs[data-hs="${CSS.escape(k)}"]`),rh=real?real.offsetHeight-(c.pack?rgap:0):natH[k]||({s:140,m:160,l:200,w:200})[szOf(c,k)];
+    t._h=Math.max(minH,Math.round(rh*sc));t.style.minHeight='';t.style.height=t.classList.contains('st')?'':t._h+'px';t.style.marginBottom=(c.pack?Math.max(3,Math.round(rgap*sc)):0)+'px'}
+  brd.style.rowGap=c.pack?'0':Math.max(3,Math.round(rgap*sc))+'px';
+  if(c.pack)packGrid(brd,2,t=>t._h+Math.max(3,Math.round(rgap*sc)));else{[...brd.children].forEach(t=>t.style.gridRowEnd='')}
+  for(const t of brd.children)t.classList.toggle('tiny',t._h<44)}
+/* show where the picked card is on the real page */
+function showReal(k){const r=document.querySelector(`#view .hgrid>.hs[data-hs="${CSS.escape(k)}"]`);if(!r)return;const b=r.getBoundingClientRect();if(b.top<60||b.bottom>innerHeight-40)scrollTo({top:Math.max(0,b.top+scrollY-80),behavior:'smooth'});r.classList.remove('locate');void r.offsetWidth;r.classList.add('locate');setTimeout(()=>r.classList.remove('locate'),1800)}
 function arrSave(){const brd=[...document.querySelectorAll('#abrd .atile')].map(t=>t.dataset.k),tr=[...document.querySelectorAll('#atray .atile')].map(t=>t.dataset.k);AC().save({order:[...brd,...tr],hidden:tr});setTimeout(drawArrange,30)}
 $('dFields').addEventListener('toggle',e=>{if(cur?.arr&&e.target.matches('[data-attl]'))cur.tOpen=e.target.open},true);
 $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC(),c=A.c;
@@ -2426,6 +2439,9 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC()
   else if(e.target.closest('[data-afade]')){const on=$('ov').classList.toggle('fade');e.target.closest('[data-afade]').setAttribute('aria-pressed',on)}
   else if(e.target.closest('[data-apeek]'))arrPeek(true)
   else if(b=e.target.closest('[data-thide]')){$('atray').append(b.closest('.atile'));arrSave()}
+  else if(b=e.target.closest('[data-ahide]')){const t=$('abrd').querySelector(`[data-k="${CSS.escape(b.dataset.ahide)}"]`);cur.asel=null;if(t){$('atray').append(t);arrSave()}}
+  else if(b=e.target.closest('[data-aset]')){const k=cur.asel;if(k){A.save({size:{...c.size,[k]:b.dataset.aset}});setTimeout(()=>{drawArrange();showReal(k)},30)}}
+  else if(e.target.closest('[data-aunsel]')){cur.asel=null;drawArrange()}
   else if(b=e.target.closest('[data-tadd]')){$('abrd').append(b.closest('.atile'));arrSave()}});
 /* drag cards around the mini Home (mouse, pen or finger) */
 {let d=null;
@@ -2449,7 +2465,7 @@ $('dFields').addEventListener('click',e=>{if(!cur?.arr)return;let b;const A=AC()
  const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;clearTimeout(x.ht);x.t.classList.remove('armed');if(e.type==='pointercancel'&&!x.on)return;
    $('abrd')?.classList.remove('over');$('atray')?.classList.remove('over');
    if(x.on){x.g.remove();x.t.classList.remove('dragging');if(e.type==='pointerup')arrSave();else setTimeout(drawArrange,30);return}
-   if(e.type==='pointerup'&&x.t.closest('#abrd')){const A=AC(),c=A.c,k=x.t.dataset.k;A.save({size:{...c.size,[k]:{s:'m',m:'l',l:'w',w:'s'}[szOf(c,k)]}});setTimeout(drawArrange,30)}};
+   if(e.type==='pointerup'&&x.t.closest('#abrd')){const k=x.t.dataset.k;cur.asel=cur.asel===k?null:k;drawArrange();if(cur.asel)showReal(k)}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
 const HT0={music:'Music',films:'Films',weather:'',papers:'Papers',folks:'People',bikes:'Bikes',chart:'',chart2:'',status:'Status',notes:'Notes',countdown:'Countdown',strava:'Runs & rides',counter:'Visits',jar:'This week’s jar',hot:'What\'s hot',quests:'Current quests',reminders:'Reminders',dice:'',lists:''};
 function htitle(k){const s=document.querySelector(`[data-hs="${k}"]`);if(!s)return k in HT0?HT0[k]:HSEC[k][0];const el=s.querySelector('h2');const tn=el&&[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return tn?tn.textContent.trim():''}
