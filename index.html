@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217090220'</script>
+<script>window.SITE=true;window.BUILD='20261217093332'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -138,6 +138,7 @@ button{cursor:pointer}
 <style>
 main{padding:20px max(5vw,16px) 56px}
 .nudges{display:grid;gap:10px;margin-bottom:24px}
+.nbh .nx{min-width:34px;padding:0 8px}.nbf .ncl{margin-right:auto}
 .nstk{display:grid}.nstk>.nst{grid-area:1/1;min-width:0}.nstk>.nst:not(.on){visibility:hidden}
 .nbox{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px;display:grid;gap:10px}
 .nbh{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
@@ -886,7 +887,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
 const ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles','vlay','vlayP','logged','loc','jarStyle','harv'];
+const KEYS=['sec','title','note','date','time','last','prog','done','people','hobby','look','every','bday','snooze','ts','kind','rows','sets','img','skin','cover','status','phd','phdTitle','phdStart','phdEnd','easy','doneAt','end','jarGoal','xpw','skill','ingredients','method','mins','serves','tags','recipe','ach','custom','home','w','n','x','y','sw','rot','front','frame','colour','quest','bike','cost','from','sid','km','secs','elev','gear','poly','stype','stravaGear','homeP','lay','anc','bg','bgP','bgdim','cardop','frost','cor','nophone','caldue','mythemes','fontfiles','vlay','vlayP','logged','loc','jarStyle','harv','ndis'];
 const clean=o=>{const r={};for(const k of KEYS){const v=o[k];if(v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length))r[k]=v}return r};
 const AV=['#d9622b','#2f7d3e','#1d74b8','#c2366f','#7a5bc2','#a07a10','#0f8a83'];
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return AV[Math.abs(h)%AV.length]};
@@ -968,23 +969,32 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
 setInterval(()=>{if(Object.keys(pend).length)flush()},20000);
 
 /* nudges */
+let nKeys=[];
+document.addEventListener('click',e=>{let b;const s=setDoc(),until=add(T(),7),keep=Object.fromEntries(Object.entries(s.ndis||{}).filter(([,d])=>d>T()));
+  if(e.target.closest('[data-ndis]')){const k=nKeys[nIdx];if(!k)return;put({...s,ndis:{...keep,[k]:until}});toast('Hidden for a week.',false)}
+  else if(e.target.closest('[data-nclear]')){put({...s,ndis:{...keep,...Object.fromEntries(nKeys.map(k=>[k,until]))}});nIdx=0;toast('All cleared for a week.',false)}
+  else if(e.target.closest('[data-nback]')){put({...s,ndis:{}})}});
 function nudges(){
   const P=[],H=[],Tr=[],t=T(),many=view==='people'||view==='home';
   const ps=by('people').filter(p=>!(p.snooze&&p.snooze>t)&&!nextWith(p));
   const due=ps.map(p=>{const s=seen(p);return{p,s,d:s?-dd(s):null,ev:+p.every||21}}).filter(x=>x.d!==null&&x.d>=x.ev).sort((a,b)=>b.d/b.ev-a.d/a.ev);
-  for(const x of due.slice(0,many?20:2))P.push(`<div class="nudge" style="--c:var(--pnk)">${avatar(x.p,36)}<p>It's been <b>${x.d} days</b> since you saw <b>${esc(x.p.title)}</b>.</p><div class="acts"><button class="chip pri" data-n="plan" data-id="${esc(x.p.id)}">Add a date</button><button class="chip" data-n="saw" data-id="${esc(x.p.id)}">Saw them today</button><button class="chip" data-n="snooze" data-id="${esc(x.p.id)}">Not now</button></div></div>`);
-  if(P.length<2||many){const u=ps.find(p=>!seen(p));if(u)P.push(`<div class="nudge" style="--c:var(--blu)">${avatar(u,36)}<p>When did you last see <b>${esc(u.title)}</b>? Log it and the map will remind you to keep in touch.</p><div class="acts"><button class="chip pri" data-n="saw" data-id="${esc(u.id)}">Today</button><button class="chip" data-n="setlast" data-id="${esc(u.id)}">Pick a date</button><button class="chip" data-n="snooze" data-id="${esc(u.id)}">Not now</button></div></div>`)}
+  P.ids=[];H.ids=[];
+  for(const x of due.slice(0,many?20:2))P.ids.push(x.p.id),P.push(`<div class="nudge" style="--c:var(--pnk)">${avatar(x.p,36)}<p>It's been <b>${x.d} days</b> since you saw <b>${esc(x.p.title)}</b>.</p><div class="acts"><button class="chip pri" data-n="plan" data-id="${esc(x.p.id)}">Add a date</button><button class="chip" data-n="saw" data-id="${esc(x.p.id)}">Saw them today</button><button class="chip" data-n="snooze" data-id="${esc(x.p.id)}">Not now</button></div></div>`);
+  if(P.length<2||many){const u=ps.find(p=>!seen(p));if(u)P.ids.push(u.id),P.push(`<div class="nudge" style="--c:var(--blu)">${avatar(u,36)}<p>When did you last see <b>${esc(u.title)}</b>? Log it and the map will remind you to keep in touch.</p><div class="acts"><button class="chip pri" data-n="saw" data-id="${esc(u.id)}">Today</button><button class="chip" data-n="setlast" data-id="${esc(u.id)}">Pick a date</button><button class="chip" data-n="snooze" data-id="${esc(u.id)}">Not now</button></div></div>`)}
   const hs=by('hobbies').filter(h=>!(h.snooze&&h.snooze>t)).map(h=>{const l=hobLast(h);return{h,d:l?-dd(l):999}}).filter(x=>x.d>=14).sort((a,b)=>b.d-a.d);
   {const ws=wkDates(),pl=by('plan')[0];const last=ws.length?ws[ws.length-1]:null,d=last?-dd(last):null;if(pl&&(d===null||d>=5))Tr.push(`<div class="nudge" style="--c:#e8743b"><p>${d===null?'Ready to get going? Your':'Training has been quiet for <b>'+d+' days</b>. Your'} <b>${esc(pl.title)}</b> plan is ready when you are.</p><div class="acts"><button class="chip pri" data-startplan="${esc(pl.id)}">Start it now</button><a class="chip" href="#training" style="display:inline-grid;place-items:center;text-decoration:none">See training</a></div></div>`)}
-  if(hs.length){const x=hs[today().getDate()%Math.min(hs.length,4)];H.push(`<div class="nudge" style="--c:var(--grn)"><p>${x.d===999?'Fancy giving':'It has been '+x.d+' days since'} <b>${esc(x.h.title)}</b>${x.d===999?' a go this week?':'. Fancy a go this week?'}</p><div class="acts"><button class="chip pri" data-n="hplan" data-id="${esc(x.h.id)}">Plan a session</button><button class="chip" data-n="did" data-id="${esc(x.h.id)}">Did it today</button><button class="chip" data-n="snooze" data-id="${esc(x.h.id)}">Not now</button></div></div>`)}
+  if(hs.length){const x=hs[today().getDate()%Math.min(hs.length,4)];H.ids.push(x.h.id),H.push(`<div class="nudge" style="--c:var(--grn)"><p>${x.d===999?'Fancy giving':'It has been '+x.d+' days since'} <b>${esc(x.h.title)}</b>${x.d===999?' a go this week?':'. Fancy a go this week?'}</p><div class="acts"><button class="chip pri" data-n="hplan" data-id="${esc(x.h.id)}">Plan a session</button><button class="chip" data-n="did" data-id="${esc(x.h.id)}">Did it today</button><button class="chip" data-n="snooze" data-id="${esc(x.h.id)}">Not now</button></div></div>`)}
   const W=[];{const dow=today().getDay();if(dow===0||dow===1){const a=dow===0?weekOf(T()):add(weekOf(T()),-7);if(!get('wk-'+a)?.note&&!(setDoc().wkSnooze===a))W.push(`<div class="nudge" style="--c:#c77dab"><p>${dow===0?'Your week is nearly done.':'New week.'} Take a minute to write down the best bit of ${dow===0?'this':'last'} week.</p><div class="acts"><a class="chip pri" href="#weeks" style="display:inline-grid;place-items:center;text-decoration:none">Write a look-back</a></div></div>`)}}
   if(view==='home'){
-    const all=[...hangNudges().map(x=>['hang',x]),...W.map(x=>['week',x]),...Tr.map(x=>['train',x]),...P.map(x=>['people',x]),...H.map(x=>['hobby',x])];
-    if(!all.length)return '';
+    const ws=wkDates(),dow=today().getDay(),wa=dow===0?weekOf(T()):add(weekOf(T()),-7),dis=setDoc().ndis||{},off=k=>dis[k]&&dis[k]>t;
+    const keyOf=(tp,i)=>tp==='week'?'week:'+wa:tp==='train'?'train:'+(ws[ws.length-1]||'none'):tp==='people'?'ppl:'+(P.ids[i]||i):tp==='hobby'?'hob:'+(H.ids[i]||i):'x'+i;
+    const raw=[...hangNudges().map(x=>['hang',x.h,x.k]),...W.map((x,i)=>['week',x,keyOf('week',i)]),...Tr.map((x,i)=>['train',x,keyOf('train',i)]),...P.map((x,i)=>['people',x,keyOf('people',i)]),...H.map((x,i)=>['hobby',x,keyOf('hobby',i)])];
+    const all=raw.filter(a=>!off(a[2]));nKeys=all.map(a=>a[2]);
+    if(!all.length)return raw.length?`<section class="nbox nclear"><div class="nbh"><h2>Reminders</h2></div><p class="sub" style="margin:4px 0 0">All clear. They’ll come back in a week if they still need doing.</p><div class="acts" style="margin-top:10px"><button type="button" class="chip" data-nback>Show them again</button></div></section>`:'';
     nIdx=Math.max(0,Math.min(nIdx,all.length-1));const[tp,body]=all[nIdx];
     const TOP={hang:['Hangouts','#d9a441'],week:['Look-back','#c77dab'],train:['Training','#e8743b'],people:['People','var(--pnk)'],hobby:['Hobbies','var(--grn)']};
     const tabs=Object.entries(TOP).filter(([k])=>all.some(a=>a[0]===k)).map(([k,[l,c]])=>`<button type="button" class="ntab" data-ntab="${k}" aria-pressed="${k===tp}" style="--c:${c}"><i></i>${l}<span>${all.filter(a=>a[0]===k).length}</span></button>`).join('');
-    return `<section class="nbox ${Date.now()<nPause?'held':''}" style="--c:${TOP[tp][1]}"><div class="nbh"><h2>Reminders</h2><div class="ntabs">${tabs}</div></div><div class="nbb nstk">${all.map(([,x],i)=>`<div class="nst ${i===nIdx?'on':''}" ${i===nIdx?'':'aria-hidden="true" inert'}>${x}</div>`).join('')}</div><div class="nbf"><button type="button" class="chip" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>‹</button><span class="ndots" aria-label="Reminder ${nIdx+1} of ${all.length}">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><button type="button" class="chip" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>›</button></div></section>`;
+    return `<section class="nbox ${Date.now()<nPause?'held':''}" style="--c:${TOP[tp][1]}"><div class="nbh"><h2>Reminders</h2><div class="ntabs">${tabs}</div><button type="button" class="chip nx" data-ndis aria-label="Dismiss this reminder for a week" title="Dismiss for a week">✕</button></div><div class="nbb nstk">${all.map(([,x],i)=>`<div class="nst ${i===nIdx?'on':''}" ${i===nIdx?'':'aria-hidden="true" inert'}>${x}</div>`).join('')}</div><div class="nbf"><button type="button" class="chip ncl" data-nclear title="Dismiss them all for a week">Clear all</button><button type="button" class="chip" data-nstep="-1" aria-label="Previous reminder" ${nIdx===0?'disabled':''}>‹</button><span class="ndots" aria-label="Reminder ${nIdx+1} of ${all.length}">${all.map((a,i)=>`<button type="button" data-ndot="${i}" aria-label="Reminder ${i+1}" class="${i===nIdx?'on':''}" style="--c:${TOP[a[0]][1]}"></button>`).join('')}</span><button type="button" class="chip" data-nstep="1" aria-label="Next reminder" ${nIdx===all.length-1?'disabled':''}>›</button></div></section>`;
   }
   const pick={people:P,hobbies:H,training:Tr}[view]||[];
   return pick.join('');
@@ -1346,7 +1356,7 @@ async function loadHangs(){if(!window.SB)return;
     SB.channel('hangouts').on('postgres_changes',{event:'*',schema:'public',table:'hangout_replies'},again).on('postgres_changes',{event:'*',schema:'public',table:'hangout_options'},again).subscribe()}}
 addEventListener('site-ready',loadHangs);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hangSub)loadHangs()});addEventListener('online',()=>{if(hangSub)loadHangs()});
 function hangNudges(){return hangs.filter(x=>x.status==='open').map(x=>{const n=(x.hangout_replies||[]).filter(r=>!r.seen);if(!n.length)return '';
-  return `<div class="nudge" style="--c:#d9a441"><p><b>${esc(n.map(r=>r.name).slice(0,3).join(', '))}${n.length>3?' and '+(n.length-3)+' more':''}</b> replied to <b>${esc(x.title)}</b>.</p><div class="acts"><a class="chip pri" href="#hangouts" style="display:inline-grid;place-items:center">See replies</a></div></div>`}).filter(Boolean)}
+  return {k:`hang:${x.id}:${n.length}`,h:`<div class="nudge" style="--c:#d9a441"><p><b>${esc(n.map(r=>r.name).slice(0,3).join(', '))}${n.length>3?' and '+(n.length-3)+' more':''}</b> replied to <b>${esc(x.title)}</b>.</p><div class="acts"><a class="chip pri" href="#hangouts" style="display:inline-grid;place-items:center">See replies</a></div></div>`}}).filter(Boolean)}
 function vHang(){
   if(!window.SB)return '<p class="empty">Hangouts work on the website version of your map.</p>';
   const unseen=hangs.flatMap(x=>(x.hangout_replies||[]).filter(r=>!r.seen).map(r=>r.id));
