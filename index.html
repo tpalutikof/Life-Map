@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217200814'</script>
+<script>window.SITE=true;window.BUILD='20261217201614'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -1541,7 +1541,7 @@ function hMini(x){const O=x.hangout_options||[],Rp=x.hangout_replies||[],ppl=(x.
   ${ppl.length?`<div class="hppl">${ppl.slice(0,6).map(p=>avatar(p,24)).join('')}${ppl.length>6?`<small>+${ppl.length-6}</small>`:''}</div>`:''}
   ${lead('when')}${lead('where')}
   <p class="hmeta">${Rp.length?Rp.length+' repl'+(Rp.length===1?'y':'ies'):'No replies yet'}</p>
-  <div class="acts">${x.status==='open'?`<button class="chip pri" data-hshare="${esc(x.id)}">Share link</button>`:''}<button class="chip" data-hmore="${esc(x.id)}">${x.status==='open'?'Replies & pick':'Details'}</button></div><p class="msg" id="hm_${esc(x.id)}"></p></section>`}
+  <div class="acts">${x.status==='open'?`<button class="chip pri" data-hshare="${esc(x.id)}">Share link</button>`:`<button class="chip pri" data-hshare="${esc(x.id)}">Tell everyone</button>`}<button class="chip" data-hmore="${esc(x.id)}">${x.status==='open'?'Replies & pick':'Details'}</button></div><p class="msg" id="hm_${esc(x.id)}"></p></section>`}
 function hCard(x){const O=x.hangout_options||[],Rp=(x.hangout_replies||[]).slice().sort((a,b)=>(a.updated_at<b.updated_at?-1:1)),pk=hpick[x.id]||{},fin=x.final||{};
   const ppl=(x.people||[]).map(get).filter(Boolean);
   const grp=k=>{const L=O.filter(o=>o.kind===k).sort((a,b)=>k==='when'?((a.day||'')+(a.start_time||'')).localeCompare((b.day||'')+(b.start_time||'')):0);if(!L.length)return '';
@@ -1550,7 +1550,7 @@ function hCard(x){const O=x.hangout_options||[],Rp=(x.hangout_replies||[]).slice
       const chosen=x.status==='open'?pk[k]===o.id:fin[k]===o.id;
       return `<div class="hopt ${chosen?'on':''}"><div class="hol"><b>${esc(hLab(o))}</b>${o.added_by?`<small>suggested by ${esc(o.added_by)}</small>`:''}<div class="hbar"><i style="width:${y.length/best*100}%"></i></div><small>${y.length?'✓ '+esc(y.map(r=>r.name).join(', ')):'No yeses yet'}${m.length?' · maybe '+esc(m.map(r=>r.name).join(', ')):''}${n.length?' · can’t '+esc(n.map(r=>r.name).join(', ')):''}</small></div>${x.status==='open'?`<button class="chip ${chosen?'pri':''}" data-hpick="${esc(x.id)}" data-k="${k}" data-o="${esc(o.id)}">${chosen?'Picked':'Pick'}</button>`:chosen?'<span class="hfin">Chosen</span>':''}</div>`}).join('')}</div>`};
   const needs=['when','where'].filter(k=>O.some(o=>o.kind===k)),ready=needs.length&&needs.every(k=>pk[k]);
-  return `<section class="hcard ${x.status!=='open'?'done':''}"><div class="hd"><h2>${esc(x.title)}</h2>${x.status==='open'?`<button class="chip pri" data-hshare="${esc(x.id)}">Share link</button><button class="chip" data-hedit="${esc(x.id)}">Edit</button>`:`<button class="chip" data-hreopen="${esc(x.id)}">Reopen</button>`}<button class="chip" data-hdel="${esc(x.id)}">Delete</button><button class="chip" data-hfold="${esc(x.id)}" aria-label="Make smaller">Less</button></div>
+  return `<section class="hcard ${x.status!=='open'?'done':''}"><div class="hd"><h2>${esc(x.title)}</h2>${x.status==='open'?`<button class="chip pri" data-hshare="${esc(x.id)}">Share link</button><button class="chip" data-hedit="${esc(x.id)}">Edit</button>`:`<button class="chip" data-hreopen="${esc(x.id)}">Reopen</button><button class="chip pri" data-hshare="${esc(x.id)}">Tell everyone</button>`}<button class="chip" data-hdel="${esc(x.id)}">Delete</button><button class="chip" data-hfold="${esc(x.id)}" aria-label="Make smaller">Less</button></div>
   ${x.note?`<p class="n">${esc(x.note)}</p>`:''}${ppl.length?`<div class="hppl">${ppl.map(p=>avatar(p,26)).join('')}<small>${esc(ppl.map(p=>p.title).join(', '))}</small></div>`:''}
   <p class="hmeta">${Rp.length?Rp.length+' repl'+(Rp.length===1?'y':'ies'):'No replies yet'}${x.status==='open'?' · pick a time and place, then lock it in':''}</p>
   ${grp('when')}${grp('where')}
@@ -1558,13 +1558,16 @@ function hCard(x){const O=x.hangout_options||[],Rp=(x.hangout_replies||[]).slice
   ${x.status==='open'&&ready?`<button class="btn hlock" data-hlock="${esc(x.id)}">Lock it in and add to calendar</button>`:''}
   <p class="msg" id="hm_${esc(x.id)}"></p></section>`}
 function hMsg(id,t){const e=$('hm_'+id);if(e)e.textContent=t}
-async function hShare(x){const url=new URL('invite.html?t='+x.token,location.href).href,text=`${x.title}: tick what works for you`;
+async function hShare(x){const url=new URL('invite.html?t='+x.token,location.href).href,O=x.hangout_options||[],fin=x.final||{},fw=O.find(o=>o.id===fin.when),fp=O.find(o=>o.id===fin.where);
+  /* once it's decided, the message says when and where, and the link opens to "It's decided" with an Add to calendar button */
+  const text=x.status!=='open'?`${x.title} is on! ${[fw&&hLab(fw),fp&&hLab(fp)].filter(Boolean).join(' at ')||'Date picked'}. Add it to your calendar here:`:`${x.title}: tick what works for you`;
   try{if(navigator.share){await navigator.share({title:x.title,text,url});return}}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);hMsg(x.id,'Link copied. Paste it into a message to your friends.')}catch(e){hMsg(x.id,url)}}
+  const msg=x.status!=='open'?text+' '+url:url;
+  try{await navigator.clipboard.writeText(msg);hMsg(x.id,x.status!=='open'?'Message copied with the date and link. Paste it into your group chat.':'Link copied. Paste it into a message to your friends.')}catch(e){hMsg(x.id,msg)}}
 async function hLock(x){const pk=hpick[x.id]||{},O=x.hangout_options||[],w=O.find(o=>o.id===pk.when),p=O.find(o=>o.id===pk.where);
   const {error}=await SB.from('hangouts').update({status:'final',final:pk}).eq('id',x.id);if(error){hMsg(x.id,'Could not save. Try again.');return}
   if(w?.day){const ev={id:uid(),sec:'event',title:x.title,date:w.day,people:x.people||[],look:true};if(w.start_time)ev.time=w.start_time.slice(0,5);if(p?.label)ev.loc=p.label;if(x.note)ev.note=x.note;put(ev)}
-  delete hpick[x.id];await loadHangs()}
+  delete hpick[x.id];await loadHangs();setTimeout(()=>hMsg(x.id,'Locked in and on your calendar. Tap “Tell everyone” to send them the date.'),50)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-hotmode]')){const w=W();saveW({hot:{...(w.hot||{}),mode:w.hot?.mode==='cards'?'list':'cards'}})}
   if(e.target.closest('[data-hobmode]')){const w=W();saveW({hob:{...(w.hob||{}),mode:w.hob?.mode==='big'?'small':'big'}})}
   if(e.target.closest('[data-pplmode]')){const w=W();saveW({ppl:{...(w.ppl||{}),mode:w.ppl?.mode==='cards'?'grid':'cards'}})}
