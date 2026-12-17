@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217145932'</script>
+<script>window.SITE=true;window.BUILD='20261217190827'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -663,7 +663,7 @@ body.cmp .top h1{font-size:clamp(28px,8vw,44px)}
 .fpe{margin:0;background:var(--card);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut)}
 .gico{display:inline-grid!important;place-items:center;width:40px;min-width:40px;height:40px;min-height:40px!important;padding:0!important;border-radius:50%!important}.gico span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.gico svg{display:block}
 .clpi.clp{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.clpi{display:block}.tmore{display:block;text-align:left;margin-top:2px;font-size:13px;color:var(--acc);text-decoration:none;font-weight:600;padding:0}.tmore.open{position:static;background:none;padding:0 0 0 6px}
+.clpi{display:block}.rdmore{display:block;text-align:left;margin-top:2px;font-size:13px;color:var(--acc);text-decoration:none;font-weight:600;padding:0}.tmore.open{position:static;background:none;padding:0 0 0 6px}
 .ptg{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}@media(max-width:640px){.ptg{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pt{padding:10px 4px 8px}.pt .ptn{display:none}}
 .pt{display:grid;justify-items:center;gap:3px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;color:inherit;font:inherit;cursor:pointer;min-width:0}.pt:hover{border-color:var(--h)}
 .pt .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--h);margin-bottom:4px}.pt b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden}.pt small{font-size:12px;color:var(--mut)}.pt .heat{width:80%;height:6px;margin-top:2px}.pt.due{border-color:color-mix(in srgb,var(--h) 70%,var(--line))}.pt .ptn{color:var(--ink);font-size:11px}
@@ -1476,12 +1476,16 @@ let hangs=[],hangErr='',hpick={},hangSub=false;
 const hWhen=o=>o.day?nice(o.day)+(o.start_time?' · '+o.start_time.slice(0,5):''):(o.label||'');
 const hLab=o=>o.kind==='when'?hWhen(o)+(o.day&&o.label?' · '+o.label:''):o.label;
 async function loadHangs(){if(!window.SB)return;
-  const {data,error}=await SB.from('hangouts').select('*,hangout_options(*),hangout_replies(id,name,votes,comment,updated_at,seen)').order('created_at',{ascending:false});
-  if(error){hangErr='Could not load hangouts right now.';return}
-  hangs=data||[];hangErr='';if(view==='people'||view==='home')render();
+  const q=()=>SB.from('hangouts').select('*,hangout_options(*),hangout_replies(id,name,votes,comment,updated_at,seen)').order('created_at',{ascending:false});
+  let {data,error}=await q();
+  /* after the phone wakes up the sign-in can be a moment behind, which comes back as nothing; refresh it and ask again before believing an empty list */
+  if(error||!(data||[]).length){try{await SB.auth.refreshSession()}catch(e){}await new Promise(r=>setTimeout(r,1200));({data,error}=await q())}
+  if(error){if(!hangs.length)hangErr='Could not load hangouts right now.';return}
+  if(!(data||[]).length&&hangs.length&&!loadHangs.sure){loadHangs.sure=true;setTimeout(loadHangs,4000);return}
+  loadHangs.sure=false;hangs=data||[];hangErr='';if(view==='people'||view==='home')render();
   if(!hangSub){hangSub=true;let t=0;const again=()=>{clearTimeout(t);t=setTimeout(loadHangs,400)};
     SB.channel('hangouts').on('postgres_changes',{event:'*',schema:'public',table:'hangout_replies'},again).on('postgres_changes',{event:'*',schema:'public',table:'hangout_options'},again).subscribe()}}
-addEventListener('site-ready',loadHangs);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hangSub)loadHangs()});addEventListener('online',()=>{if(hangSub)loadHangs()});
+addEventListener('site-ready',loadHangs);addEventListener('hashchange',()=>{if(hangSub&&/^#(people|hangouts)/.test(location.hash))loadHangs()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hangSub)loadHangs()});addEventListener('online',()=>{if(hangSub)loadHangs()});
 function hangNudges(){return hangs.filter(x=>x.status==='open').map(x=>{const n=(x.hangout_replies||[]).filter(r=>!r.seen);if(!n.length)return '';
   return {k:`hang:${x.id}:${n.length}`,h:`<div class="nudge" style="--c:#d9a441"><p><b>${esc(n.map(r=>r.name).slice(0,3).join(', '))}${n.length>3?' and '+(n.length-3)+' more':''}</b> replied to <b>${esc(x.title)}</b>.</p><div class="acts"><a class="chip pri" href="#hangouts" style="display:inline-grid;place-items:center">See replies</a></div></div>`}}).filter(Boolean)}
 function vHang(){
@@ -2748,11 +2752,11 @@ function fitText(root){if(!root)return;for(const el of root.querySelectorAll(FIT
   const cs=getComputedStyle(el);if(cs.whiteSpace!=='nowrap')continue;const one=!/\s/.test(el.textContent.trim()),base=parseFloat(cs.fontSize),min=one?9:Math.max(10,Math.min(12,base*.7)),f=Math.max(min,Math.floor(base*w/el.scrollWidth*10)/10);el.style.fontSize=f+'px';
   if(!one&&el.scrollWidth>el.clientWidth+1){el.style.whiteSpace='normal';el.style.overflowWrap='anywhere'}}}
 const clampOpen=new Set();
-function clampText(root){if(!root)return;for(const el of root.querySelectorAll('.titem .tt,.li .tt,.li>.n,.titem .n,.wp .n,.pc .n')){if(el.querySelector(':scope>.tmore'))continue;const k=el.textContent.trim().slice(0,60);
+function clampText(root){if(!root)return;for(const el of root.querySelectorAll('.titem .tt,.li .tt,.li>.n,.titem .n,.wp .n,.pc .n')){if(el.querySelector(':scope>.rdmore'))continue;const k=el.textContent.trim().slice(0,60);
   const w=document.createElement('span');w.className='clpi';w.append(...el.childNodes);el.append(w);
-  if(clampOpen.has(k)){el.insertAdjacentHTML('beforeend','<button type="button" class="lnk tmore open">Show less</button>');continue}
-  w.classList.add('clp');if(w.scrollHeight>w.clientHeight+2)el.insertAdjacentHTML('beforeend','<button type="button" class="lnk tmore">Read more</button>');else w.classList.remove('clp')}}
-document.addEventListener('click',e=>{const b=e.target.closest('.tmore');if(!b)return;e.stopPropagation();e.preventDefault();const el=b.parentElement,w=el.querySelector(':scope>.clpi'),k=el.textContent.replace(b.textContent,'').trim().slice(0,60);b.remove();if(w)el.append(...w.childNodes),w.remove();clampOpen.has(k)?clampOpen.delete(k):clampOpen.add(k);clampText(el.parentElement)},true);
+  if(clampOpen.has(k)){el.insertAdjacentHTML('beforeend','<button type="button" class="lnk rdmore open">Show less</button>');continue}
+  w.classList.add('clp');if(w.scrollHeight>w.clientHeight+2)el.insertAdjacentHTML('beforeend','<button type="button" class="lnk rdmore">Read more</button>');else w.classList.remove('clp')}}
+document.addEventListener('click',e=>{const b=e.target.closest('.rdmore');if(!b)return;e.stopPropagation();e.preventDefault();const el=b.parentElement,w=el.querySelector(':scope>.clpi'),k=el.textContent.replace(b.textContent,'').trim().slice(0,60);b.remove();if(w)el.append(...w.childNodes),w.remove();clampOpen.has(k)?clampOpen.delete(k):clampOpen.add(k);clampText(el.parentElement)},true);
 let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(()=>{fitText($('view'));fitText($('nudges'))},150)});
 function render0(){
   applySkin();
