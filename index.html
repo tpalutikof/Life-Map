@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217132048'</script>
+<script>window.SITE=true;window.BUILD='20261217132213'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -127,7 +127,7 @@ button{cursor:pointer}
     <div><h1>Tommy's map</h1><p class="jar" id="jarline"></p><div class="lvlrow"><div class="lvl" id="lvl"></div><button class="gear" id="gear" type="button" style="margin:0">Customise</button><button class="gear" id="arrbtn" type="button" style="margin:0">Arrange</button><button class="gear" id="prefs" type="button" style="margin:0">Settings</button></div></div>
     <form id="cap" autocomplete="off"><div class="cap">
       <textarea id="capText" class="grow" rows="1" placeholder="Dump a thought, a plan, a win…" aria-label="Quick add"></textarea>
-      <select id="capSec" aria-label="Where it goes"><option value="inbox">Brain dump</option><option value="todo">To do</option><option value="wins">Good thing</option><option value="event">Plan (calendar)</option><option value="phdlog">Research log</option><option value="saw">I saw someone…</option></select>
+      <select id="capSec" aria-label="Where it goes"><option value="inbox">Dump</option><option value="todo">To do</option><option value="wins">Good thing</option><option value="event">Plan (calendar)</option><option value="phdlog">Research log</option><option value="saw">I saw someone…</option></select>
       <button class="btn" type="submit">Add</button>
     </div></form>
   </div>
@@ -1045,8 +1045,8 @@ const clOpen=new Set(),CLN=4;
 const clCls=k=>`clist ${clOpen.has(k)?'open':''}`;
 const clMore=(k,n)=>n>CLN?`<button type="button" class="lnk cmore" data-clmore="${k}">${clOpen.has(k)?'Show less':`Show ${n-CLN} more`}</button>`:'';
 document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-clmore]')){const k=b.dataset.clmore;clOpen.has(k)?clOpen.delete(k):clOpen.add(k);render();return}
-  if(e.target.closest('[data-inbclear]')){const inb=by('inbox');if(!inb.length||!confirm(`Clear all ${inb.length} thought${inb.length>1?'s':''} from your brain dump? This can’t be undone.`))return;
-    const ids=new Set(inb.map(x=>x.id));items=items.filter(x=>!ids.has(x.id));if(mode==='db')for(const id of ids)queue(id,{op:'del'});else saveLocal();render();toast('Brain dump cleared.')}});
+  if(e.target.closest('[data-inbclear]')){const inb=by('inbox');if(!inb.length||!confirm(`Clear all ${inb.length} thought${inb.length>1?'s':''} from your dump? This can’t be undone.`))return;
+    const ids=new Set(inb.map(x=>x.id));items=items.filter(x=>!ids.has(x.id));if(mode==='db')for(const id of ids)queue(id,{op:'del'});else saveLocal();render();toast('Dump cleared.')}});
 async function drop(it,quiet){
   if(it.sec==='hobbies'){for(const e of by('event').filter(e=>e.hobby===it.id)){if(e.people?.length||e.date>T())put({...e,hobby:undefined});else{items=items.filter(x=>x.id!==e.id);if(mode==='db')queue(e.id,{op:'del'})}}}
   lastDel={...it};items=items.filter(x=>x.id!==it.id);render();if(!quiet)toast('Deleted "'+it.title+'"');
@@ -1132,7 +1132,7 @@ function vHome(){
   const quick=(sec,ph)=>`<form class="hqa" data-hqa="${sec}" autocomplete="off"><input placeholder="${ph}" aria-label="${ph}" name="t"><button class="btn" type="submit">Add</button></form>`;
   const inbBody=quick('inbox','Dump a thought…')+(inb.length?`<div class="ibar"><span>${inb.length} thought${inb.length>1?'s':''}</span><button type="button" class="chip sm" data-inbclear>Clear all</button></div><div class="tgrid ${clCls('inbox')}">${inb.map(x=>`<div class="titem" style="--h:var(--mut)"><span class="bul" style="--c:var(--mut)"></span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span><select class="chip mvs" data-mv="${esc(x.id)}" aria-label="Move ${esc(x.title)}">${mvOpts}</select></div>`).join('')}</div>${clMore('inbox',inb.length)}`:'<p class="empty">Empty head. Anything you dump here can be moved somewhere proper later.</p>');
   const glBody=quick('goals','Add a life goal…')+(gl.length?`<div class="tgrid ${clCls('goals')}">${gl.map(x=>`<div class="titem" style="--h:var(--grn)"><span class="bul" style="--c:var(--grn)"></span><span><span class="tt" data-ed="${esc(x.id)}">${esc(x.title)}</span>${x.note?`<span class="n" style="display:block">${esc(x.note)}</span>`:''}</span><span></span></div>`).join('')}</div>${clMore('goals',gl.length)}`:'<p class="empty">The bigger picture goes here.</p>');
-  const HL=[['todo','To do',tds.filter(x=>!x.done).length],['inbox','Brain dump',inb.length],['goals','Goals',gl.length]];
+  const HL=[['todo','To do',tds.filter(x=>!x.done).length],['inbox','Dump',inb.length],['goals','Goals',gl.length]];
   const todo=`<section class="htodo"><nav class="hls" aria-label="Lists">${HL.map(([k,l,n])=>`<button type="button" data-hl="${k}" aria-pressed="${homeList===k}">${l}<span>${n}</span></button>`).join('')}</nav>${homeList==='inbox'?inbBody:homeList==='goals'?glBody:todoBody}</section>`;
   return homeSections({reminders:`<div id="nslot" class="nudges">${nudges()}</div>`,dice:diceHtml(),lists:todo,hot,jar:xpSection(),quests:`<section class="cardbox"><div class="hd"><h2>Current quests</h2><button class="chip" data-new="quests">+ Quest</button></div><div class="qs">${qs||'<p class="empty">No quests yet.</p>'}</div></section>`});
 }
@@ -1189,7 +1189,7 @@ function vLists(){
   return `<div class="lg">
   <section class="lc" style="--c0:var(--grn)"><h2>Life goals <button class="chip" data-new="goals">+ Add</button></h2>${by('goals').map(g=>li(g,'<span class="bul"></span>','')+'</div>').join('')||'<p class="empty">The bigger picture goes here.</p>'}</section>
   <section class="lc" style="--c0:var(--ink)"><h2>To do <button class="chip" data-new="todo">+ Add</button></h2>${td.map(x=>li(x,`<input type="checkbox" class="ck" data-ck="${esc(x.id)}" ${x.done?'checked':''} aria-label="Done">`,x.date?nice(x.date)+(x.done?'':'<br>'+heatTag(dueHeat(dd(x.date)))):'',x.done?'done':'')+'</div>').join('')||'<p class="empty">Nothing to do. Nice.</p>'}${td.some(x=>x.done)?'<button class="chip" data-clear>Clear finished</button>':''}</section>
-  <section class="lc" style="--c0:var(--mut)"><h2>Brain dump <button class="chip" data-new="inbox">+ Add</button>${by('inbox').length?'<button class="chip" data-inbclear>Clear all</button>':''}</h2>${by('inbox').map(x=>li(x,'<span class="bul"></span>','')+`<select class="chip" data-mv="${esc(x.id)}" aria-label="Move to">${opts}</select></div>`).join('')||'<p class="empty">Empty head. Use the box at the top any time.</p>'}</section>
+  <section class="lc" style="--c0:var(--mut)"><h2>Dump <button class="chip" data-new="inbox">+ Add</button>${by('inbox').length?'<button class="chip" data-inbclear>Clear all</button>':''}</h2>${by('inbox').map(x=>li(x,'<span class="bul"></span>','')+`<select class="chip" data-mv="${esc(x.id)}" aria-label="Move to">${opts}</select></div>`).join('')||'<p class="empty">Empty head. Use the box at the top any time.</p>'}</section>
   <section class="lc" style="--c0:var(--pnk)"><h2>Good things jar <button class="chip" data-new="wins">+ Add</button></h2>${w.map(x=>li(x,'<span class="bul"></span>',x.date?nice(x.date):'')+'</div>').join('')}</section>
   </div>`;
 }
@@ -2770,7 +2770,7 @@ const F={
   phdtodo:{name:'PhD action',f:[['title','Action'],['date','Due (optional)','date'],['easy','Easy win: quick and low effort','check'],...(window.SITE?[['nophone','Leave off my phone calendar','check']]:[])]},
   phdteam:{name:'Team member',f:[['title','Name'],['note','Role']]},
   settings:{name:'PhD details',f:[['phdTitle','Thesis topic'],['phdStart','PhD start date','date'],['phdEnd','Expected finish','date']]},
-  inbox:{name:'Brain dump',f:[['title','Thought']]},
+  inbox:{name:'Dump',f:[['title','Thought']]},
   bike:{name:'Bike',f:[['title','Name'],['stravaGear','Strava bike name (to count its mileage)'],['img','Photo (optional)','img'],['status','Status','bstatus'],['frame','Frame (e.g. Reynolds 531)'],['colour','Colour / look'],['quest','Linked quest','quest'],['note','Notes','area']]},
   recipe:{name:'Recipe',f:[['title','Recipe name'],['img','Photo (optional)','img'],['mins','Time (minutes)','num'],['serves','Serves','num'],['tags','Tags (e.g. quick, veggie, batch cook)'],['ingredients','Ingredients, one per line','area'],['method','Method, one step per line','area'],['note','Notes','area']]},
   meal:{name:'Meal',f:[['title','What you cooked'],['date','Date','date'],['recipe','From the recipe book (optional)','recipe'],['img','Photo (optional)','img'],['note','Notes','area']]},
@@ -2861,7 +2861,7 @@ document.addEventListener('change',e=>{
 $('cap').addEventListener('submit',e=>{e.preventDefault();const v=$('capText').value.trim();if(!v)return;const s=$('capSec').value;$('capText').value='';
   if(s==='event'){newItem('event',{title:v,date:T()});return}
   if(s==='phdlog'){newItem('phdlog',{title:v,date:T(),kind:'lab'});return}
-  put({id:uid(),sec:s,title:v,...(s==='wins'?{date:T()}:{})});toast('Added to '+{inbox:'Brain dump',todo:'To do',wins:'the jar'}[s]+'.',false)});
+  put({id:uid(),sec:s,title:v,...(s==='wins'?{date:T()}:{})});toast('Added to '+{inbox:'the dump',todo:'To do',wins:'the jar'}[s]+'.',false)});
 
 /* routing */
 const VIEWS=['home','calendar','people','hangouts','hobbies','training','cooking','garage','phd','skills','ach','weeks','lists'];
