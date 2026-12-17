@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217123132'</script>
+<script>window.SITE=true;window.BUILD='20261217124116'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -505,7 +505,7 @@ textarea.grow,.dlg textarea.grow{min-height:44px;resize:none;overflow:hidden;lin
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;min-height:44px}
 input,select,textarea{font-size:16px}
-.dlg{max-height:85vh;max-height:85dvh;-webkit-overflow-scrolling:touch}
+.dlg{max-height:85vh;max-height:85dvh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.ov{overscroll-behavior:contain}
 .ln{flex-wrap:wrap}.ln b{text-align:right;margin-left:auto}
 .hd{row-gap:8px}
 .hd h2{flex:1 0 auto;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
@@ -2101,6 +2101,12 @@ function wigBar(){if($('wigbar'))return;const b=document.createElement('div');b.
  document.addEventListener('keydown',e=>{if(wig&&e.key==='Escape')wigOff()});
  document.addEventListener('contextmenu',e=>{if(e.target.closest('#view .hgrid>.hs')&&(wig||lp))e.preventDefault()})}
 /* floating menu: Arrange, Settings and quick add from anywhere once the header has scrolled away */
+/* while a box like Customise is open, the page behind is pinned in place, so swipes scroll the box and not the page (iPhone Safari otherwise scrolls the page) */
+{let lockY=null;const ov=$('ov');
+ const sync=()=>{const want=ov.classList.contains('on')&&!ov.classList.contains('arrmode'),b=document.body;
+   if(want&&lockY===null){lockY=scrollY;b.style.position='fixed';b.style.top=-lockY+'px';b.style.left='0';b.style.right='0';b.style.width='100%';document.documentElement.style.overflow='hidden'}
+   else if(!want&&lockY!==null){const y=lockY;lockY=null;b.style.position=b.style.top=b.style.left=b.style.right=b.style.width='';document.documentElement.style.overflow='';scrollTo(0,y)}};
+ new MutationObserver(sync).observe(ov,{attributes:true,attributeFilter:['class']})}
 /* floating dots: a Sims-style pie of round buttons. It does the usual things, and also jumps to any tab and to any box on that tab. */
 {const f=document.createElement('div');f.id='fab';f.hidden=true;
  f.innerHTML=`<div class="fabm" id="fabm" hidden role="menu" aria-label="Menu"></div><button type="button" class="fabb" aria-label="Menu" aria-expanded="false" aria-controls="fabm"><i></i><i></i><i></i></button>`;document.body.append(f);
