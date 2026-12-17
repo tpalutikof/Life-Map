@@ -8,6 +8,8 @@
 //   POST {type:"test"}            from the map, signed in: send a test notification
 //   POST {type:"ext"}             from the map, signed in: events from your iCloud/Outlook calendar links
 //   GET  ?cal=TOKEN               your private calendar feed (.ics) for phone calendars
+//   POST {type:"sp"|"sp-setup"|"sp-off"|"sp-forget"}  Spotify (signed in)
+//   GET  /spotify-callback        where Spotify sends you back after you say yes
 
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -305,6 +307,133 @@ async function extEvents(owner: string) {
   return res;
 }
 
+/* ---------- Spotify: your own Spotify app, your plays saved every 15 minutes ---------- */
+const SP_CB = `${SB_URL}/functions/v1/map/spotify-callback`;
+const SP_SCOPES = "user-read-recently-played user-top-read user-read-currently-playing";
+// deno-lint-ignore no-explicit-any
+type J = any;
+type SpRow = { owner: string; client_id: string; client_secret: string; refresh_token?: string | null; access_token?: string | null; expires_at?: string | null; state?: string | null; back?: string | null; cursor?: number | null; status?: string | null; synced_at?: string | null };
+const pic = (imgs: J[] | undefined) => (imgs ?? [])[1]?.url ?? (imgs ?? [])[0]?.url ?? null;
+async function spToken(r: SpRow, body: Record<string, string>) {
+  const res = await fetch("https://accounts.spotify.com/api/token", { method: "POST", headers: { Authorization: "Basic " + btoa(`${r.client_id}:${r.client_secret}`), "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(body) });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(j.error_description || j.error || `token ${res.status}`), { code: j.error });
+  return j as { access_token: string; refresh_token?: string; expires_in: number };
+}
+async function spAccess(r: SpRow) {
+  if (r.access_token && r.expires_at && +new Date(r.expires_at) > Date.now() + 60000) return r.access_token;
+  if (!r.refresh_token) throw new Error("not connected");
+  try {
+    const t = await spToken(r, { grant_type: "refresh_token", refresh_token: r.refresh_token });
+    const up = { access_token: t.access_token, expires_at: new Date(Date.now() + t.expires_in * 1000).toISOString(), refresh_token: t.refresh_token || r.refresh_token, status: "ok" };
+    await sb.from("spotify").update(up).eq("owner", r.owner); Object.assign(r, up);
+    return t.access_token;
+  } catch (e) {
+    if ((e as { code?: string }).code === "invalid_grant") { await sb.from("spotify").update({ status: "reconnect", access_token: null }).eq("owner", r.owner); r.status = "reconnect"; }
+    throw e;
+  }
+}
+async function spGet(r: SpRow, path: string): Promise<J> {
+  const res = await fetch("https://api.spotify.com/v1" + path, { headers: { Authorization: "Bearer " + await spAccess(r) } });
+  if (res.status === 204) return null;
+  if (!res.ok) throw new Error(`Spotify said ${res.status} for ${path.split("?")[0]}`);
+  return res.json();
+}
+async function spSync(r: SpRow) {
+  const j = await spGet(r, `/me/player/recently-played?limit=50${r.cursor ? `&after=${r.cursor}` : ""}`);
+  const items: J[] = j?.items ?? [];
+  if (items.length) {
+    const rows = items.filter((it) => it.track).map((it) => ({ owner: r.owner, played_at: it.played_at, track_id: it.track.id, track: it.track.name, artist: it.track.artists?.[0]?.name ?? "", artist_id: it.track.artists?.[0]?.id ?? null, album: it.track.album?.name ?? null, img: pic(it.track.album?.images), ms: it.track.duration_ms ?? 0 }));
+    await sb.from("sp_plays").upsert(rows, { onConflict: "owner,played_at", ignoreDuplicates: true });
+  }
+  const cur = j?.cursors?.after ? +j.cursors.after : r.cursor ?? null;
+  await sb.from("spotify").update({ cursor: cur, synced_at: new Date().toISOString() }).eq("owner", r.owner);
+  r.cursor = cur;
+  return items.length;
+}
+async function spStats(owner: string) {
+  const { data: r } = await sb.from("spotify").select("*").eq("owner", owner).maybeSingle();
+  if (!r?.refresh_token) return { connected: false, setup: !!r?.client_id, reconnect: r?.status === "reconnect" };
+  const out: J = { connected: true };
+  try { await spSync(r); } catch (e) { out.err = String((e as Error).message); }
+  if (r.status === "reconnect") return { connected: false, setup: true, reconnect: true };
+  const [now, ta, tt, st] = await Promise.all([
+    spGet(r, "/me/player/currently-playing").catch(() => null),
+    spGet(r, "/me/top/artists?time_range=short_term&limit=12").catch(() => null),
+    spGet(r, "/me/top/tracks?time_range=short_term&limit=10").catch(() => null),
+    sb.rpc("sp_stats", { p_owner: owner }).then((x) => x.data),
+  ]);
+  const t = now?.item;
+  out.now = t ? { playing: !!now.is_playing, track: t.name, artist: (t.artists ?? []).map((a: J) => a.name).join(", "), img: pic(t.album?.images), url: t.external_urls?.spotify } : null;
+  out.topArtists = (ta?.items ?? []).map((a: J) => ({ name: a.name, img: pic(a.images), url: a.external_urls?.spotify }));
+  out.topTracks = (tt?.items ?? []).map((x: J) => ({ name: x.name, artist: (x.artists ?? []).map((a: J) => a.name).join(", "), img: pic(x.album?.images), url: x.external_urls?.spotify }));
+  return { ...out, ...(st || {}), synced: new Date().toISOString() };
+}
+async function spSetup(owner: string, body: J) {
+  const state = crypto.randomUUID(), up: J = { owner, state, back: String(body.back || "").slice(0, 300), updated_at: new Date().toISOString() };
+  if (body.id && body.secret) { up.client_id = String(body.id).trim(); up.client_secret = String(body.secret).trim(); }
+  const { data: ex } = await sb.from("spotify").select("client_id").eq("owner", owner).maybeSingle();
+  const cid = up.client_id || ex?.client_id;
+  if (!cid) throw new Error("Add your Spotify app's Client ID and secret first");
+  const { error } = await sb.from("spotify").upsert(up);
+  if (error) throw error;
+  return { url: "https://accounts.spotify.com/authorize?" + new URLSearchParams({ client_id: cid, response_type: "code", redirect_uri: SP_CB, scope: SP_SCOPES, state, show_dialog: "true" }) };
+}
+async function spCallback(url: URL) {
+  const state = url.searchParams.get("state") || "", code = url.searchParams.get("code"), err = url.searchParams.get("error");
+  const { data: r } = state ? await sb.from("spotify").select("*").eq("state", state).maybeSingle() : { data: null };
+  const back = r?.back && /^https:\/\/[^\s]+$/.test(r.back) ? r.back : "https://tpalutikof.github.io/Life-Map/";
+  const go = (q: string) => new Response(null, { status: 302, headers: { Location: back.split("#")[0] + "#home?spotify=" + q } });
+  if (!r) return go("expired");
+  if (err || !code) return go(err === "access_denied" ? "cancelled" : "error");
+  try {
+    const t = await spToken(r, { grant_type: "authorization_code", code, redirect_uri: SP_CB });
+    await sb.from("spotify").update({ access_token: t.access_token, refresh_token: t.refresh_token, expires_at: new Date(Date.now() + t.expires_in * 1000).toISOString(), state: null, status: "ok", cursor: null }).eq("owner", r.owner);
+    return go("ok");
+  } catch (e) { console.error(e); return go("error"); }
+}
+
+/* ---------- Letterboxd: your public diary feed ---------- */
+const xmlText = (s = "") => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").trim();
+export function parseLetterboxd(xml: string) {
+  const out: J[] = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const it = m[1], tag = (t: string) => { const x = it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return x ? xmlText(x[1]) : ""; };
+    const title = tag("letterboxd:filmTitle"); if (!title) continue;
+    const desc = tag("description"), img = desc.match(/<img[^>]+src="([^"]+)"/)?.[1] || null, review = desc.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    out.push({ title, year: tag("letterboxd:filmYear"), rating: tag("letterboxd:memberRating") ? +tag("letterboxd:memberRating") : null, date: tag("letterboxd:watchedDate") || null, rewatch: tag("letterboxd:rewatch") === "Yes", liked: tag("letterboxd:memberLike") === "Yes", img, link: tag("link"), review: /^Watched on /.test(review) ? "" : review.slice(0, 280) });
+  }
+  return out;
+}
+async function letterboxd(user: string) {
+  if (!/^[A-Za-z0-9_]{1,40}$/.test(user)) throw new Error("That doesn't look like a Letterboxd username");
+  const r = await fetch(`https://letterboxd.com/${user}/rss/`, { headers: { "User-Agent": "Mozilla/5.0 (compatible; MapApp/1.0)", Accept: "application/rss+xml,text/xml,*/*" } });
+  if (r.status === 404) throw new Error("Letterboxd can't find that username");
+  if (!r.ok) throw new Error(`Letterboxd answered ${r.status}`);
+  return { films: parseLetterboxd(await r.text()) };
+}
+
+/* ---------- Zotero: recent papers in your library ---------- */
+async function zotero(uid: string, key: string, readTag = "") {
+  if (!/^\d{1,12}$/.test(uid)) throw new Error("Your Zotero user ID is the number on zotero.org/settings/keys");
+  const out: J[] = [], since = Date.now() - 400 * 864e5;
+  for (let start = 0; start < 1000; start += 100) {
+    const r = await fetch(`https://api.zotero.org/users/${uid}/items/top?format=json&sort=dateAdded&direction=desc&limit=100&start=${start}`, { headers: { "Zotero-API-Key": key, "Zotero-API-Version": "3" } });
+    if (r.status === 403) throw new Error("Zotero said no: check the key can read your library");
+    if (!r.ok) throw new Error(`Zotero answered ${r.status}`);
+    const page: J[] = await r.json();
+    for (const it of page) {
+      const d = it.data || {};
+      if (["attachment", "note", "annotation"].includes(d.itemType)) continue;
+      const cr = (d.creators || []).filter((c: J) => c.creatorType === "author" || !c.creatorType);
+      const first = cr[0] ? (cr[0].lastName || cr[0].name || "") : "";
+      out.push({ key: it.key, title: d.title || "Untitled", who: first ? first + (cr.length > 2 ? " et al." : cr.length === 2 ? " & " + (cr[1].lastName || cr[1].name || "") : "") : "", year: (d.date || "").match(/\d{4}/)?.[0] || "", type: d.itemType, added: (d.dateAdded || "").slice(0, 10), pub: d.publicationTitle || "", tags: (d.tags || []).map((t: J) => t.tag), url: it.links?.alternate?.href || "", doi: d.DOI || "", read: readTag ? (d.tags || []).some((t: J) => t.tag.toLowerCase() === readTag.toLowerCase()) : undefined });
+    }
+    if (page.length < 100 || +new Date(page[page.length - 1]?.data?.dateAdded || 0) < since) break;
+  }
+  return { papers: out };
+}
+
 /* ---------- sending ---------- */
 async function once(owner: string, key: string) {
   const { error } = await sb.from("push_sent").insert({ owner, key });
@@ -343,6 +472,8 @@ async function tick() {
       if (await once(owner, m.key)) await sendTo(owner, { title: m.title, body: m.body, url: m.url, tag: m.key });
     }
   }
+  const { data: sps } = await sb.from("spotify").select("*").not("refresh_token", "is", null);
+  for (const r of sps ?? []) await spSync(r).catch((e) => console.error("spotify", r.owner, e));
 }
 async function onReply(id: string) {
   const { data: r } = await sb.from("hangout_replies").select("id,name,votes,comment,updated_at,hangout_id").eq("id", id).single();
@@ -366,6 +497,7 @@ Deno.serve(async (req) => {
   const url = new URL(req.url);
   try {
     const token = url.searchParams.get("cal");
+    if (req.method === "GET" && url.pathname.endsWith("/spotify-callback")) return await spCallback(url);
     if (req.method === "GET" && token) {
       const { data: t } = await sb.from("cal_tokens").select("owner").eq("token", token).maybeSingle();
       if (!t) return new Response("Not found", { status: 404 });
@@ -375,10 +507,19 @@ Deno.serve(async (req) => {
     }
     if (req.method !== "POST") return new Response("Tommy's map", { headers: CORS });
     const body = await req.json().catch(() => ({}));
-    if (body.type === "test" || body.type === "ext") {
+    if (["test", "ext", "sp", "sp-setup", "sp-off", "sp-forget", "lb", "zot"].includes(body.type)) {
       const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
       const { data: u } = await sb.auth.getUser(jwt);
       if (!u?.user) return new Response(JSON.stringify({ error: "sign in" }), { status: 401, headers: { ...CORS, "Content-Type": "application/json" } });
+      const J = (x: unknown, st = 200) => new Response(JSON.stringify(x), { status: st, headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+      try {
+        if (body.type === "sp") return J(await spStats(u.user.id));
+        if (body.type === "lb") return J(await letterboxd(String(body.user || "")));
+        if (body.type === "zot") return J(await zotero(String(body.uid || ""), String(body.key || ""), String(body.read || "")));
+        if (body.type === "sp-setup") return J(await spSetup(u.user.id, body));
+        if (body.type === "sp-off") { await sb.from("spotify").update({ refresh_token: null, access_token: null, status: "off" }).eq("owner", u.user.id); return J({ ok: true }); }
+        if (body.type === "sp-forget") { await sb.from("sp_plays").delete().eq("owner", u.user.id); await sb.from("spotify").delete().eq("owner", u.user.id); return J({ ok: true }); }
+      } catch (e) { return J({ error: String((e as Error).message || e) }, 400); }
       if (body.type === "ext") return new Response(JSON.stringify(await extEvents(u.user.id)), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store" } });
       const n = await sendTo(u.user.id, { title: "Notifications are on", body: "Your map will tell you about replies, plans and deadlines.", url: "./#home" });
       return new Response(JSON.stringify({ sent: n }), { headers: { ...CORS, "Content-Type": "application/json" } });
