@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217010058'</script>
+<script>window.SITE=true;window.BUILD='20261217010333'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -615,6 +615,9 @@ body{background:transparent}
 :root{--card0:var(--card);--bg0:var(--bg)}
 body.hasbg main,body.hasbg .cover{--card:color-mix(in srgb,var(--card0) var(--cardop,100%),transparent)}
 body.hasbg .wk{background:color-mix(in srgb,var(--bg0) var(--cardop,100%),transparent)}
+body.hasbg .cal{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}body.hasbg .day{background:transparent}body.hasbg .day.out{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+body.hasbg .ev{background:color-mix(in srgb,var(--c) 24%,transparent)}
+body.hasbg.frost .cal,body.hasbg.frost .lc{-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}
 body.hasbg.frost main .hs>section,body.hasbg.frost main .hs>div>section,body.hasbg.frost .wk,body.hasbg.frost .cap{-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)}
 .rgl{display:flex;align-items:center;gap:8px}.rgl input{flex:1}.rgl span{font-size:13px;color:var(--mut)}
 
