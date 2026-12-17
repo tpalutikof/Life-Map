@@ -34,7 +34,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.SITE=true;window.BUILD='20261217005030'</script>
+<script>window.SITE=true;window.BUILD='20261217010058'</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -256,7 +256,9 @@ main{padding:20px max(5vw,16px) 56px}
 .hist{margin-top:32px}
 .hgrp{margin-bottom:28px}
 .hgh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:12px;border-bottom:3px solid var(--sc)}
-.hgh h3{font-size:26px;flex:1}
+.hgh h3{font-size:26px;flex:1 1 auto;min-width:min-content}
+@container hs (max-width:700px){.hgh h3{font-size:22px}.hgh{gap:6px 10px}}
+@container hs (max-width:330px){.hgh h3{font-size:19px}.hgh .hglv{font-size:12px;padding:1px 8px}}
 .ski2{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--sc);color:#fff}
 .hglv{font:700 14px var(--fb);padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--sc) 18%,var(--bg));border:1px solid var(--sc);cursor:pointer;white-space:nowrap}
 .hgn{font-size:14px;color:var(--mut);white-space:nowrap}
@@ -1844,7 +1846,7 @@ const SZN={s:'Small',m:'Medium',l:'Large'};
 const LKQ=matchMedia('(max-width:700px)'),LAY=()=>LKQ.matches?'phone':'wide';
 LKQ.addEventListener?.('change',()=>{selStk=null;render()});
 function homeRaw(){const s=setDoc();return LAY()==='phone'&&s.homeP?s.homeP:(s.home||{})}
-const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:(HSEC[k]?.[1]||'l')};
+const szOf=(c,k)=>{const v=c.size[k];return v==='half'?'m':v==='full'?'l':SZN[v]?v:(c.def?.[k]||HSEC[k]?.[1]||'l')};
 const HDEF=['reminders','dice','lists','hot','jar','quests'];
 function homeCfg(){const h=homeRaw();const order=[...(h.order||HDEF)];for(const k of Object.keys(HSEC))if(!order.includes(k))order.push(k);
   const known=h.order||HDEF;return{order,hidden:h.hidden?[...h.hidden,...Object.keys(HSEC).filter(k=>!known.includes(k)&&!h.hidden.includes(k))]:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:h.size||{},side:h.side||{},weeks:h.weeks!==false,wkn:[2,4,6,8].includes(+h.wkn)?+h.wkn:8,titles:h.titles||{},pack:!!h.pack,st:h.st||{}}}
@@ -1991,26 +1993,28 @@ function packHome(){const g=document.querySelector('#view .hgrid');packRO?.disco
 let vB=[];
 const VLBL={cal:'Month calendar',agenda:'Agenda',pg:'People',hist:'Recent catch-ups',strv:'Runs & rides',two:'Training progress',plg:'Plans',lg:'Log',rg:'Recipe book',lc:'Meals cooked',bkg:'Bikes',jbox:'PhD journey',sboard:'Workstreams',skwrap:'Skills',achg:'Achievements',wkl:'Look-backs'};
 const VNAME={home:'Home',calendar:'Calendar',people:'People',hangouts:'Hangouts',hobbies:'Hobbies',training:'Training',cooking:'Cooking',garage:'Garage',phd:'PhD',skills:'Skills',ach:'Achievements',weeks:'Look-back',lists:'Lists'};
-function headText(el){const h=el.matches('h2,h3')?el:el.querySelector('h2,h3');if(!h)return'';const t=[...h.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());return(t?t.textContent:h.textContent).trim()}
+function headText(el){const h=el.matches('h2,h3')?el:el.querySelector('h2,h3');if(!h)return'';const c=h.cloneNode(true);c.querySelectorAll('button,a.chip,.chip,.htag,.heat,[class*=tag],small').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()}
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
 const vlayKey=()=>LAY()==='phone'?'vlayP':'vlay';
 function viewRaw(v){const s=setDoc();return(LAY()==='phone'&&s.vlayP?.[v])||s.vlay?.[v]||null}
 function viewCfg(v){const h=viewRaw(v)||{},keys=vB.map(b=>b.k),order=(h.order||[]).filter(k=>keys.includes(k));for(const k of keys)if(!order.includes(k))order.push(k);
-  return{order,hidden:(h.hidden||[]).filter(k=>keys.includes(k)),size:h.size||{},side:h.side||{},pack:!!h.pack,st:h.st||{},titles:{}}}
+  return{order,hidden:(h.hidden||[]).filter(k=>keys.includes(k)),size:h.size||{},side:h.side||{},pack:!!h.pack,st:h.st||{},titles:{},def:Object.fromEntries(vB.map(b=>[b.k,b.def]))}}
 function saveView(v,p){const s=setDoc(),key=vlayKey(),c=viewCfg(v),all={...(s[key]||{})};if(p===null)delete all[v];else all[v]={order:c.order,hidden:c.hidden,size:c.size,side:c.side,pack:c.pack,st:c.st,...p};put({...s,[key]:all})}
 function arrangeView(){const root=$('view'),els=[...root.children];vB=[];let i=0;
   while(i<els.length&&els[i].matches('nav.subt,.hd,p.sub,.tstats'))i++;
-  const raw=[];let pend=[];for(;i<els.length;i++){const e=els[i];if(e.matches('.hd,p.sub,.tstats,.calhd')){pend.push(e);continue}raw.push([...pend,e]);pend=[]}
+  const raw=[],small=new Set(),lgs=[];let pend=[];for(;i<els.length;i++){const e=els[i];if(e.matches('.hd,p.sub,.tstats,.calhd')){pend.push(e);continue}
+    if(e.matches('.lg')&&e.children.length>1){const kids=[...e.children];kids.forEach((c,j)=>{const g=j?[c]:[...pend,c];raw.push(g);small.add(g)});lgs.push(e);pend=[];continue}
+    raw.push([...pend,e]);pend=[]}
   if(pend.length&&raw.length)raw[raw.length-1].push(...pend);
   const cls=m=>m.classList[0]||m.tagName.toLowerCase(),cnt={},used=new Set();for(const g of raw){const c=cls(g[g.length-1]);cnt[c]=(cnt[c]||0)+1}
   for(const g of raw){const m=g.findLast(e=>!e.matches('.hd,p.sub,.tstats,.calhd'))||g[g.length-1],c=cls(m),ht=headText(m);let k=cnt[c]>1?c+'-'+(slug(ht)||'x'):c;while(used.has(k))k+='x';used.add(k);
-    const name=(cnt[c]>1&&ht)||VLBL[c]||ht||g.map(headText).find(Boolean)||'Section',r0=g[0].getBoundingClientRect(),r1=g[g.length-1].getBoundingClientRect();natH[k]=Math.max(40,Math.round(r1.bottom-r0.top));vB.push({k,name,els:g})}
+    const name=(cnt[c]>1&&ht)||VLBL[c]||ht||g.map(headText).find(Boolean)||'Section',r0=g[0].getBoundingClientRect(),r1=g[g.length-1].getBoundingClientRect();natH[k]=Math.max(40,Math.round(r1.bottom-r0.top));vB.push({k,name,els:g,def:small.has(g)?(LAY()==='phone'?'l':'s'):'l'})}
   natW=root.clientWidth;
   if(vB.length<2||!viewRaw(view))return;
   const c=viewCfg(view),grid=document.createElement('div');grid.className='hgrid vgrid'+(c.pack?' pack':'');
   for(const k of c.order){const b=vB.find(x=>x.k===k);if(!b)continue;if(c.hidden.includes(k)){b.els.forEach(e=>e.remove());continue}
     const sz=szOf(c,k),w=document.createElement('div');w.className=`hs ${sz} ${sz!=='l'&&c.side[k]==='r'?'r':''} ${c.st[k]?'st':''}`;w.dataset.hs=k;w.append(...b.els);grid.append(w)}
-  root.append(grid);packHome()}
+  lgs.forEach(x=>x.remove());root.append(grid);packHome()}
 /* what the arranger is working on: Home or the tab you're on */
 function AC(){if(view==='home'){const c=homeCfg();return{home:true,c,name:k=>(k in c.titles&&c.titles[k])||HSEC[k][0],save:p=>saveHome(p),reset:()=>saveHome({order:[...HDEF],hidden:Object.keys(HSEC).filter(k=>!HDEF.includes(k)),size:{},side:{},weeks:true,wkn:8,titles:{},pack:false,st:{}})}}
   const c=viewCfg(view);return{home:false,c,name:k=>vB.find(b=>b.k===k)?.name||k,save:p=>saveView(view,p),reset:()=>saveView(view,null)}}
