@@ -1,0 +1,27 @@
+/* training */
+.hd h2 .htag{vertical-align:middle;margin-left:6px}
+.tstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin-bottom:28px}
+.tstats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--mut);font-size:14px}
+.tstats b{display:block;font:700 40px/1 var(--fh);color:var(--ink)}
+.pfig{height:260px;min-height:0;margin:0}
+.pfig text.ax{font:500 13px var(--fb);fill:var(--mut)}
+.pfig text.lv{font:700 15px var(--fb);fill:var(--ink)}
+.wbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:290px;align-items:end;border-bottom:1px solid var(--line)}
+.wb{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;position:relative;padding-bottom:22px}
+.wb i{width:100%;border-radius:4px 4px 0 0;min-height:2px;background:var(--line)}
+.wb span{font-size:13px;font-weight:600}
+.wb small{position:absolute;bottom:0;font-size:12px;color:var(--mut);white-space:nowrap}
+.plg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.plc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start;border-top:6px solid var(--acc)}
+.plc h3{font-size:24px;cursor:pointer}
+.plc .n{color:var(--mut);font-size:14px}
+.plc ul{list-style:none;margin:0;padding:0}
+.plc li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.plc li b{font-weight:600;white-space:nowrap}
+.wblk{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;display:grid;gap:6px}
+.setr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sn{width:20px;color:var(--mut);font-weight:600}
+.si{display:flex!important;align-items:center;gap:4px;margin:0!important;font-weight:500!important}
+.dlg .si input{width:76px!important;padding:6px 8px!important}
+.xb{border:0;background:none;color:var(--mut);min-height:36px;min-width:36px;font-size:15px}
+.xb:hover{color:var(--pnk)}

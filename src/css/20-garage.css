@@ -1,0 +1,15 @@
+/* garage */
+.bkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.bk{display:grid;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:14px;overflow:hidden;cursor:pointer;color:var(--ink)}
+.bk:hover{border-color:var(--c)}
+.bkph{margin:-14px -14px 4px;height:84px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.bkh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.bkh b{font:700 22px/1.1 var(--fh)}
+.bst{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,var(--bg));border:1px solid var(--c);white-space:nowrap}
+.bk .n{font-size:14px;color:var(--mut)}.bk .bar i{background:var(--c)}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.prow:has(.ck){grid-template-columns:auto minmax(0,1fr) auto}
+.prow.done .tt{text-decoration:line-through;color:var(--mut)}
+.prow small{color:var(--mut)}
+.pst{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 18%,var(--bg));white-space:nowrap;cursor:pointer;min-width:62px}
+.pcost{font-weight:600;white-space:nowrap}
+.gadd{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.gadd input[name=t]{flex:1 1 160px}.gadd input[name=c]{width:80px!important;flex:none}.gadd select{flex:1 1 120px;width:auto!important}

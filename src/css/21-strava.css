@@ -1,0 +1,15 @@
+/* strava */
+.strv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:28px}
+.strv .tstats{margin-bottom:16px}
+.sh3{font-size:20px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.lgd{font:500 13px var(--fb);color:var(--mut);display:flex;align-items:center;gap:4px}.lgd i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-left:6px}
+.hmbox{position:relative;border-radius:12px;overflow:hidden;background:#0b0c12}
+#heat{display:block;width:100%;height:300px}
+.hmt{position:absolute;left:8px;bottom:8px;display:flex;gap:6px}.hmt .chip{background:rgba(20,22,30,.8);color:#e8ecf2;border-color:#333a4a;min-height:32px;font-size:13px}.hmt .chip[aria-pressed=true]{background:#e8ecf2;color:#111}
+.bst5{display:grid;grid-template-columns:3em auto minmax(0,1fr);gap:0 10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+.bst5>span{font:700 20px var(--fh);grid-row:span 2}
+.bst5 b{font:700 26px/1.1 var(--fh)}.bst5 b.mut{color:var(--mut);font-size:20px}
+.bst5 small{color:var(--mut);font-size:13px}
+.sbars{height:170px}
+.pacefig{height:220px;min-height:0;margin:0}.pacefig text.ax{font:500 12px var(--fb);fill:var(--mut);stroke:none}
+.bkm{font-weight:600;font-size:14px}.bkm b{color:var(--pnk)}

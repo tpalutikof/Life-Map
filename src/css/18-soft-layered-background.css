@@ -1,0 +1,10 @@
+/* soft layered background: glows in the theme's own colours, drawn on a fixed layer so it works on iPhone */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse 70% 45% at 8% 0%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 100% 38%,color-mix(in srgb,var(--pnk) 14%,transparent),transparent 70%),
+ radial-gradient(ellipse 70% 45% at 0% 100%,color-mix(in srgb,var(--grn) 15%,transparent),transparent 70%),
+ radial-gradient(ellipse 50% 35% at 90% 95%,color-mix(in srgb,var(--blu) 13%,transparent),transparent 70%),
+ linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--card) 60%,var(--bg)))}
+body{background:var(--bg)}
+html{background:var(--bg)}
+body{background:transparent}

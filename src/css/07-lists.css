@@ -1,0 +1,12 @@
+/* lists */
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:start}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.lc h2{font-size:26px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.li .tt{font-weight:600;cursor:pointer;overflow-wrap:anywhere}
+.li .n{color:var(--mut);font-size:14px;grid-column:2/4}
+.li .sd{color:var(--mut);font-size:14px;white-space:nowrap}
+.li.done .tt{text-decoration:line-through;color:var(--mut)}
+.ck{width:22px;height:22px;margin:2px 0 0;accent-color:var(--grn)}
+.bul{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:7px}
+.li select{grid-column:2/4;justify-self:start}

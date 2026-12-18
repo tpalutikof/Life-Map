@@ -1,0 +1,27 @@
+/* phone polish */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;min-height:44px}
+input,select,textarea{font-size:16px}
+.dlg{max-height:85vh;max-height:85dvh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.ov{overscroll-behavior:contain}
+.ln{flex-wrap:wrap}.ln b{text-align:right;margin-left:auto}
+.hd{row-gap:8px}
+.hd h2{flex:1 0 auto;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.hd>.chip,.hd>button,.hd>label,.hd>a{flex:none}
+.pfig text{stroke:none}
+.wkhd h2{white-space:nowrap}
+@media(max-width:600px){
+ .hd h2{font-size:26px}
+ .wkhd{gap:6px}.wkhd h2{flex:1 0 100%;font-size:22px}
+ .tadd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+ .tadd #taddT{grid-column:1/4}
+ .tadd input[type=date]{min-width:0;width:100%}
+ .tadd .ezt{padding:0 8px;font-size:14px}
+ .tadd .btn{grid-column:1/4}
+ .hr{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"a b t" "a h h";row-gap:4px}
+ .hr>:nth-child(1){grid-area:a}.hr>:nth-child(2){grid-area:b}.hr>:nth-child(3){grid-area:h}.hr>:nth-child(4){grid-area:t}
+ .wbars{height:180px}
+ .titem{grid-template-columns:auto minmax(0,1fr);}
+ .titem .sd{grid-column:2}
+ .xps .ln{font-size:15px}
+ .cap select{flex:1 1 auto}
+}

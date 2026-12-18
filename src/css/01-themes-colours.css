@@ -1,0 +1,26 @@
+/* VOICE everyday, warm, encouraging
+   IDEA an Ordnance Survey Explorer map of one person's life: orange cover, waypoints, a route through the weeks
+   PICTURE home: hill trail of the next weeks with plans as flags; elsewhere the working view itself (month grid, people cards, hobby tiles)
+   COLOUR OS orange cover, white page, woodland green, water blue, heather pink for people
+   TYPE Barlow Condensed 700 + Barlow
+   LAYOUT cover band with title, tabs and capture; nudge bar; view below; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16130f);--ink:light-dark(#1d1a17,#f3ece4);--mut:light-dark(#6b625a,#b3a89c);--line:light-dark(#e6ded5,#3a332c);--card:light-dark(#faf7f3,#201c17);--cov:light-dark(#f07a2b,#a8430f);--covink:light-dark(#1b1108,#fff4ea);--grn:light-dark(#2f7d3e,#6cc27b);--blu:light-dark(#1d74b8,#6db3ec);--pnk:light-dark(#c2366f,#f07aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--acc:var(--cov);--fh:"Barlow Condensed",Barlow,sans-serif;--fb:Barlow,system-ui,sans-serif}
+:root[data-skin=earthen]{--bg:light-dark(#f7f1e9,#1b140f);--ink:light-dark(#2e1f15,#f1e6da);--mut:light-dark(#7a6555,#b9a594);--line:light-dark(#e6d8c7,#3b2c21);--card:light-dark(#fcf7f1,#241a13);--cov:light-dark(#b9541d,#7e3512);--covink:light-dark(#fff6ec,#fff1e2);--grn:light-dark(#6c8a65,#a8c49f);--blu:light-dark(#c28417,#e6ae4a);--pnk:light-dark(#7a4a93,#bb8cd8)}
+:root[data-skin=forest]{--bg:light-dark(#ffffff,#111813);--ink:light-dark(#18231b,#e6efe7);--mut:light-dark(#5d6b60,#9fb0a3);--line:light-dark(#dfe7e0,#2a362d);--card:light-dark(#f5f9f5,#18211a);--cov:light-dark(#2f6b3a,#1f4a28);--covink:light-dark(#f2fbf3,#eaf7ec);--grn:light-dark(#3f8f4a,#78c785);--blu:light-dark(#2a7fa8,#72bde3);--pnk:light-dark(#b5547a,#ec8fb2)}
+:root[data-skin=peugeot]{--bg:light-dark(#fbfaff,#121017);--ink:light-dark(#1d1830,#ece8f7);--mut:light-dark(#6a6680,#aaa5bf);--line:light-dark(#e3def2,#2d2840);--card:light-dark(#f4f2fb,#1a1724);--cov:light-dark(#b9a3e3,#5d4a8e);--covink:light-dark(#1d1530,#f6f2ff);--grn:light-dark(#11a85a,#39ff88);--blu:light-dark(#6f7686,#c3c8d2);--pnk:light-dark(#7d5bc4,#c3a8f5)}
+:root[data-skin=paper]{--bg:light-dark(#fbf8f1,#17150f);--ink:light-dark(#1c1a16,#efe9dc);--mut:light-dark(#77705f,#a9a08c);--line:light-dark(#e7e0cf,#34302a);--card:light-dark(#fffdf8,#1f1c16);--cov:light-dark(#1c1a16,#0f0e0b);--covink:light-dark(#fbf8f1,#efe9dc);--acc:light-dark(#d2402a,#ec6a52);--grn:light-dark(#4f7a4a,#8cbf84);--blu:light-dark(#2c5d8f,#7fb0e0);--pnk:light-dark(#b03a62,#e07a9e)}
+:root[data-skin=sunset]{--bg:light-dark(#fff4ee,#1d1218);--ink:light-dark(#2b1622,#f8e6ec);--mut:light-dark(#8a6372,#c49aab);--line:light-dark(#f5d9d3,#3e2531);--card:light-dark(#fffaf7,#26171f);--cov:light-dark(#ff7a59,#a83d52);--covink:light-dark(#2b1622,#fff0f3);--acc:light-dark(#e0457b,#ff7aa5);--grn:light-dark(#3f9b77,#6fd0a6);--blu:light-dark(#6f5bd6,#a597ff);--pnk:light-dark(#e0457b,#ff7aa5)}
+:root[data-skin=ocean]{--bg:light-dark(#f2f8fa,#0b1a21);--ink:light-dark(#0f2a33,#e1f1f5);--mut:light-dark(#5a7680,#93b2bc);--line:light-dark(#d6e7ec,#1d3540);--card:light-dark(#fafdfe,#11232c);--cov:light-dark(#0f6e84,#0a4a5a);--covink:light-dark(#f2fbfd,#e1f6fb);--acc:light-dark(#f07a2b,#ff9a55);--grn:light-dark(#2d9c7a,#5fd0aa);--blu:light-dark(#1d74b8,#6db3ec);--pnk:light-dark(#d0477e,#f07aa8)}
+:root[data-skin=matcha]{--bg:light-dark(#f4f6ef,#121510);--ink:light-dark(#1f2a1c,#e6eedf);--mut:light-dark(#66735f,#a3b29b);--line:light-dark(#dde4d3,#2b3427);--card:light-dark(#fbfcf8,#192017);--cov:light-dark(#8aa77a,#3c5232);--covink:light-dark(#17210f,#eef6e8);--acc:light-dark(#c4663c,#e08a5c);--grn:light-dark(#4f8a46,#86c47a);--blu:light-dark(#3d7a8c,#7fbccc);--pnk:light-dark(#b4527a,#e48aae)}
+:root[data-skin=night]{color-scheme:dark;--acc:#e8743b;--bg:#0f1218;--ink:#e8ecf2;--mut:#9aa3b2;--line:#283040;--card:#161b24;--cov:#24324a;--covink:#e8ecf2;--grn:#6cc27b;--blu:#6db3ec;--pnk:#f07aa8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);letter-spacing:-.01em;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

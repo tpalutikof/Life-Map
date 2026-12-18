@@ -1,0 +1,12 @@
+<header class="cover"><div class="wrap">
+  <div class="top">
+    <div><h1>Tommy's map</h1><p class="jar" id="jarline"></p><div class="lvlrow"><div class="lvl" id="lvl"></div><button class="gear" id="gear" type="button" style="margin:0">Customise</button><button class="gear" id="arrbtn" type="button" style="margin:0">Arrange</button><button class="gear" id="prefs" type="button" style="margin:0">Settings</button></div></div>
+    <form id="cap" autocomplete="off"><div class="cap">
+      <textarea id="capText" class="grow" rows="1" placeholder="Dump a thought, a plan, a win…" aria-label="Quick add"></textarea>
+      <select id="capSec" aria-label="Where it goes"><option value="inbox">Dump</option><option value="todo">To do</option><option value="wins">Good thing</option><option value="event">Plan (calendar)</option><option value="phdlog">Research log</option><option value="saw">I saw someone…</option></select>
+      <button class="btn" type="submit">Add</button>
+    </div></form>
+  </div>
+  <div class="wkhd" id="wkhd"><h2 id="wkttl">Next 8 weeks</h2><button class="gear" type="button" data-new="event" style="margin:0">+ Plan something</button><a class="gear" href="#calendar" style="margin:0;display:inline-grid;place-items:center;text-decoration:none">Calendar</a></div><div id="weeks" class="weeks" aria-label="The next eight weeks"></div>
+  <div id="tabsent" aria-hidden="true"></div><div id="tabspace" aria-hidden="true"></div><nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</div></header>

@@ -1,0 +1,8 @@
+.wstr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.wsn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wsn b{display:block;font:700 30px/1 var(--fh);color:var(--acc)}.wsn div:nth-child(2) b{color:var(--blu)}.wsn .w5 b{color:var(--ink)}
+.wsn small{color:var(--mut);font-size:13px}
+.wsl{margin:0;font-size:14px;color:var(--mut);overflow-wrap:anywhere}.wsl b{color:var(--ink)}
+.heatw{display:block;width:100%;height:170px;border-radius:10px}
+.hs.s .wsn{grid-template-columns:repeat(2,minmax(0,1fr))}.hs.s .w5,.hs.s .wsl:not(.show){display:none}.hs.s .heatw{height:110px}
+.hs.l .heatw{height:240px}

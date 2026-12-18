@@ -1,0 +1,25 @@
+/* phd */
+.jbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.jhd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.jbig{font:700 clamp(36px,5vw,48px)/1 var(--fh)}
+.jof{color:var(--mut);font-size:15px}
+.jbar{position:relative;height:16px;border-radius:8px;background:var(--line);margin:40px 10px 34px}
+.jbar>i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 55%,var(--bg)),var(--acc))}
+.jnow{position:absolute;top:-30px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.jnow::after{content:"";position:absolute;left:50%;top:20px;width:2px;height:26px;background:var(--ink)}
+.jm{position:absolute;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:3px solid var(--bg);background:var(--h);color:#fff;font:700 13px var(--fb);padding:0;z-index:1}
+.jm.dn{opacity:.85}
+.jt{position:absolute;top:24px;transform:translateX(-50%);font-size:13px;color:var(--mut)}
+.mlist .li:first-child{border-top:0}
+.mn{width:24px;height:24px;border-radius:50%;background:var(--h);color:#fff;display:grid;place-items:center;font:700 12px var(--fb)}
+.sboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;border-top:6px solid var(--c);display:grid;gap:10px}
+.sc h3{font-size:22px;display:flex;justify-content:space-between}
+.sc h3 span{color:var(--mut)}
+.scc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;overflow:hidden}
+.scc .tt{font-weight:600;cursor:pointer;line-height:1.25}
+.scc .n{color:var(--mut);font-size:14px}
+.scc .bar i{background:var(--c)}
+.scc select{justify-self:start;font-size:14px;min-height:34px}
+.scc .cimg{width:calc(100% + 24px);margin:-12px -12px 0}
+.lk{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 20%,var(--bg));border:1px solid var(--c);white-space:nowrap;margin-top:2px}
