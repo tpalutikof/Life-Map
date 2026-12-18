@@ -89,12 +89,17 @@ function conSet(p){const c=conCfg();conSave(p);if(p.snd===true||(c.snd&&!('snd' 
 function conHtml(){return `<div class="cbg"></div><div class="cimg"></div><div class="cwash"></div><div class="ctint ct1"></div><div class="ctint ct2"></div><div class="cspot"></div>
  <svg class="cwaves" viewBox="0 0 1280 200" preserveAspectRatio="none" aria-hidden="true">${[[70,26,640,2,.35,46],[100,22,1280,10,.22,64],[140,30,640,28,.14,90]].map(([y,a,wl,sw,op,s],i)=>{let d=`M0 ${y} Q ${wl/4} ${y-a} ${wl/2} ${y}`;for(let x=wl;x<=2560;x+=wl/2)d+=` T ${x} ${y}`;return `<path class="cw cw${i}" d="${d}" stroke-width="${sw}" style="--o:${op};animation-duration:${s}s"/>`}).join('')}</svg>
  <div class="ctop"><div class="cclock"><span class="cdt"></span><span class="ctm"></span></div><div class="cme"><div><b class="cname"></b><span class="cst"></span></div><span class="cmeav"></span></div></div>
+ <button type="button" class="cjb" data-cjump aria-label="Search or jump to a section">${CI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}<span>Search</span><kbd>/</kbd></button>
  <div class="cnote" aria-live="polite"></div>
  <div class="cq" role="group" aria-label="Quick actions"></div>
- <nav class="cbar" role="tablist" aria-label="Console sections">${CSEC.map(([k,l,ic],i)=>`<button type="button" class="cic" role="tab" data-cs="${i}" aria-label="${l}">${CI(ic)}<span>${l}</span></button>`).join('')}</nav>
+ <div class="cbarw"><nav class="cbar" role="tablist" aria-label="Console sections">${CSEC.map(([k,l,ic],i)=>`<button type="button" class="cic" role="tab" data-cs="${i}" aria-label="${l}">${CI(ic)}<span>${l}</span></button>`).join('')}</nav></div>
+ <button type="button" class="cchev l" data-cchev="-1" aria-label="Previous section">${CI('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" class="cchev r" data-cchev="1" aria-label="Next section">${CI('<path d="M9 5l7 7-7 7"/>')}</button>
+ <div class="cdots" aria-hidden="true">${CSEC.map((_,i)=>`<i data-cs="${i}"></i>`).join('')}<span class="cpos"></span></div>
  <div class="clist"><div class="cli" role="listbox" aria-label="Things"></div></div>
  <aside class="cwk" aria-label="This week"></aside>
- <div class="chint"><span class="kb">← → switch</span><span class="kb">↑ ↓ browse</span><span class="kb">Enter select</span><span class="tc">Swipe ← → to switch, ↑ ↓ to browse</span><button type="button" class="cexit" data-cexit><span class="kb">Esc </span>Back to the map</button></div>
+ <div class="chint"><span class="kb">← → switch</span><span class="kb">↑ ↓ browse</span><span class="kb">Enter select</span><span class="kb">/ search</span><span class="tc">Swipe to move · Search to jump</span><button type="button" class="cexit" data-cexit><span class="kb">Esc </span>Back to the map</button></div>
+ <div class="cjump" hidden><div class="cjbox" role="dialog" aria-label="Search and jump"><div class="cjin">${CI('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}<input type="search" id="cjq" placeholder="Search or jump" autocomplete="off" enterkeyhint="go"><button type="button" class="cjx" data-cjclose aria-label="Close">Esc</button></div>
+  <div class="cjsec">${CSEC.map(([k,l,ic],i)=>`<button type="button" class="cjs" data-cjs="${i}">${CI(ic)}<span>${l}</span></button>`).join('')}</div><div class="cjres" role="listbox"></div></div></div>
  <input type="file" accept="image/*" id="cbgf" hidden>`}
 function conEnsure(){let r=$('console');if(r)return r;r=document.createElement('div');r.id='console';r.hidden=true;r.setAttribute('role','dialog');r.setAttribute('aria-label','Console mode');r.innerHTML=conHtml();document.body.append(r);
   if(!document.querySelector('link[data-conf]')){const l=document.createElement('link');l.rel='stylesheet';l.dataset.conf='1';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap';document.head.append(l)}
@@ -120,7 +125,8 @@ function conHead(){const r=$('console'),s=W().status||{},{tl}=conLevel(),nm=(doc
   const wr=weekRound(),goal=jarGoal(),{L}=conLevel(),js=jarSplit(L.filter(x=>x.d>=weekOf(T())),goal),gd=jarStyle()==='garden';
   r.querySelector('.cwk').innerHTML=`<span class="cwh">THIS WEEK</span><span>${wr.ppl} ${wr.ppl===1?'person':'people'} seen · ${wr.hob} hobby session${wr.hob===1?'':'s'}</span><span>${wr.wo} workout${wr.wo===1?'':'s'}</span><span>${gd?'Garden':'Jar'}: ${Math.round(js.cur/goal*100)}% to the next ${gd?'tree':'jar'}</span><div class="cpb"><i style="width:${Math.min(100,js.cur/goal*100)}%"></i></div>`}
 const conKey=()=>CSEC[conS][0];
-function conList(dir){const r=$('console'),k=conKey(),S=conData[k],li=r.querySelector('.cli');
+function conList(dir){const r=$('console'),k=conKey(),S=conData[k],li=r.querySelector('.cli:not(.cold)');
+  if(dir&&li.children.length&&!conRM()){r.querySelectorAll('.cli.cold').forEach(x=>x.remove());const old=li.cloneNode(true);old.classList.remove('sl','sr');old.classList.add('cold',dir<0?'gr':'gl');old.removeAttribute('role');old.setAttribute('aria-hidden','true');old.style.transform=li.style.transform;li.before(old);setTimeout(()=>old.remove(),360)}
   if(conI[k]===undefined)conI[k]=0;conI[k]=Math.max(-S.q.length,Math.min(S.items.length-1,conI[k]));
   li.innerHTML=S.items.length?S.items.map((it,i)=>`<div class="crow" role="option" data-ci="${i}"><span class="cavw">${it.av}</span><div class="ctx"><span class="ct"><b>${esc(it.t)}</b>${it.m?` <small>· ${esc(it.m)}</small>`:''}</span><div class="cdet"><span class="cd">${esc(it.d||'')}</span>${it.bar!=null?`<div class="cpb"><i style="width:${Math.min(100,it.bar*100)}%"></i></div>`:''}<div class="cpills">${conPills(it,i)}</div></div></div></div>`).join(''):`<p class="cempty">${esc(S.empty||'Nothing here yet.')}</p>`;
   r.querySelector('.cq').innerHTML=S.q.map(([l],i)=>`<button type="button" class="cqa" data-cq="${i}">${esc(l)}</button>`).join('');
@@ -135,8 +141,12 @@ function conPills(it,i){const c=conCfg();
 function conSel(){const r=$('console');if(!r)return;const k=conKey(),i=conI[k]??0;
   r.querySelectorAll('.cic').forEach((b,j)=>{b.classList.toggle('on',j===conS);b.setAttribute('aria-selected',j===conS);b.tabIndex=j===conS?0:-1});
   r.style.setProperty('--sel',conS);if(document.activeElement?.classList?.contains('cic'))r.querySelector('.cic.on')?.focus({preventScroll:true});
-  r.querySelectorAll('.crow').forEach((el,j)=>{const d=j-i;el.classList.toggle('on',d===0);el.setAttribute('aria-selected',d===0);el.style.setProperty('--o',d<0?0:d===0?1:[0,.85,.65,.45,.3,.18][d]??.08);el.classList.toggle('gone',d<0)});
-  r.querySelector('.cli').style.transform=`translateY(${-Math.max(0,i)*CROW}px)`;
+  r.querySelectorAll('.cli:not(.cold)>.crow').forEach((el,j)=>{const d=j-i;el.classList.toggle('on',d===0);el.setAttribute('aria-selected',d===0);el.style.setProperty('--o',d<0?0:d===0?1:[0,.85,.65,.45,.3,.18][d]??.08);el.classList.toggle('gone',d<0)});
+  const li=r.querySelector('.cli:not(.cold)');li.style.transform=`translateY(${-Math.max(0,i)*CROW}px)`;
+  li.querySelectorAll('.crow').forEach(el=>{if(!el.classList.contains('on')){el.style.height='';return}const g=el.cloneNode(true);g.classList.add('cghost');g.style.height='auto';li.append(g);const h=Math.ceil(g.getBoundingClientRect().height);g.remove();el.style.height=h+'px'});
+  r.querySelectorAll('.cdots i').forEach((d,j)=>d.classList.toggle('on',j===conS));
+  const n=conData[k].items.length;r.querySelector('.cpos').textContent=n>1?`${Math.max(0,i)+1} of ${n}`:'';
+  r.querySelector('.cchev.l').classList.toggle('off',conS===0);r.querySelector('.cchev.r').classList.toggle('off',conS===CSEC.length-1);
   r.querySelectorAll('.cqa').forEach((b,j)=>b.classList.toggle('on',i<0&&j===conData[k].q.length+i));
   r.querySelector('.cq').classList.toggle('lit',i<0);
   r.classList.toggle('setmode',k==='set')}
@@ -149,11 +159,16 @@ function conEnter(){const k=conKey(),S=conData[k],i=conI[k]??0;
   const it=S.items[i];if(!it)return;
   if(it.cycle){const ks=it.sw.map(x=>x[0]),c=conCfg(),n=ks[(ks.indexOf(c.th)+1)%ks.length];conSet({th:n});return}
   if(it.bgf){$('cbgf').click();return}
-  if(it.own){$('console').querySelector('.crow.on input')?.focus();return}
+  if(it.own){$('console').querySelector('.cli:not(.cold) .crow.on input')?.focus();return}
   if(it.p?.length){const c=it.k&&conCfg();if(it.k&&it.p.length===2)return conSet({[it.k]:!c[it.k]});it.p[0][1]()}}
 function conWire(r){
   r.addEventListener('click',e=>{const t=e.target;let b;
     if(b=t.closest('[data-cexit]'))return conExit();
+    if(t.closest('[data-cjump]'))return conJump('');
+    if(t.closest('[data-cjclose]')||t.classList.contains('cjump'))return conJumpClose();
+    if(b=t.closest('[data-cjs]')){conJumpClose();conGoTo(+b.dataset.cjs);return}
+    if(b=t.closest('[data-cjr]')){const[s,i]=b.dataset.cjr.split(':').map(Number);conJumpClose();conGoTo(s,i);return}
+    if(b=t.closest('[data-cchev]')){conMove(+b.dataset.cchev,0);return}
     if(b=t.closest('[data-cs]')){const n=+b.dataset.cs;if(n!==conS){const d=n-conS;conS=n;conClick();conList(d)}return}
     if(b=t.closest('[data-cq]')){conData[conKey()].q[+b.dataset.cq]?.[1]();return}
     if(b=t.closest('[data-cth]')){conSet({th:b.dataset.cth});return}
@@ -169,23 +184,48 @@ function conWire(r){
     if(t.dataset.cdim!==undefined)conSave({bgdim:+t.value});
     if(t.id==='cbgf'){const f=t.files[0];t.value='';if(!f)return;if(!assets){conNote('Photo uploads aren’t available right now. Try again in a moment.');return}
       conNote('Uploading your photo…');shrink(f,2200).then(b=>assets.upload(b)).then(res=>{conSave({bg:res.id});conNote('Background set')}).catch(()=>conNote('That upload didn’t work. Try again.'))}});
-  /* phone: swipe left and right between sections, up and down through things */
-  let sx=0,sy=0,st=0,sk=false;
-  r.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now();sk=!!e.target.closest('input')},{passive:true});
-  r.addEventListener('touchmove',e=>{if(!sk)e.preventDefault()},{passive:false});
-  r.addEventListener('touchend',e=>{if(sk)return;const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy,ax=Math.abs(dx),ay=Math.abs(dy);if(Math.max(ax,ay)<34||Date.now()-st>900)return;
-    if(ax>ay*1.2)conMove(dx<0?1:-1,0);else if(ay>ax*1.2)conMove(0,dy<0?1:-1)});
-  r.addEventListener('wheel',e=>{if(e.target.closest('input'))return;e.preventDefault();const now=Date.now();if(now-(r._wt||0)<140)return;r._wt=now;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))conMove(e.deltaX>0?1:-1,0);else conMove(0,e.deltaY>0?1:-1)},{passive:false})}
+  /* phone: the bar and list follow your finger, then settle; a quick flick can move several */
+  let tg=null;
+  const stepPx=()=>parseFloat(getComputedStyle(r).getPropertyValue('--step'))||120;
+  r.addEventListener('touchstart',e=>{if(e.touches.length>1||e.target.closest('input,.cjump')){tg=null;return}const p=e.touches[0],now=performance.now();tg={x:p.clientX,y:p.clientY,lx:p.clientX,ly:p.clientY,lt:now,vx:0,vy:0,ax:null,dx:0,dy:0}},{passive:true});
+  const follow=(dx,dy)=>{const k=conKey(),S=conData[k],i=conI[k]??0;
+    if(tg.ax==='x'){if((conS===0&&dx>0)||(conS===CSEC.length-1&&dx<0))dx*=.3;r.style.setProperty('--dx',dx+'px')}
+    else{const lo=-S.q.length,hi=S.items.length-1;if((i<=lo&&dy>0)||(i>=hi&&dy<0)||(i<=0&&dy>0))dy*=.35;r.querySelector('.cli:not(.cold)').style.transform=`translateY(${-Math.max(0,i)*CROW+dy}px)`}};
+  r.addEventListener('touchmove',e=>{if(!tg)return;e.preventDefault();const p=e.touches[0],now=performance.now(),dt=Math.max(1,now-tg.lt);
+    tg.vx=Math.max(-4,Math.min(4,tg.vx*.4+(p.clientX-tg.lx)/Math.max(8,dt)*.6));tg.vy=Math.max(-4,Math.min(4,tg.vy*.4+(p.clientY-tg.ly)/Math.max(8,dt)*.6));tg.lx=p.clientX;tg.ly=p.clientY;tg.lt=now;tg.dx=p.clientX-tg.x;tg.dy=p.clientY-tg.y;
+    if(!tg.ax&&Math.hypot(tg.dx,tg.dy)>8){tg.ax=Math.abs(tg.dx)>Math.abs(tg.dy)?'x':'y';r.classList.add('drag')}
+    if(tg.ax&&!conRM())follow(tg.dx,tg.dy)},{passive:false});
+  r.addEventListener('touchend',e=>{if(!tg)return;const g=tg;tg=null;if(performance.now()-g.lt>90){g.vx=0;g.vy=0}const p=e.changedTouches[0];g.dx=p.clientX-g.x;g.dy=p.clientY-g.y;
+    if(!g.ax&&Math.hypot(g.dx,g.dy)>30)g.ax=Math.abs(g.dx)>Math.abs(g.dy)?'x':'y';
+    r.classList.remove('drag');r.style.setProperty('--dx','0px');if(!g.ax)return;
+    const fl=v=>Math.abs(v)>2.4?2:Math.abs(v)>1.1?1:0;
+    if(g.ax==='x'){const st=stepPx();let n=Math.round(-g.dx/st);if(n&&Math.sign(-g.vx)===Math.sign(n))n+=Math.sign(n)*fl(g.vx);if(!n&&Math.abs(g.dx)>30)n=g.dx<0?1:-1;if(n)conMove(Math.max(-3,Math.min(3,n)),0);else conSel()}
+    else{let n=Math.round(-g.dy/CROW);if(!n&&Math.abs(g.dy)>24)n=g.dy<0?1:-1;if(Math.sign(-g.vy)===Math.sign(n))n+=Math.sign(n)*fl(g.vy)*2;if(!n&&Math.abs(g.dy)>24)n=g.dy<0?1:-1;if(n)conMove(0,n);else conSel()}});
+  r.addEventListener('touchcancel',()=>{tg=null;r.classList.remove('drag');r.style.setProperty('--dx','0px');conSel()});
+  /* trackpad and mouse wheel: add up the scroll so small nudges don't jump */
+  let wx=0,wy=0,wt=0,wlast=0;
+  r.addEventListener('wheel',e=>{if(e.target.closest('input,.cjump'))return;e.preventDefault();const now=performance.now();if(now-wt>220){wx=0;wy=0}wt=now;wx+=e.deltaX;wy+=e.deltaY*(e.deltaMode===1?30:1);
+    if(Math.abs(wx)>70&&Math.abs(wx)>Math.abs(wy)&&now-wlast>260){conMove(wx>0?1:-1,0);wx=0;wy=0;wlast=now}
+    else if(Math.abs(wy)>48&&now-wlast>70){conMove(0,wy>0?1:-1);wy=0;wlast=now}},{passive:false});
+  /* search box */
+  const q=r.querySelector('#cjq');
+  q.addEventListener('input',()=>conJumpDraw());
+  q.addEventListener('keydown',e=>{const res=[...r.querySelectorAll('.cjr')],i=res.findIndex(x=>x.classList.contains('on'));
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!res.length)return;const n=e.key==='ArrowDown'?Math.min(res.length-1,i+1):Math.max(0,i-1);res.forEach((x,j)=>x.classList.toggle('on',j===n));res[n].scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'){e.preventDefault();(res[i]||res[0])?.click()}})}
 document.addEventListener('keydown',e=>{
   if(!conOn){/* Tab opens it on a laptop, but only when nothing on the page has focus, so keyboard users can still tab through the map */
     if(e.key==='Tab'&&!e.shiftKey&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&(document.activeElement===document.body||!document.activeElement)&&!$('ov').classList.contains('on')&&LAY()!=='phone'){e.preventDefault();conEnter0()}return}
   const t=e.target,inField=t.matches?.('input,textarea,select');
-  if(e.key==='Escape'){e.preventDefault();if(inField)t.blur();else conExit();return}
+  if(e.key==='Escape'){e.preventDefault();if(conJumpOpen())conJumpClose();else if(inField)t.blur();else conExit();return}
+  if(conJumpOpen())return;
+  if(!inField&&(e.key==='/'||(e.key==='k'&&(e.metaKey||e.ctrlKey)))){e.preventDefault();conJump('');return}
+  if(!inField&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[a-z]$/i.test(e.key)){e.preventDefault();conJump(e.key);return}
   if(inField)return;
   const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(m){e.preventDefault();conMove(...m);return}
   if((e.key==='Enter'||e.key===' ')&&!t.closest?.('.cpill,.cqa,.cexit,label')){e.preventDefault();conEnter();return}
-  if(/^[1-4]$/.test(e.key)){const p=$('console').querySelectorAll('.crow.on .cpill')[+e.key-1];if(p){e.preventDefault();p.click()}}},true);
+  if(/^[1-4]$/.test(e.key)){const p=$('console').querySelectorAll('.cli:not(.cold) .crow.on .cpill')[+e.key-1];if(p){e.preventDefault();p.click()}}},true);
 function conEnter0(){const r=conEnsure();conOn=true;try{conS=Math.max(0,Math.min(CSEC.length-1,+localStorage.getItem('tlm-cons')||1));localStorage.setItem('tlm-con','1')}catch(e){}
   r.hidden=false;document.body.classList.add('con-on');conData=conBuild();conHead();conLook();conList();conClock();clearInterval(conTick);conTick=setInterval(conClock,2000);
   requestAnimationFrame(()=>{r.classList.add('in');r.querySelector('.cic.on')?.focus({preventScroll:true})})}
@@ -201,4 +241,18 @@ const conChime=()=>{conBeep(880,.35,.05,'sine');setTimeout(()=>conBeep(1320,.45,
 /* it stays on if you left it on */
 {const t=setInterval(()=>{if(!items.length)return;clearInterval(t);try{if(localStorage.getItem('tlm-con')&&!conOn)conEnter0()}catch(e){}},300)}
 $('conbtn')?.addEventListener('click',()=>conEnter0());
+/* search and jump: every section's things in one list */
+const conRM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const conJumpOpen=()=>!!$('console')&&!$('console').querySelector('.cjump').hidden;
+function conJump(pre){const r=$('console'),j=r.querySelector('.cjump'),q=r.querySelector('#cjq');j.hidden=false;q.value=pre||'';conJumpDraw();requestAnimationFrame(()=>{j.classList.add('in');q.focus();q.setSelectionRange(q.value.length,q.value.length)})}
+function conJumpClose(){const r=$('console'),j=r?.querySelector('.cjump');if(!j||j.hidden)return;j.classList.remove('in');r.querySelector('#cjq').blur();setTimeout(()=>{if(!j.classList.contains('in'))j.hidden=true},conRM()?0:200);r.querySelector('.cic.on')?.focus({preventScroll:true})}
+function conJumpDraw(){const r=$('console'),q=r.querySelector('#cjq').value.trim().toLowerCase(),box=r.querySelector('.cjres');
+  r.querySelectorAll('.cjs').forEach((b,i)=>{b.classList.toggle('on',i===conS);b.hidden=!!q&&!CSEC[i][1].toLowerCase().includes(q)});
+  if(!q){box.innerHTML='';return}
+  const hits=[];CSEC.forEach(([k,l,ic],s)=>{const S=conData[k];if(!S)return;
+    S.items.forEach((it,i)=>{const t=String(it.t||'').toLowerCase(),d=String(it.d||'').toLowerCase()+' '+String(it.m||'').toLowerCase();const sc=t.startsWith(q)?3:t.split(/\s+/).some(w=>w.startsWith(q))?2.5:t.includes(q)?2:d.includes(q)?1:0;if(sc)hits.push({sc,s,i,t:it.t,d:it.d,ic})});
+    S.q.forEach(([lab],qi)=>{const t=lab.toLowerCase();if(t.includes(q))hits.push({sc:t.startsWith(q)?1.5:.8,s,i:-(S.q.length-qi),t:lab,d:'Quick action',ic})})});
+  hits.sort((a,b)=>b.sc-a.sc);
+  box.innerHTML=hits.length?hits.slice(0,40).map((h,n)=>`<button type="button" class="cjr ${n===0?'on':''}" role="option" data-cjr="${h.s}:${h.i}"><span class="cjic">${CI(h.ic)}</span><span class="cjt"><b>${esc(h.t)}</b><small>${esc(CSEC[h.s][1])}${h.d?' · '+esc(h.d):''}</small></span></button>`).join(''):`<p class="cjno">Nothing matches “${esc(q)}”.</p>`}
+function conGoTo(s,i){const d=s-conS,k=CSEC[s][0];if(i!==undefined)conI[k]=i;if(d){conS=s;conClick();conList(d);try{localStorage.setItem('tlm-cons',conS)}catch(e){}}else{conClick();conSel()}}
 }
