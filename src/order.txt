@@ -29,6 +29,7 @@ css css/19b-shared-components.css
 css css/20-garage.css
 css css/21-strava.css
 css css/22-strava-widget.css
+css css/23-console.css
 raw html/09-dialogs-toast.html
 js js/01-data.js
 js js/02-nudges.js
@@ -59,4 +60,5 @@ js js/26-render.js
 js js/27-editor.js
 js js/28-actions.js
 js js/29-start.js
+js js/30-console.js
 raw html/10-end.html

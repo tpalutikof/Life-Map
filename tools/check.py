@@ -142,6 +142,47 @@ async def run(site):
                 x1 = await pg.evaluate("document.querySelector('#view [data-hs=dice]').getBoundingClientRect().left")
                 ok(x1 <= x0, f'{size}: column 1 moves the card left ({round(x0)} -> {round(x1)})')
 
+            # console mode: opens, arrows move, quick actions work, theme changes, phone swipe, Esc returns
+            await go(pg, base, 'home', 300); await pg.reload(); await pg.wait_for_timeout(1500)
+            await pg.evaluate("document.getElementById('conbtn').click()"); await pg.wait_for_timeout(700)
+            ok(await pg.evaluate("!!document.querySelector('#console.in:not([hidden])') && document.querySelectorAll('#console .cic').length===8"), f'{size}: console mode opens with 8 sections')
+            ok(await pg.evaluate("document.querySelectorAll('#console .crow').length") >= 3, f'{size}: console lists people')
+            if size == 'laptop':
+                await pg.keyboard.press('ArrowRight'); await pg.wait_for_timeout(400)
+                ok(await pg.evaluate("document.querySelector('#console .cic.on span').textContent") == 'Hobbies', f'{size}: console → moves to Hobbies')
+                await pg.keyboard.press('ArrowDown'); await pg.wait_for_timeout(400)
+                ok(await pg.evaluate("document.querySelector('#console .crow.on')?.dataset.ci") == '1', f'{size}: console ↓ moves down the list')
+                await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(300)
+            else:
+                swipe = """(([dx,dy])=>{const el=document.querySelector('#console .clist'),mk=(x,y)=>new Touch({identifier:1,target:el,clientX:x,clientY:y});
+                  el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,cancelable:true,touches:[mk(200,500)],changedTouches:[mk(200,500)]}));
+                  el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,cancelable:true,touches:[],changedTouches:[mk(200+dx,500+dy)]}))})"""
+                await pg.evaluate(swipe, [-120, 0]); await pg.wait_for_timeout(400)
+                ok(await pg.evaluate("document.querySelector('#console .cic.on span').textContent") == 'Hobbies', f'{size}: console swipe left moves to Hobbies')
+                await pg.evaluate(swipe, [0, -120]); await pg.wait_for_timeout(400)
+                ok(await pg.evaluate("document.querySelector('#console .crow.on')?.dataset.ci") == '1', f'{size}: console swipe up moves down the list')
+                await pg.evaluate(swipe, [120, 0]); await pg.wait_for_timeout(300)
+            n0 = await pg.evaluate("document.querySelectorAll('#console .crow').length")
+            await pg.evaluate("document.querySelector('#console [data-ci=\"0\"]').click()"); await pg.wait_for_timeout(300)
+            await pg.evaluate("document.querySelector('#console .crow.on .cpill.pri').click()"); await pg.wait_for_timeout(600)
+            ok(await pg.evaluate("/Seen today/.test(document.querySelector('#console .crow .cpill.pri')?.textContent||'')") or await pg.evaluate("[...document.querySelectorAll('#console .cpill.pri')].some(b=>/Seen today/.test(b.textContent))"), f'{size}: console "Seen them today" logs it')
+            await pg.evaluate("document.querySelector('#console [data-cs=\"7\"]').click()"); await pg.wait_for_timeout(400)
+            await pg.evaluate("document.querySelector('#console [data-cth=ember]').click()"); await pg.wait_for_timeout(500)
+            ok(await pg.evaluate("getComputedStyle(document.getElementById('console')).getPropertyValue('--c2').trim()") == '#8a3414', f'{size}: console colour theme changes')
+            await pg.evaluate("document.querySelector('#console [data-cth=deep]').click()"); await pg.wait_for_timeout(300)
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(500)
+            ok(await pg.evaluate("document.getElementById('console').hidden && !document.body.classList.contains('con-on')"), f'{size}: Esc goes back to the map')
+            if size == 'laptop':
+                await pg.evaluate("document.activeElement?.blur()"); await pg.keyboard.press('Tab'); await pg.wait_for_timeout(500)
+                ok(await pg.evaluate("!document.getElementById('console').hidden"), f'{size}: Tab opens console mode')
+                await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
+            await pg.evaluate("scrollTo(0,3000)"); await pg.wait_for_timeout(500)
+            await pg.evaluate("document.querySelector('#fab .fabb')?.click()"); await pg.wait_for_timeout(400)
+            ok(await pg.evaluate("!!document.querySelector('#fabm [data-fp=con]')"), f'{size}: floating menu has Console mode')
+            await pg.evaluate("document.querySelector('#fabm [data-fp=con]')?.click()"); await pg.wait_for_timeout(500)
+            ok(await pg.evaluate("!document.getElementById('console').hidden"), f'{size}: floating menu opens console mode')
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(400)
+
             ok(not errs, f'{size}: no script errors' + ('' if not errs else ': ' + ' | '.join(errs[:3])))
             await pg.context.close()
         # the Claude version (no website backend): every tab opens without errors
@@ -162,6 +203,10 @@ async def run(site):
                 await pg.goto(f'{base}/app.html#{v}'); await pg.wait_for_timeout(900)
                 n = await pg.evaluate("document.querySelector('#view')?.innerText.trim().length||0")
                 ok(n > 20, f'claude version: {v} tab shows content')
+            await pg.goto(f'{base}/app.html#home'); await pg.wait_for_timeout(900)
+            await pg.evaluate("document.getElementById('conbtn').click()"); await pg.wait_for_timeout(600)
+            ok(await pg.evaluate("document.querySelectorAll('#console .crow').length") >= 1, 'claude version: console mode opens')
+            await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
             ok(not errs, 'claude version: no script errors' + ('' if not errs else ': ' + ' | '.join(errs[:3])))
             await ctx.close()
         await b.close()

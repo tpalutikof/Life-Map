@@ -6,11 +6,11 @@
    else if(!want&&lockY!==null){const y=lockY;lockY=null;b.style.position=b.style.top=b.style.left=b.style.right=b.style.width='';document.documentElement.style.overflow='';scrollTo(0,y)}};
  new MutationObserver(sync).observe(ov,{attributes:true,attributeFilter:['class']})}
 const SVI=(d,fill)=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" ${fill?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
-const FI0={arr:SVI('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>'),
+const FI0={con:SVI('<path d="M7.5 7h9a5 5 0 0 1 4.8 6.3l-1 3.7a2.6 2.6 0 0 1-4.5 1L14 16h-4l-1.8 2a2.6 2.6 0 0 1-4.5-1l-1-3.7A5 5 0 0 1 7.5 7z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/>'),arr:SVI('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>'),
   look:SVI('<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>'),
   prefs:SVI('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')};
 /* the Customise / Arrange / Settings buttons up top wear the same icons as the floating menu */
-{const ic={gear:FI0.look,arrbtn:FI0.arr,prefs:FI0.prefs};for(const[id,svg]of Object.entries(ic)){const b=$(id);if(!b)continue;const l=b.textContent.trim();b.classList.add('gico');b.innerHTML=svg+`<span>${l}</span>`;b.setAttribute('aria-label',l);b.title=l}}
+{const ic={gear:FI0.look,arrbtn:FI0.arr,prefs:FI0.prefs,conbtn:FI0.con};for(const[id,svg]of Object.entries(ic)){const b=$(id);if(!b)continue;const l=b.textContent.trim();b.classList.add('gico');b.innerHTML=svg+`<span>${l}</span>`;b.setAttribute('aria-label',l);b.title=l}}
 /* floating dots: a Sims-style pie of round buttons. It does the usual things, and also jumps to any tab and to any box on that tab. */
 {const f=document.createElement('div');f.id='fab';f.hidden=true;
  f.innerHTML=`<div class="fabm" id="fabm" hidden role="menu" aria-label="Menu"></div><button type="button" class="fabb" aria-label="Menu" aria-expanded="false" aria-controls="fabm"><i></i><i></i><i></i></button>`;document.body.append(f);
@@ -24,7 +24,7 @@ const FI0={arr:SVI('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" 
  let targets=[];
  const item=(k,lab,ic,cls='')=>`<button type="button" role="menuitem" class="fp ${cls}" data-fp="${esc(k)}"><span class="fpi">${ic}</span><span class="fpl">${esc(lab)}</span></button>`;
  const draw=()=>{let h='';
-   if(lvl==='root')h=[['go','Go to…','go'],['add','Quick add','add'],['saw','I saw someone…','saw'],['arr','Arrange','arr'],['look','Customise','look'],['prefs','Settings','prefs'],['top','Back to top','top']].map(([k,l,i])=>item(k,l,FI[i],k==='go'?'hl':'')).join('');
+   if(lvl==='root')h=[['go','Go to…','go'],['add','Quick add','add'],['saw','I saw someone…','saw'],['con','Console mode','con'],['arr','Arrange','arr'],['look','Customise','look'],['prefs','Settings','prefs'],['top','Back to top','top']].map(([k,l,i])=>item(k,l,FI[i],k==='go'?'hl':'')).join('');
    else if(lvl==='tabs')h=item('back','Back',FI.back,'fbk')+NAV.map(([k,l,vs,ic])=>item('tab:'+k,l,`<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${ic}</svg>`,vs.includes(view)?'cur':'')).join('');
    else{const g=NAV.find(n=>n[2].includes(view));targets=secs();
      h=item('tabsback','All tabs',FI.back,'fbk')+(g&&g[2].length>1?g[2].filter(v=>v!==view).map(v=>item('view:'+v,SUBN[v]||v,FI.sub,'sv')).join(''):'')+(targets.length?targets.map(([t],i)=>item('sec:'+i,t,FI.box)).join(''):'<p class="fpe">Nothing to jump to here.</p>')}
@@ -47,7 +47,7 @@ const FI0={arr:SVI('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" 
      if(to!==view){location.hash='#'+to;scrollTo(0,0)}after(to,()=>{lvl='secs';draw()});return}
    if(a.startsWith('sec:')){const el=targets[+a.slice(4)]?.[1];tog(false);if(el){const y=el.getBoundingClientRect().top+scrollY-12;scrollTo({top:Math.max(0,y),behavior:'smooth'});el.classList.remove('locate');void el.offsetWidth;el.classList.add('locate');setTimeout(()=>el.classList.remove('locate'),1800)}return}
    tog(false);if(a==='top')scrollTo({top:0,behavior:'smooth'});else if(a==='add'){scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('capText').focus(),450)}
-   else if(a==='saw')openSaw();else if(a==='arr')openArrange();else openSettings(a)})}
+   else if(a==='saw')openSaw();else if(a==='con')conEnter0();else if(a==='arr')openArrange();else openSettings(a)})}
 /* text boxes grow as you type; Enter still saves (Shift+Enter for a new line) */
 function growTA(t){if(!t||CSS.supports?.('field-sizing','content'))return;t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,320)+'px'}
 document.addEventListener('input',e=>{if(e.target.matches?.('textarea.grow'))growTA(e.target)});

@@ -4,7 +4,7 @@ const isCompact=()=>{const c=setDoc().compact||{};return LAY()==='phone'?c.phone
 function render(){document.body.classList.toggle('cmp',isCompact());if(!lxStarted&&items.length){lxStarted=true;setTimeout(lxAll,400)}const same=lastView===view,y=scrollY,v=$('view');lastView=view;
   if(same&&v){v.style.minHeight=v.offsetHeight+'px';clearTimeout(holdT)}
   render0();if(wig){if(!same)wigOff();else wigDecorate()}
-  if(same&&v){if(Math.abs(scrollY-y)>1)scrollTo(0,y);holdT=setTimeout(()=>{v.style.minHeight=''},700)}else if(v)v.style.minHeight=''}
+  if(same&&v){if(Math.abs(scrollY-y)>1)scrollTo(0,y);holdT=setTimeout(()=>{v.style.minHeight=''},700)}else if(v)v.style.minHeight='';conRefresh()}
 /* compact: any list section with more than 4 rows shows 4 and a Show more */
 /* compact: every list or set of tiles on every tab shows a few, then "Show N more" (rows show 4; tiles show a screenful) */
 const CL_ROWS='li,titem,jrow,q,hcard,wkc,wo',CL_TILES='hct,ach,pc,hc,plan';

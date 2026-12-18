@@ -19,4 +19,3 @@ route();
     status(items.length?'Everything here is saved to your map. Click any name or title to edit it.':'Your map is empty. Add the first thing above.');
   },()=>{clearTimeout(timer);goLocal()});
 })();
-}
